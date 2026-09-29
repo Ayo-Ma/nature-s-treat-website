@@ -1,0 +1,1901 @@
+:root {
+
+  --cream: #EFFAF1;
+
+  --coral: #FF8355;
+
+  --leaf: #40974D;
+
+  --forest: #214526;
+
+}
+
+
+
+
+
+/* ------------------------------
+
+   GLOBAL
+
+------------------------------ */
+
+
+
+html {
+
+  scroll-behavior: smooth;
+
+}
+
+
+
+body {
+
+  background: var(--cream);
+
+}
+
+
+
+::selection {
+
+  background: var(--coral);
+
+  color: var(--forest);
+
+}
+
+
+
+img {
+
+  display: block;
+
+  max-width: 100%;
+
+}
+
+
+
+
+
+/* ------------------------------
+
+   EDITORIAL DISPLAY TYPE
+
+------------------------------ */
+
+
+
+.display-heading {
+
+  font-family: "Bricolage Grotesque", sans-serif;
+
+  font-weight: 700;
+
+  letter-spacing: -0.05em;
+
+  line-height: 0.92;
+
+}
+
+
+
+
+
+/* ------------------------------
+
+   ORGANIC DECORATIONS
+
+------------------------------ */
+
+
+
+.botanical-decoration {
+
+  position: absolute;
+
+  pointer-events: none;
+
+  user-select: none;
+
+  z-index: 1;
+
+}
+
+
+
+.botanical-decoration img,
+
+.botanical-decoration svg {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: contain;
+
+}
+
+
+
+
+
+/* ------------------------------
+
+   IMAGE TREATMENT
+
+------------------------------ */
+
+
+
+.editorial-image {
+
+  overflow: hidden;
+
+  border-radius: 2rem;
+
+}
+
+
+
+.editorial-image img {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+}
+
+
+
+
+
+/* ------------------------------
+
+   SUBTLE TEXTURE
+
+
+
+   We can later replace this
+
+   with a real grain asset.
+
+------------------------------ */
+
+
+
+.texture-grain {
+
+  position: relative;
+
+}
+
+
+
+.texture-grain::after {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  opacity: 0.035;
+
+
+
+  background-image:
+
+    url("../assets/illustrations/textures/grain.png");
+
+
+
+  background-repeat: repeat;
+
+}
+
+
+
+
+
+/* ------------------------------
+
+   BUTTON
+
+------------------------------ */
+
+
+
+.btn-primary {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+
+
+  gap: 0.6rem;
+
+
+
+  background: var(--coral);
+
+  color: var(--forest);
+
+
+
+  border-radius: 999px;
+
+
+
+  padding: 0.95rem 1.6rem;
+
+
+
+  font-weight: 700;
+
+
+
+  transition:
+
+    transform 250ms ease,
+
+    border-radius 250ms ease;
+
+}
+
+
+
+.btn-primary:hover {
+
+  transform: translateY(-2px);
+
+  border-radius: 45% 55% 48% 52% / 55% 45% 55% 45%;
+
+}
+
+
+
+
+
+/* ------------------------------
+
+   SECTION BASE
+
+------------------------------ */
+
+
+
+.page-section {
+
+  position: relative;
+
+  overflow: hidden;
+
+}
+
+
+
+.section-dark {
+
+  background: var(--forest);
+
+  color: var(--cream);
+
+}
+
+
+
+/* ------------------------------
+
+   NAVIGATION
+
+------------------------------ */
+
+
+
+.nav-link {
+
+  color: white;
+
+  font-size: 0.875rem;
+
+  font-weight: 600;
+
+  position: relative;
+
+}
+
+
+
+.nav-link::after {
+
+  content: "";
+
+  position: absolute;
+
+
+
+  left: 0;
+
+  bottom: -6px;
+
+
+
+  width: 0;
+
+  height: 2px;
+
+
+
+  background: var(--coral);
+
+
+
+  transition: width 250ms ease;
+
+}
+
+
+
+.nav-link:hover::after {
+
+  width: 100%;
+
+}
+
+
+
+
+
+/* header after scroll */
+
+
+
+#site-header.header-scrolled {
+
+  background: rgba(239, 250, 241, 0.92);
+
+  backdrop-filter: blur(18px);
+
+  border-bottom: 1px solid rgba(33, 69, 38, 0.12);
+
+}
+
+
+
+#site-header.header-scrolled .nav-link {
+
+  color: var(--forest);
+
+}
+
+
+
+#site-header.header-scrolled a.absolute {
+
+  color: var(--forest);
+
+}
+
+
+
+
+
+/* --------------------------------
+
+   HERO
+
+-------------------------------- */
+
+
+
+#hero {
+
+  isolation: isolate;
+
+}
+
+
+
+#hero img {
+
+  transform: scale(1.015);
+
+}
+
+
+
+
+
+/* natural irregular CTA */
+
+
+
+#hero a[href="#products"]:hover {
+
+  border-radius:
+
+    45% 55% 51% 49%
+
+    / 56% 44% 56% 44%;
+
+}
+
+
+
+
+
+/* mobile */
+
+
+
+@media (max-width: 767px) {
+
+  #hero img {
+
+    object-position: 60% center;
+
+  }
+
+}
+
+
+
+
+
+/* ======================================
+
+   PRODUCTS
+
+\======================================= */
+
+
+
+.product-track {
+
+  scroll-snap-type: x mandatory;
+
+  scrollbar-width: none;
+
+}
+
+
+
+.product-track::-webkit-scrollbar {
+
+  display: none;
+
+}
+
+
+
+
+
+.product-card {
+
+  flex: 0 0 82%;
+
+  min-width: 0;
+
+
+
+  scroll-snap-align: start;
+
+
+
+  border-top: 1px solid rgba(33, 69, 38, 0.25);
+
+
+
+  padding-top: 1rem;
+
+}
+
+
+
+@media (min-width: 640px) {
+
+  .product-card {
+
+    flex-basis: 46%;
+
+  }
+
+}
+
+
+
+@media (min-width: 1024px) {
+
+  .product-card {
+
+    flex-basis: auto;
+
+  }
+
+}
+
+
+
+
+
+/* PRODUCT IMAGE */
+
+
+
+.product-image-wrap {
+
+  position: relative;
+
+
+
+  aspect-ratio: 4 / 5;
+
+
+
+  overflow: hidden;
+
+
+
+  border-radius: 1.75rem;
+
+
+
+  background:
+
+    linear-gradient(
+
+      145deg,
+
+      rgba(255,255,255,0.8),
+
+      rgba(239,250,241,0.35)
+
+    );
+
+
+
+  border: 1px solid rgba(33,69,38,0.12);
+
+}
+
+
+
+.product-image {
+
+  width: 100%;
+
+  height: 100%;
+
+
+
+  object-fit: cover;
+
+
+
+  transition:
+
+    transform 700ms cubic-bezier(.22,.61,.36,1);
+
+}
+
+
+
+.product-card:hover .product-image {
+
+  transform: scale(1.035);
+
+}
+
+
+
+
+
+/* PRODUCT INFO */
+
+
+
+.product-info {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-end;
+
+
+
+  gap: 1rem;
+
+
+
+  padding-top: 1.25rem;
+
+}
+
+
+
+.product-number {
+
+  display: block;
+
+
+
+  margin-bottom: 0.55rem;
+
+
+
+  font-size: 0.65rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+
+
+
+  color: var(--leaf);
+
+}
+
+
+
+.product-title {
+
+  font-family: "Bricolage Grotesque", sans-serif;
+
+
+
+  font-size: clamp(1.7rem, 2.4vw, 2.5rem);
+
+  font-weight: 700;
+
+
+
+  letter-spacing: -0.04em;
+
+  line-height: 1;
+
+
+
+  color: var(--forest);
+
+}
+
+
+
+.product-copy {
+
+  max-width: 17rem;
+
+
+
+  margin-top: 0.65rem;
+
+
+
+  font-size: 0.78rem;
+
+  line-height: 1.6;
+
+
+
+  color: rgba(33,69,38,0.65);
+
+}
+
+
+
+
+
+/* LINK */
+
+
+
+.product-link {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 0.5rem;
+
+
+
+  flex-shrink: 0;
+
+
+
+  font-size: 0.75rem;
+
+  font-weight: 700;
+
+
+
+  color: var(--forest);
+
+}
+
+
+
+.product-link span {
+
+  display: grid;
+
+  place-items: center;
+
+
+
+  width: 2rem;
+
+  height: 2rem;
+
+
+
+  border-radius: 50%;
+
+
+
+  background: var(--forest);
+
+  color: var(--cream);
+
+
+
+  transition:
+
+    transform 250ms ease,
+
+    background 250ms ease;
+
+}
+
+
+
+.product-link:hover span {
+
+  transform: rotate(45deg);
+
+  background: var(--coral);
+
+  color: var(--forest);
+
+}
+
+
+
+
+
+/* ======================================
+
+   TRANSFORMATION
+
+\======================================= */
+
+
+
+.belief-pill {
+
+  display: inline-flex;
+
+  align-items: center;
+
+
+
+  padding: 0.7rem 1rem;
+
+
+
+  border-radius: 999px;
+
+
+
+  border: 1px solid rgba(33, 69, 38, 0.18);
+
+
+
+  font-size: 0.72rem;
+
+  font-weight: 700;
+
+
+
+  color: var(--forest);
+
+  background: rgba(255,255,255,0.38);
+
+}
+
+
+
+
+
+/* visual depth */
+
+
+
+#transformation .transformation-bottle {
+
+  filter:
+
+    drop-shadow(0 28px 35px rgba(33,69,38,0.18));
+
+
+
+  transition:
+
+    transform 700ms cubic-bezier(.22,.61,.36,1);
+
+}
+
+
+
+
+
+/* ======================================
+
+   BENEFITS
+
+\======================================= */
+
+
+
+.benefit-item {
+
+  position: relative;
+
+  max-width: 320px;
+
+}
+
+
+
+.benefit-number {
+
+  display: block;
+
+
+
+  margin-bottom: 0.8rem;
+
+
+
+  font-size: 0.65rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.16em;
+
+
+
+  color: var(--coral);
+
+}
+
+
+
+.benefit-title {
+
+  font-family: "Bricolage Grotesque", sans-serif;
+
+
+
+  font-size: clamp(1.7rem, 2.8vw, 2.7rem);
+
+  font-weight: 700;
+
+
+
+  letter-spacing: -0.04em;
+
+  line-height: 1;
+
+
+
+  color: var(--cream);
+
+}
+
+
+
+.benefit-copy {
+
+  margin-top: 0.8rem;
+
+
+
+  font-size: 0.9rem;
+
+  line-height: 1.65;
+
+
+
+  color: rgba(239,250,241,0.68);
+
+}
+
+
+
+
+
+/* PRODUCT */
+
+
+
+.benefits-bottle {
+
+  filter:
+
+    drop-shadow(0 28px 45px rgba(0,0,0,0.28));
+
+
+
+  will-change: transform;
+
+}
+
+
+
+/* ======================================
+
+   BRAND STORY
+
+\======================================= */
+
+
+
+.story-image-main img,
+
+.story-image-secondary img {
+
+  transition:
+
+    transform 1s cubic-bezier(.22,.61,.36,1);
+
+}
+
+
+
+.story-image-main:hover img,
+
+.story-image-secondary:hover img {
+
+  transform: scale(1.025);
+
+}
+
+
+
+/* ======================================
+
+   SOCIAL PROOF
+
+\======================================= */
+
+
+
+.testimonial-stage {
+
+  isolation: isolate;
+
+}
+
+
+
+
+
+/* CONTROLS */
+
+
+
+.testimonial-arrow {
+
+  display: grid;
+
+  place-items: center;
+
+
+
+  width: 2.8rem;
+
+  height: 2.8rem;
+
+
+
+  border-radius: 999px;
+
+
+
+  border: 1px solid rgba(255,255,255,0.2);
+
+
+
+  color: var(--cream);
+
+
+
+  transition:
+
+    background 250ms ease,
+
+    color 250ms ease,
+
+    transform 250ms ease;
+
+}
+
+
+
+.testimonial-arrow:hover {
+
+  background: var(--coral);
+
+  color: var(--forest);
+
+
+
+  transform: translateY(-2px);
+
+}
+
+
+
+
+
+/* COMMUNITY STRIP */
+
+
+
+.community-strip {
+
+  scrollbar-width: none;
+
+  scroll-snap-type: x mandatory;
+
+}
+
+
+
+.community-strip::-webkit-scrollbar {
+
+  display: none;
+
+}
+
+
+
+.community-card {
+
+  flex: 0 0 72%;
+
+
+
+  aspect-ratio: 4 / 5;
+
+
+
+  overflow: hidden;
+
+
+
+  border-radius: 1.7rem;
+
+
+
+  scroll-snap-align: start;
+
+}
+
+
+
+.community-card img {
+
+  width: 100%;
+
+  height: 100%;
+
+
+
+  object-fit: cover;
+
+
+
+  transition:
+
+    transform 700ms cubic-bezier(.22,.61,.36,1);
+
+}
+
+
+
+.community-card:hover img {
+
+  transform: scale(1.035);
+
+}
+
+
+
+#featured-quote {
+
+  transition: opacity 180ms ease;
+
+}
+
+
+
+
+
+/* ======================================
+
+   FINAL CTA
+
+\======================================= */
+
+
+
+.final-product-scene {
+
+  isolation: isolate;
+
+}
+
+
+
+.final-bottle {
+
+  filter:
+
+    drop-shadow(0 32px 30px rgba(0, 0, 0, 0.18));
+
+
+
+  transition:
+
+    transform 700ms cubic-bezier(.22,.61,.36,1);
+
+
+
+  will-change: transform;
+
+}
+
+
+
+
+
+/* ======================================
+
+   FOOTER
+
+\======================================= */
+
+
+
+.footer-heading {
+
+  margin-bottom: 1.2rem;
+
+
+
+  font-family: "Bricolage Grotesque", sans-serif;
+
+
+
+  font-size: 1rem;
+
+  font-weight: 700;
+
+
+
+  color: var(--forest);
+
+}
+
+
+
+.footer-links {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+
+
+  gap: 0.8rem;
+
+}
+
+
+
+.footer-links a {
+
+  position: relative;
+
+
+
+  font-size: 0.83rem;
+
+  font-weight: 500;
+
+
+
+  color: rgba(33, 69, 38, 0.58);
+
+
+
+  transition:
+
+    color 200ms ease,
+
+    transform 200ms ease;
+
+}
+
+
+
+.footer-links a:hover {
+
+  color: var(--forest);
+
+
+
+  transform: translateX(3px);
+
+}
+
+
+
+
+
+/* giant closing wordmark */
+
+
+
+.footer-wordmark {
+
+  transform: translateY(12%);
+
+}
+
+
+
+.footer-wordmark > div {
+
+  transform: translateY(22px);
+
+
+
+  transition:
+
+    transform 1s cubic-bezier(.22,.61,.36,1);
+
+}
+
+
+
+
+
+@media (max-width: 767px) {
+
+
+
+  .final-product-scene {
+
+    min-height: 480px;
+
+  }
+
+
+
+  .final-bottle-1 {
+
+    height: 55%;
+
+  }
+
+
+
+  .final-bottle-2 {
+
+    height: 67%;
+
+  }
+
+
+
+  .final-bottle-3 {
+
+    height: 70%;
+
+  }
+
+
+
+  .final-bottle-4 {
+
+    height: 56%;
+
+  }
+
+
+
+}
+
+
+
+
+
+@media (min-width: 640px) {
+
+
+
+  .community-card {
+
+    flex-basis: 42%;
+
+  }
+
+
+
+}
+
+
+
+
+
+@media (min-width: 1024px) {
+
+
+
+  .community-card {
+
+    flex-basis: calc(25% - 0.75rem);
+
+  }
+
+
+
+}
+
+
+
+/* ------------------------------
+
+   MOTION HOOKS
+
+   We'll animate these later.
+
+------------------------------ */
+
+
+
+.reveal {
+
+  opacity: 0;
+
+  transform: translateY(30px);
+
+}
+
+
+
+.parallax-item {
+
+  will-change: transform;
+
+}
+
+
+
+.float-item {
+
+  will-change: transform;
+
+}
+
+/* ======================================
+   CONSISTENCY / ACCESSIBILITY PASS
+======================================= */
+
+:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 4px;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+#site-header {
+  isolation: isolate;
+}
+
+#site-header.header-scrolled .header-mobile-button {
+  border-color: rgba(33, 69, 38, 0.2);
+  color: var(--forest);
+}
+
+#site-header.header-scrolled .header-outline-action {
+  border-color: rgba(33, 69, 38, 0.25);
+  color: var(--forest);
+}
+
+#site-header.header-scrolled .header-outline-action:hover {
+  background: var(--forest);
+  color: var(--cream);
+}
+
+.mobile-nav {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  padding: 5.75rem 1.25rem 1.25rem;
+  background: rgba(239, 250, 241, 0.98);
+  border-bottom: 1px solid rgba(33, 69, 38, 0.12);
+  backdrop-filter: blur(18px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+  transition:
+    opacity 240ms ease,
+    transform 240ms ease,
+    visibility 240ms ease;
+}
+
+.mobile-nav.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.mobile-nav-inner {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.mobile-nav-inner > a:not(.mobile-nav-cta) {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(33, 69, 38, 0.1);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(1.55rem, 7vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--forest);
+}
+
+.mobile-nav-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  padding: 1rem 1.2rem;
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--forest);
+  font-weight: 800;
+}
+
+/* Motion uses custom properties so JS never overwrites hover transforms. */
+#transformation .transformation-bottle {
+  --motion-y: 0px;
+  --motion-rotate: 0deg;
+  transform: translate(-50%, calc(-50% + var(--motion-y))) rotate(var(--motion-rotate));
+  will-change: transform;
+}
+
+#transformation .transformation-bottle:hover {
+  --motion-rotate: -1deg;
+}
+
+.benefits-bottle {
+  --motion-y: 0px;
+  --motion-rotate: 0deg;
+  transform: translate(-50%, calc(-50% + var(--motion-y))) rotate(var(--motion-rotate));
+}
+
+.story-image-main,
+.story-image-secondary {
+  --story-y: 0px;
+  transform: translateY(var(--story-y));
+  will-change: transform;
+}
+
+.final-bottle {
+  --cta-lift: 0px;
+  --base-rotation: 0deg;
+  --hover-lift: 0px;
+  --hover-rotation: 0deg;
+  transform:
+    translateY(calc(var(--cta-lift) + var(--hover-lift)))
+    rotate(calc(var(--base-rotation) + var(--hover-rotation)));
+}
+
+.final-bottle-1 { --base-rotation: -7deg; }
+.final-bottle-2 { --base-rotation: -2deg; }
+.final-bottle-3 { --base-rotation: 3deg; }
+.final-bottle-4 { --base-rotation: 8deg; }
+
+.final-product-scene:hover .final-bottle-1 {
+  --hover-lift: -8px;
+  --hover-rotation: -2deg;
+}
+
+.final-product-scene:hover .final-bottle-2 {
+  --hover-lift: -14px;
+  --hover-rotation: -1deg;
+}
+
+.final-product-scene:hover .final-bottle-3 {
+  --hover-lift: -18px;
+  --hover-rotation: -1deg;
+}
+
+.final-product-scene:hover .final-bottle-4 {
+  --hover-lift: -10px;
+  --hover-rotation: 2deg;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 700ms ease,
+    transform 700ms cubic-bezier(.22,.61,.36,1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .transformation-bottle,
+  .benefits-bottle,
+  .story-image-main,
+  .story-image-secondary,
+  .final-bottle,
+  .footer-wordmark > div {
+    transform: none !important;
+  }
+}
+
+/* ======================================
+   LENIS / GSAP MOTION BRIDGE
+======================================= */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+.motion-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  flex: 0 0 auto;
+}
+
+.motion-icon svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+}
+
+.header-mobile-button .motion-icon {
+  font-size: 1.35rem;
+}
+
+.hero-spark {
+  will-change: transform;
+}
+
+/* ======================================
+   PALMO-ENERGY FOOTER — NATURE'S TREAT
+======================================= */
+#footer.palmo-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--forest);
+  color: var(--cream);
+  padding: 7.25rem 1.25rem 0;
+}
+
+#footer.palmo-footer::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 58px;
+  z-index: 4;
+  background:
+    radial-gradient(circle at 29px 0, transparent 28px, var(--cream) 29px) 0 0 / 58px 58px repeat-x;
+  transform: rotate(180deg);
+  pointer-events: none;
+}
+
+.footer-shell {
+  position: relative;
+  z-index: 5;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.footer-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.15rem;
+  color: rgba(239, 250, 241, 0.66);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.footer-kicker::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--coral);
+}
+
+.footer-punchline {
+  max-width: 930px;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(3.25rem, 7vw, 7.7rem);
+  line-height: 0.9;
+  letter-spacing: -0.065em;
+  font-weight: 800;
+  color: var(--cream);
+}
+
+.footer-punchline em {
+  font-style: normal;
+  color: var(--coral);
+}
+
+.footer-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-top: 2.1rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid rgba(239, 250, 241, 0.16);
+}
+
+.footer-main-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.95rem 1.1rem 0.95rem 1.35rem;
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--forest);
+  font-weight: 800;
+  transition: transform 260ms ease, border-radius 260ms ease;
+}
+
+.footer-main-cta:hover {
+  transform: translateY(-3px);
+  border-radius: 45% 55% 49% 51% / 56% 44% 56% 44%;
+}
+
+.footer-main-cta .motion-icon {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--cream);
+  font-size: 0.95rem;
+}
+
+.footer-side-note {
+  max-width: 330px;
+  color: rgba(239, 250, 241, 0.58);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: 1.35fr repeat(3, 0.7fr);
+  gap: 3rem;
+  padding: 3.4rem 0 3.6rem;
+}
+
+#footer.palmo-footer .footer-heading {
+  margin-bottom: 1.15rem;
+  color: var(--cream);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+#footer.palmo-footer .footer-links {
+  gap: 0.68rem;
+}
+
+#footer.palmo-footer .footer-links a {
+  color: rgba(239, 250, 241, 0.62);
+  font-size: 0.86rem;
+}
+
+#footer.palmo-footer .footer-links a:hover {
+  color: var(--coral);
+}
+
+.footer-brand-copy {
+  max-width: 360px;
+  color: rgba(239, 250, 241, 0.62);
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.footer-mini-brand {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 1.65rem;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  color: var(--cream);
+}
+
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.4rem 0 1.6rem;
+  border-top: 1px solid rgba(239, 250, 241, 0.14);
+  color: rgba(239, 250, 241, 0.4);
+  font-size: 0.69rem;
+}
+
+.footer-legal nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.35rem;
+}
+
+.footer-legal a {
+  transition: color 200ms ease;
+}
+
+.footer-legal a:hover {
+  color: var(--cream);
+}
+
+.footer-wordmark {
+  position: relative;
+  z-index: 2;
+  margin: 0 -1.25rem;
+  overflow: hidden;
+  text-align: center;
+  pointer-events: none;
+}
+
+#footer.palmo-footer .footer-wordmark > div {
+  transform: none;
+  white-space: nowrap;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(5.4rem, 18vw, 19rem);
+  font-weight: 800;
+  line-height: 0.68;
+  letter-spacing: -0.085em;
+  color: var(--cream);
+}
+
+.footer-orbit {
+  position: absolute;
+  right: 4%;
+  top: 24%;
+  width: clamp(90px, 10vw, 170px);
+  aspect-ratio: 1;
+  color: rgba(255, 131, 85, 0.7);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.footer-orbit svg {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 1023px) {
+  .footer-columns {
+    grid-template-columns: 1.2fr 1fr 1fr;
+  }
+
+  .footer-columns > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  #footer.palmo-footer {
+    padding-top: 6.25rem;
+  }
+
+  #footer.palmo-footer::before {
+    height: 42px;
+    background-size: 42px 42px;
+    background-image:
+      radial-gradient(circle at 21px 0, transparent 20px, var(--cream) 21px);
+  }
+
+  .footer-punchline {
+    font-size: clamp(3.2rem, 15vw, 5.5rem);
+  }
+
+  .footer-cta-row {
+    align-items: flex-start;
+    padding-bottom: 2.8rem;
+  }
+
+  .footer-columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.3rem 1.4rem;
+    padding: 2.8rem 0;
+  }
+
+  .footer-columns > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-legal {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-orbit {
+    right: -6%;
+    top: 32%;
+    opacity: 0.55;
+  }
+}

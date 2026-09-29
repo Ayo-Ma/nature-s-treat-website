@@ -1,0 +1,4165 @@
+<!doctype html>
+
+<html lang="en">
+
+  <head>
+
+    <meta charset="UTF-8" />
+
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+
+
+    <title>Nature's Treat — Fruit-forward wellness</title>
+    <meta name="description" content="Nature's Treat fruit-forward wellness blends with bold flavour and a playful botanical point of view." />
+    <meta name="theme-color" content="#214526" />
+
+
+
+    <!-- Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+
+
+    <link
+
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap"
+
+      rel="stylesheet"
+
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+
+
+
+    <!-- Tailwind CDN -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+
+    <!-- Brand Tailwind Config -->
+
+    <script>
+
+      tailwind.config = {
+
+        theme: {
+
+          extend: {
+
+            colors: {
+
+              cream: "#EFFAF1",
+
+              forest: "#214526",
+
+              leaf: "#40974D",
+
+              coral: "#FF8355",
+
+            },
+
+
+
+            fontFamily: {
+
+              display: ["Bricolage Grotesque", "sans-serif"],
+
+              body: ["Manrope", "sans-serif"],
+
+            },
+
+
+
+            borderRadius: {
+
+              organic: "2rem",
+
+            },
+
+          },
+
+        },
+
+      };
+
+    </script>
+
+
+
+    <link rel="stylesheet" href="./css/styles.css" />
+
+  </head>
+
+
+
+  <body class="bg-cream text-forest font-body antialiased overflow-x-hidden">
+
+    <!-- ======================================
+
+     HEADER
+
+\======================================= -->
+
+    <header
+
+      id="site-header"
+
+      class="fixed inset-x-0 top-0 z-50 transition-all duration-500"
+
+    >
+
+      <div
+
+        class="relative z-20 mx-auto flex h-20 max-w-[1600px] items-center justify-between px-5 md:px-8 lg:px-12"
+
+      >
+
+        <!-- LEFT NAV -->
+
+        <nav class="hidden items-center gap-8 lg:flex">
+
+          <a href="#products" class="nav-link">Shop</a>
+
+          <a href="#products" class="nav-link">Flavours</a>
+
+          <a href="#story" class="nav-link">Our Story</a>
+
+        </nav>
+
+
+
+        <!-- MOBILE MENU -->
+
+        <button
+
+          id="mobile-menu-button"
+
+          class="header-mobile-button flex h-11 w-11 items-center justify-center rounded-full border border-white/40 text-white lg:hidden"
+
+          aria-label="Open menu"
+
+          aria-expanded="false"
+
+          aria-controls="mobile-nav"
+
+        >
+
+          <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8H20M4 16H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+
+        </button>
+
+
+
+        <!-- LOGO -->
+
+        <a
+
+          href="#hero"
+
+          class="site-logo absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-white"
+
+        >
+
+          <div class="font-display text-[1.35rem] font-bold leading-none">
+
+            Nature’s Treat
+
+          </div>
+
+
+
+          <div
+
+            class="mt-1 text-[0.47rem] font-bold uppercase tracking-[0.28em]"
+
+          >
+
+            Nature’s Wellness
+
+          </div>
+
+        </a>
+
+
+
+        <!-- RIGHT -->
+
+        <div class="flex items-center gap-3">
+
+          <a
+
+            href="#products"
+
+            class="header-outline-action hidden rounded-full border border-white/50 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white hover:text-forest sm:inline-flex"
+
+          >
+
+            Explore
+
+          </a>
+
+
+
+          <a
+
+            href="#products"
+
+            class="flex h-11 w-11 items-center justify-center rounded-full bg-coral text-forest transition duration-300 hover:scale-105"
+
+            aria-label="Shop"
+
+          >
+
+            <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- MOBILE NAV PANEL -->
+      <div id="mobile-nav" class="mobile-nav lg:hidden" aria-hidden="true">
+        <nav class="mobile-nav-inner" aria-label="Mobile navigation">
+          <a href="#products">Shop</a>
+          <a href="#products">Flavours</a>
+          <a href="#story">Our Story</a>
+          <a href="#benefits">Why Nature’s Treat</a>
+          <a href="#social-proof">Community</a>
+          <a href="#products" class="mobile-nav-cta">Shop the flavours <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 6L19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        </nav>
+      </div>
+
+    </header>
+
+
+
+    <main>
+
+      <!-- ======================================
+
+     HERO
+
+\======================================= -->
+
+      <section id="hero" class="page-section relative min-h-[100svh] bg-forest">
+
+        <!-- HERO IMAGE -->
+
+        <div class="absolute inset-0">
+
+          <img
+
+            src="./assets/images/hero/hero.png"
+
+            alt="Woman enjoying Nature's Treat Apple Ginger on the beach"
+
+            class="h-full w-full object-cover object-[57%_center] md:object-center"
+
+          />
+
+
+
+          <!-- cinematic overlays -->
+
+          <div
+
+            class="absolute inset-0 bg-gradient-to-t from-[#102513]/80 via-transparent to-[#102513]/15"
+
+          ></div>
+
+
+
+          <div
+
+            class="absolute inset-0 bg-gradient-to-r from-[#102513]/35 via-transparent to-transparent"
+
+          ></div>
+
+        </div>
+
+
+
+        <!-- DECORATIVE BOTANICAL MARK -->
+
+        <div
+
+          class="botanical-decoration left-[4%] top-[17%] hidden h-24 w-24 rotate-[-14deg] text-coral md:block"
+
+        >
+
+          <svg
+
+            viewBox="0 0 120 120"
+
+            fill="none"
+
+            xmlns="http://www.w3.org/2000/svg"
+
+          >
+
+            <path
+
+              d="M24 89C47 64 51 39 49 17"
+
+              stroke="currentColor"
+
+              stroke-width="4"
+
+              stroke-linecap="round"
+
+            />
+
+
+
+            <path
+
+              d="M48 40C28 37 20 24 18 10C35 12 49 22 48 40Z"
+
+              fill="currentColor"
+
+            />
+
+
+
+            <path
+
+              d="M47 58C68 48 84 52 95 64C77 72 60 70 47 58Z"
+
+              fill="currentColor"
+
+            />
+
+
+
+            <path
+
+              d="M38 70C20 70 9 61 4 48C21 47 34 54 38 70Z"
+
+              fill="currentColor"
+
+            />
+
+          </svg>
+
+        </div>
+
+
+
+        <!-- LITTLE SUN / SPARK -->
+
+        <div
+
+          class="hero-spark absolute right-[7%] top-[22%] hidden text-[#EFFAF1] md:block"
+
+        >
+
+          <svg width="62" height="62" viewBox="0 0 62 62" fill="none">
+
+            <circle cx="31" cy="31" r="7" fill="currentColor" />
+
+
+
+            <path
+
+              d="
+
+          M31 2V17
+
+          M31 45V60
+
+          M2 31H17
+
+          M45 31H60
+
+          M10 10L21 21
+
+          M41 41L52 52
+
+          M52 10L41 21
+
+          M21 41L10 52
+
+        "
+
+              stroke="currentColor"
+
+              stroke-width="3"
+
+              stroke-linecap="round"
+
+            />
+
+          </svg>
+
+        </div>
+
+
+
+        <!-- HERO CONTENT -->
+
+        <div
+
+          class="relative z-10 mx-auto flex min-h-[100svh] max-w-[1600px] items-end px-5 pb-10 pt-28 md:px-8 md:pb-14 lg:px-12 lg:pb-16"
+
+        >
+
+          <div class="max-w-[1100px]">
+
+            <!-- MICRO LABEL -->
+
+            <div
+
+              class="hero-kicker mb-5 inline-flex items-center gap-3 rounded-full border border-white/35 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-white backdrop-blur-sm"
+
+            >
+
+              <span class="h-2 w-2 rounded-full bg-coral"></span>
+
+
+
+              Fruit-forward wellness
+
+            </div>
+
+
+
+            <!-- HEADLINE -->
+
+            <h1
+
+              class="display-heading max-w-[1000px] text-[clamp(4rem,10vw,9rem)] text-cream"
+
+            >
+
+              Drink the
+
+              <span class="relative inline-block">
+
+                good stuff.
+
+
+
+                <!-- hand drawn underline -->
+
+                <svg
+
+                  class="absolute -bottom-4 left-0 h-5 w-full text-coral"
+
+                  viewBox="0 0 400 24"
+
+                  preserveAspectRatio="none"
+
+                >
+
+                  <path
+
+                    d="M4 16C83 5 159 20 239 10C301 2 342 8 396 5"
+
+                    stroke="currentColor"
+
+                    stroke-width="6"
+
+                    stroke-linecap="round"
+
+                    fill="none"
+
+                  />
+
+                </svg>
+
+              </span>
+
+            </h1>
+
+
+
+            <!-- BOTTOM ROW -->
+
+            <div
+
+              class="mt-10 flex max-w-[850px] flex-col gap-6 md:flex-row md:items-end md:justify-between"
+
+            >
+
+              <p
+
+                class="hero-body max-w-md text-base leading-relaxed text-white/90 md:text-lg"
+
+              >
+
+                Bright, fruit-forward blends made with familiar ingredients and
+
+                no artificial sweetener.
+
+              </p>
+
+
+
+              <a
+
+                href="#products"
+
+                class="hero-cta group inline-flex w-fit items-center gap-4 rounded-full bg-coral px-7 py-4 font-bold text-forest transition-all duration-300 hover:-translate-y-1"
+
+              >
+
+                Shop the flavours
+
+
+
+                <span
+
+                  class="flex h-8 w-8 items-center justify-center rounded-full bg-forest text-cream transition-transform duration-300 group-hover:translate-x-1"
+
+                >
+
+                  →
+
+                </span>
+
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- BOTTOM BRAND TICKER -->
+
+        <div
+
+          class="absolute bottom-0 right-0 hidden translate-y-1/2 rounded-l-full bg-cream px-8 py-3 font-display text-sm font-bold uppercase tracking-[0.14em] text-forest lg:block"
+
+        >
+
+          Real fruit • Real colour • Real good
+
+        </div>
+
+      </section>
+
+
+
+      <!-- ======================================
+
+     PRODUCTS — PICK YOUR FLAVOUR
+
+\======================================= -->
+
+      <section
+
+        id="products"
+
+        class="page-section bg-cream px-5 py-24 md:px-8 md:py-32 lg:px-12 lg:py-36"
+
+      >
+
+        <div class="mx-auto max-w-[1600px]">
+
+          <!-- SECTION HEADER -->
+
+          <div
+
+            class="mb-14 flex flex-col gap-8 md:mb-20 md:flex-row md:items-end md:justify-between"
+
+          >
+
+            <div>
+
+              <div
+
+                class="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-leaf"
+
+              >
+
+                <span class="h-2 w-2 rounded-full bg-coral"></span>
+
+                Meet the lineup
+
+              </div>
+
+
+
+              <h2
+
+                class="display-heading max-w-[900px] text-[clamp(3.8rem,8vw,7.5rem)] text-forest"
+
+              >
+
+                Pick your
+
+                <span class="relative inline-block">
+
+                  flavour.
+
+
+
+                  <svg
+
+                    class="absolute -bottom-3 left-0 h-4 w-full text-coral"
+
+                    viewBox="0 0 300 20"
+
+                    preserveAspectRatio="none"
+
+                  >
+
+                    <path
+
+                      d="M4 14C63 3 114 19 171 9C219 1 258 8 296 4"
+
+                      stroke="currentColor"
+
+                      stroke-width="5"
+
+                      stroke-linecap="round"
+
+                      fill="none"
+
+                    />
+
+                  </svg>
+
+                </span>
+
+              </h2>
+
+            </div>
+
+
+
+            <p
+
+              class="max-w-sm text-sm leading-relaxed text-forest/65 md:text-base"
+
+            >
+
+              Four fruit-forward blends. Different personalities. Same Nature’s
+
+              Treat goodness.
+
+            </p>
+
+          </div>
+
+
+
+          <!-- PRODUCTS -->
+
+          <div
+
+            class="product-track flex gap-5 overflow-x-auto pb-6 lg:grid lg:grid-cols-4 lg:overflow-visible"
+
+          >
+
+            <!-- APPLE GINGER -->
+
+            <article class="product-card group">
+
+              <div class="product-image-wrap">
+
+                <img
+
+                  src="./assets/images/lifestyles/apple-ginger.png"
+
+                  alt="Nature's Treat Apple Ginger"
+
+                  class="product-image" loading="lazy" decoding="async" />
+
+
+
+                <!-- decorative leaf -->
+
+                <svg
+
+                  class="absolute right-5 top-5 h-14 w-14 rotate-12 text-leaf/50 transition-transform duration-500 group-hover:rotate-[-8deg]"
+
+                  viewBox="0 0 100 100"
+
+                  fill="none"
+
+                >
+
+                  <path
+
+                    d="M25 77C46 56 53 36 54 16"
+
+                    stroke="currentColor"
+
+                    stroke-width="4"
+
+                    stroke-linecap="round"
+
+                  />
+
+                  <path
+
+                    d="M53 37C33 35 25 22 23 9C40 12 53 21 53 37Z"
+
+                    fill="currentColor"
+
+                  />
+
+                  <path
+
+                    d="M51 56C69 47 82 51 92 62C77 68 63 66 51 56Z"
+
+                    fill="currentColor"
+
+                  />
+
+                </svg>
+
+              </div>
+
+
+
+              <div class="product-info">
+
+                <div>
+
+                  <span class="product-number">01</span>
+
+
+
+                  <h3 class="product-title">Apple Ginger</h3>
+
+
+
+                  <p class="product-copy">
+
+                    Crisp apple with a warm ginger kick and a bright lemon
+
+                    finish.
+
+                  </p>
+
+                </div>
+
+
+
+                <a href="#" class="product-link">
+
+                  Explore
+
+                  <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+
+                </a>
+
+              </div>
+
+            </article>
+
+
+
+            <!-- MELAPINE -->
+
+            <article class="product-card group">
+
+              <div class="product-image-wrap">
+
+                <img
+
+                  src="./assets/images/lifestyles/melapine.png"
+
+                  alt="Nature's Treat Melapine"
+
+                  class="product-image" loading="lazy" decoding="async" />
+
+
+
+                <span
+
+                  class="absolute left-5 top-5 rounded-full bg-coral px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.13em] text-forest"
+
+                >
+
+                  Tropical
+
+                </span>
+
+              </div>
+
+
+
+              <div class="product-info">
+
+                <div>
+
+                  <span class="product-number">02</span>
+
+
+
+                  <h3 class="product-title">Melapine</h3>
+
+
+
+                  <p class="product-copy">
+
+                    Watermelon, pineapple and ginger made for bright, tropical
+
+                    refreshment.
+
+                  </p>
+
+                </div>
+
+
+
+                <a href="#" class="product-link">
+
+                  Explore
+
+                  <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+
+                </a>
+
+              </div>
+
+            </article>
+
+
+
+            <!-- BEETFIRE -->
+
+            <article class="product-card group">
+
+              <div class="product-image-wrap">
+
+                <img
+
+                  src="./assets/images/lifestyles/beetfire.png"
+
+                  alt="Nature's Treat Beetfire"
+
+                  class="product-image" loading="lazy" decoding="async" />
+
+
+
+                <!-- small botanical spark -->
+
+                <div class="absolute bottom-5 right-5 text-coral"><span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L13.8 8.2L20 10L13.8 11.8L12 18L10.2 11.8L4 10L10.2 8.2L12 2Z" fill="currentColor"/></svg></span></div>
+
+              </div>
+
+
+
+              <div class="product-info">
+
+                <div>
+
+                  <span class="product-number">03</span>
+
+
+
+                  <h3 class="product-title">Beetfire</h3>
+
+
+
+                  <p class="product-copy">
+
+                    Beetroot, apple, lemon, ginger and cucumber in one bold
+
+                    blend.
+
+                  </p>
+
+                </div>
+
+
+
+                <a href="#" class="product-link">
+
+                  Explore
+
+                  <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+
+                </a>
+
+              </div>
+
+            </article>
+
+
+
+            <!-- GLOWMIX -->
+
+            <article class="product-card group">
+
+              <div class="product-image-wrap">
+
+                <img
+
+                  src="./assets/images/lifestyles/glowmix.png"
+
+                  alt="Nature's Treat GlowMix"
+
+                  class="product-image" loading="lazy" decoding="async" />
+
+
+
+                <svg
+
+                  class="absolute left-5 top-5 h-12 w-12 text-coral"
+
+                  viewBox="0 0 60 60"
+
+                  fill="none"
+
+                >
+
+                  <circle cx="30" cy="30" r="6" fill="currentColor" />
+
+                  <path
+
+                    d="
+
+                M30 4V17
+
+                M30 43V56
+
+                M4 30H17
+
+                M43 30H56
+
+                M11 11L20 20
+
+                M40 40L49 49
+
+                M49 11L40 20
+
+                M20 40L11 49
+
+              "
+
+                    stroke="currentColor"
+
+                    stroke-width="3"
+
+                    stroke-linecap="round"
+
+                  />
+
+                </svg>
+
+              </div>
+
+
+
+              <div class="product-info">
+
+                <div>
+
+                  <span class="product-number">04</span>
+
+
+
+                  <h3 class="product-title">GlowMix</h3>
+
+
+
+                  <p class="product-copy">
+
+                    Carrot, orange and turmeric, warmed with ginger and black
+
+                    pepper.
+
+                  </p>
+
+                </div>
+
+
+
+                <a href="#" class="product-link">
+
+                  Explore
+
+                  <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+
+                </a>
+
+              </div>
+
+            </article>
+
+          </div>
+
+
+
+          <!-- BOTTOM EDITORIAL LINE -->
+
+          <div
+
+            class="mt-12 flex items-center gap-5 border-t border-forest/20 pt-6 text-xs font-bold uppercase tracking-[0.16em] text-forest/60"
+
+          >
+
+            <span>Real fruit</span>
+
+
+
+            <span class="h-1 w-1 rounded-full bg-coral"></span>
+
+
+
+            <span>No artificial sweetener</span>
+
+
+
+            <span class="hidden h-1 w-1 rounded-full bg-coral sm:block"></span>
+
+
+
+            <span class="hidden sm:inline"> Best served chilled </span>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+  <!-- ======================================
+
+     PROBLEM → TRANSFORMATION
+
+\======================================= -->
+
+<section
+
+  id="transformation"
+
+  class="
+
+    page-section
+
+    relative overflow-hidden
+
+    bg-cream
+
+    px-5 py-28
+
+    md:px-8 md:py-36
+
+    lg:px-12 lg:py-44
+
+  "
+
+>
+
+  <div class="mx-auto max-w-[1600px]">
+
+
+
+    <!-- TOP LABEL -->
+
+    <div
+
+      class="
+
+        mb-10 flex items-center gap-3
+
+        text-xs font-bold uppercase
+
+        tracking-[0.18em]
+
+        text-leaf
+
+      "
+
+    >
+
+      <span class="h-2 w-2 rounded-full bg-coral"></span>
+
+      Why Nature’s Treat
+
+    </div>
+
+
+
+
+
+    <!-- MAIN STATEMENT -->
+
+    <div class="relative z-10 max-w-[1350px]">
+
+
+
+      <h2
+
+        class="
+
+          display-heading
+
+          text-[clamp(4rem,9vw,9rem)]
+
+          text-forest
+
+        "
+
+      >
+
+        Healthy shouldn’t
+
+        taste like a
+
+        <span class="relative inline-block text-leaf">
+
+
+
+          compromise.
+
+
+
+          <!-- coral hand-drawn strike -->
+
+          <svg
+
+            class="
+
+              absolute left-[-2%] top-1/2
+
+              h-8 w-[104%]
+
+              -translate-y-1/2
+
+              text-coral
+
+              pointer-events-none
+
+            "
+
+            viewBox="0 0 500 40"
+
+            preserveAspectRatio="none"
+
+          >
+
+            <path
+
+              d="M8 22C115 8 210 31 312 17C382 8 431 16 492 11"
+
+              stroke="currentColor"
+
+              stroke-width="8"
+
+              stroke-linecap="round"
+
+              fill="none"
+
+            />
+
+          </svg>
+
+
+
+        </span>
+
+      </h2>
+
+
+
+    </div>
+
+
+
+
+
+    <!-- STORY ROW -->
+
+    <div
+
+      class="
+
+        relative z-10
+
+        mt-16 grid gap-12
+
+        lg:mt-24 lg:grid-cols-[0.9fr_1.1fr]
+
+        lg:items-end
+
+      "
+
+    >
+
+
+
+      <!-- LEFT COPY -->
+
+      <div class="max-w-xl">
+
+
+
+        <p
+
+          class="
+
+            text-xl leading-relaxed
+
+            text-forest/85
+
+            md:text-2xl
+
+          "
+
+        >
+
+          You shouldn’t have to choose between
+
+          something you enjoy and ingredients
+
+          you recognise.
+
+        </p>
+
+
+
+        <p
+
+          class="
+
+            mt-6 max-w-lg
+
+            text-base leading-relaxed
+
+            text-forest/60
+
+          "
+
+        >
+
+          Nature’s Treat brings fruit, roots and
+
+          spices together in blends with character —
+
+          colourful, refreshing and made to fit
+
+          naturally into your everyday.
+
+        </p>
+
+
+
+
+
+        <!-- SMALL BELIEF LIST -->
+
+        <div
+
+          class="
+
+            mt-10 flex flex-wrap gap-3
+
+          "
+
+        >
+
+          <span class="belief-pill">
+
+            Real fruit
+
+          </span>
+
+
+
+          <span class="belief-pill">
+
+            Familiar ingredients
+
+          </span>
+
+
+
+          <span class="belief-pill">
+
+            No artificial sweetener
+
+          </span>
+
+        </div>
+
+
+
+      </div>
+
+
+
+
+
+      <!-- RIGHT VISUAL -->
+
+      <div
+
+        class="
+
+          relative
+
+          min-h-[480px]
+
+          md:min-h-[600px]
+
+        "
+
+      >
+
+
+
+        <!-- LARGE ORGANIC SHAPE -->
+
+        <div
+
+          class="
+
+            absolute inset-0
+
+            rounded-[48%_52%_44%_56%/55%_46%_54%_45%]
+
+            bg-[#DDEFD9]
+
+          "
+
+        ></div>
+
+
+
+
+
+        <!-- BOTTLE / IMAGE -->
+
+        <img
+
+          src="./assets/images//products/product-apple-ginger.png"
+
+          alt="Nature's Treat Apple Ginger"
+
+          class="
+
+            transformation-bottle
+
+            absolute left-1/2 top-1/2
+
+            z-10
+
+            h-[88%] w-auto
+
+            -translate-x-1/2 -translate-y-1/2
+
+            object-contain
+
+          " loading="lazy" decoding="async" />
+
+
+
+
+
+        <!-- FLOATING FRUIT SHAPES -->
+
+        <div
+
+          class="
+
+            botanical-decoration
+
+            left-[5%] top-[12%]
+
+            h-24 w-24
+
+            text-coral
+
+          "
+
+        >
+
+          <svg
+
+            viewBox="0 0 100 100"
+
+            fill="none"
+
+          >
+
+            <circle
+
+              cx="50"
+
+              cy="50"
+
+              r="34"
+
+              stroke="currentColor"
+
+              stroke-width="5"
+
+            />
+
+
+
+            <path
+
+              d="M50 16C59 8 67 8 74 13"
+
+              stroke="currentColor"
+
+              stroke-width="5"
+
+              stroke-linecap="round"
+
+            />
+
+
+
+            <path
+
+              d="M50 17C40 8 33 10 27 16"
+
+              stroke="currentColor"
+
+              stroke-width="5"
+
+              stroke-linecap="round"
+
+            />
+
+          </svg>
+
+        </div>
+
+
+
+
+
+        <!-- LEAF -->
+
+        <svg
+
+          class="
+
+            absolute bottom-[10%] right-[4%]
+
+            h-28 w-28
+
+            rotate-12
+
+            text-leaf
+
+          "
+
+          viewBox="0 0 120 120"
+
+          fill="none"
+
+        >
+
+          <path
+
+            d="M25 94C49 67 57 43 58 18"
+
+            stroke="currentColor"
+
+            stroke-width="5"
+
+            stroke-linecap="round"
+
+          />
+
+
+
+          <path
+
+            d="M58 41C37 38 27 24 26 10C44 12 57 23 58 41Z"
+
+            fill="currentColor"
+
+          />
+
+
+
+          <path
+
+            d="M56 62C78 51 94 56 104 70C85 78 69 75 56 62Z"
+
+            fill="currentColor"
+
+          />
+
+        </svg>
+
+
+
+
+
+        <!-- SMALL TEXT NOTE -->
+
+        <div
+
+          class="
+
+            absolute bottom-6 left-6
+
+            z-20 max-w-[190px]
+
+            rounded-2xl
+
+            bg-cream/90
+
+            p-4
+
+            text-xs font-semibold
+
+            leading-relaxed
+
+            text-forest
+
+            backdrop-blur-sm
+
+          "
+
+        >
+
+          Good ingredients.
+
+          Good flavour.
+
+          No unnecessary drama.
+
+        </div>
+
+
+
+      </div>
+
+
+
+    </div>
+
+
+
+  </div>
+
+</section>
+
+
+
+<!-- ======================================
+
+     BENEFITS
+
+\======================================= -->
+
+<section
+
+  id="benefits"
+
+  class="
+
+    page-section
+
+    relative overflow-hidden
+
+    bg-forest
+
+    px-5 py-28
+
+    text-cream
+
+    md:px-8 md:py-36
+
+    lg:px-12 lg:py-44
+
+  "
+
+>
+
+  <div class="mx-auto max-w-[1600px]">
+
+
+
+    <!-- HEADER -->
+
+    <div
+
+      class="
+
+        relative z-20
+
+        mb-16
+
+        max-w-[950px]
+
+        md:mb-24
+
+      "
+
+    >
+
+      <div
+
+        class="
+
+          mb-5 flex items-center gap-3
+
+          text-xs font-bold uppercase
+
+          tracking-[0.18em]
+
+          text-[#B6DDBA]
+
+        "
+
+      >
+
+        <span class="h-2 w-2 rounded-full bg-coral"></span>
+
+        What’s inside matters
+
+      </div>
+
+
+
+      <h2
+
+        class="
+
+          display-heading
+
+          text-[clamp(4rem,8vw,8rem)]
+
+          text-cream
+
+        "
+
+      >
+
+        Nothing weird.
+
+        <br />
+
+        Just
+
+        <span class="relative inline-block text-coral">
+
+          good things.
+
+
+
+          <svg
+
+            class="
+
+              absolute -bottom-3 left-0
+
+              h-5 w-full
+
+              text-[#EFFAF1]
+
+            "
+
+            viewBox="0 0 360 22"
+
+            preserveAspectRatio="none"
+
+          >
+
+            <path
+
+              d="M4 15C77 6 136 18 205 9C264 2 306 7 356 4"
+
+              stroke="currentColor"
+
+              stroke-width="5"
+
+              stroke-linecap="round"
+
+              fill="none"
+
+            />
+
+          </svg>
+
+        </span>
+
+      </h2>
+
+    </div>
+
+
+
+
+
+    <!-- CONTENT -->
+
+    <div
+
+      class="
+
+        relative
+
+        grid gap-14
+
+        lg:grid-cols-[1fr_0.9fr_1fr]
+
+        lg:items-center
+
+      "
+
+    >
+
+
+
+      <!-- LEFT BENEFITS -->
+
+      <div class="space-y-10">
+
+
+
+        <article class="benefit-item">
+
+          <span class="benefit-number">01</span>
+
+
+
+          <h3 class="benefit-title">
+
+            Fruit-led blends
+
+          </h3>
+
+
+
+          <p class="benefit-copy">
+
+            Familiar fruits, roots and spices
+
+            combined with real character.
+
+          </p>
+
+        </article>
+
+
+
+
+
+        <article class="benefit-item">
+
+          <span class="benefit-number">02</span>
+
+
+
+          <h3 class="benefit-title">
+
+            No artificial sweetener
+
+          </h3>
+
+
+
+          <p class="benefit-copy">
+
+            Good flavour doesn’t need unnecessary
+
+            extras getting in the way.
+
+          </p>
+
+        </article>
+
+
+
+      </div>
+
+
+
+
+
+      <!-- CENTER PRODUCT -->
+
+      <div
+
+        class="
+
+          relative
+
+          mx-auto
+
+          min-h-[520px]
+
+          w-full
+
+          max-w-[420px]
+
+          md:min-h-[620px]
+
+        "
+
+      >
+
+
+
+        <!-- soft organic halo -->
+
+        <div
+
+          class="
+
+            absolute left-1/2 top-1/2
+
+            h-[78%] w-[78%]
+
+            -translate-x-1/2 -translate-y-1/2
+
+            rounded-[48%_52%_45%_55%/55%_45%_55%_45%]
+
+            bg-[#2D5A33]
+
+          "
+
+        ></div>
+
+
+
+        <!-- radial glow -->
+
+        <div
+
+          class="
+
+            absolute left-1/2 top-1/2
+
+            h-[60%] w-[60%]
+
+            -translate-x-1/2 -translate-y-1/2
+
+            rounded-full
+
+            bg-[#40974D]/20
+
+            blur-3xl
+
+          "
+
+        ></div>
+
+
+
+        <!-- bottle -->
+
+        <img
+
+          src="./assets/images/products/product-glowmix.png"
+
+          alt="Nature's Treat GlowMix"
+
+          class="
+
+            benefits-bottle
+
+            absolute left-1/2 top-1/2
+
+            z-10
+
+            h-[90%] w-auto
+
+            -translate-x-1/2 -translate-y-1/2
+
+            object-contain
+
+          " loading="lazy" decoding="async" />
+
+
+
+
+
+        <!-- DECORATIVE ORANGE -->
+
+        <svg
+
+          class="
+
+            absolute -left-4 top-[16%]
+
+            h-24 w-24
+
+            text-coral
+
+          "
+
+          viewBox="0 0 100 100"
+
+          fill="none"
+
+        >
+
+          <circle
+
+            cx="50"
+
+            cy="50"
+
+            r="34"
+
+            stroke="currentColor"
+
+            stroke-width="5"
+
+          />
+
+
+
+          <path
+
+            d="M50 17C55 9 63 7 72 9"
+
+            stroke="currentColor"
+
+            stroke-width="5"
+
+            stroke-linecap="round"
+
+          />
+
+
+
+          <path
+
+            d="M45 25C39 18 34 16 27 17"
+
+            stroke="currentColor"
+
+            stroke-width="4"
+
+            stroke-linecap="round"
+
+          />
+
+        </svg>
+
+
+
+
+
+        <!-- LEAF -->
+
+        <svg
+
+          class="
+
+            absolute -right-5 bottom-[15%]
+
+            h-28 w-28
+
+            rotate-12
+
+            text-[#6BB874]
+
+          "
+
+          viewBox="0 0 120 120"
+
+          fill="none"
+
+        >
+
+          <path
+
+            d="M25 94C49 67 57 43 58 18"
+
+            stroke="currentColor"
+
+            stroke-width="5"
+
+            stroke-linecap="round"
+
+          />
+
+
+
+          <path
+
+            d="M58 41C37 38 27 24 26 10C44 12 57 23 58 41Z"
+
+            fill="currentColor"
+
+          />
+
+
+
+          <path
+
+            d="M56 62C78 51 94 56 104 70C85 78 69 75 56 62Z"
+
+            fill="currentColor"
+
+          />
+
+        </svg>
+
+
+
+
+
+        <!-- SPARK -->
+
+        <div
+
+          class="
+
+            absolute right-[10%] top-[8%]
+
+            text-coral
+
+            text-3xl
+
+          "
+
+        ><span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L13.8 8.2L20 10L13.8 11.8L12 18L10.2 11.8L4 10L10.2 8.2L12 2Z" fill="currentColor"/></svg></span></div>
+
+
+
+      </div>
+
+
+
+
+
+      <!-- RIGHT BENEFITS -->
+
+      <div class="space-y-10">
+
+
+
+        <article class="benefit-item">
+
+          <span class="benefit-number">03</span>
+
+
+
+          <h3 class="benefit-title">
+
+            Four distinct blends
+
+          </h3>
+
+
+
+          <p class="benefit-copy">
+
+            Different flavours and personalities,
+
+            depending on what you’re in the mood for.
+
+          </p>
+
+        </article>
+
+
+
+
+
+        <article class="benefit-item">
+
+          <span class="benefit-number">04</span>
+
+
+
+          <h3 class="benefit-title">
+
+            Best served chilled
+
+          </h3>
+
+
+
+          <p class="benefit-copy">
+
+            Cold, refreshing and ready to fit
+
+            naturally into your day.
+
+          </p>
+
+        </article>
+
+
+
+      </div>
+
+
+
+    </div>
+
+
+
+
+
+    <!-- BOTTOM STATEMENT -->
+
+    <div
+
+      class="
+
+        mt-20 flex flex-col gap-6
+
+        border-t border-white/15 pt-8
+
+        md:flex-row md:items-end
+
+        md:justify-between
+
+      "
+
+    >
+
+      <p
+
+        class="
+
+          max-w-2xl
+
+          font-display
+
+          text-2xl font-semibold
+
+          leading-tight
+
+          text-cream
+
+          md:text-3xl
+
+        "
+
+      >
+
+        Good ingredients should feel simple.
+
+        Good flavour should feel effortless.
+
+      </p>
+
+
+
+      <span
+
+        class="
+
+          text-xs font-bold uppercase
+
+          tracking-[0.18em]
+
+          text-white/45
+
+        "
+
+      >
+
+        Nature’s Treat
+
+      </span>
+
+    </div>
+
+
+
+  </div>
+
+</section>
+
+ <!-- ======================================
+
+     BRAND STORY
+
+\======================================= -->
+
+<section
+
+  id="story"
+
+  class="
+
+    page-section
+
+    relative overflow-hidden
+
+    bg-cream
+
+    px-5 py-28
+
+    md:px-8 md:py-36
+
+    lg:px-12 lg:py-44
+
+  "
+
+>
+
+  <div class="mx-auto max-w-[1600px]">
+
+
+
+    <!-- SECTION INTRO -->
+
+    <div
+
+      class="
+
+        mb-16 grid gap-10
+
+        lg:grid-cols-[1.15fr_0.85fr]
+
+        lg:items-end
+
+        lg:gap-16
+
+      "
+
+    >
+
+      <div>
+
+        <div
+
+          class="
+
+            mb-5 flex items-center gap-3
+
+            text-xs font-bold uppercase
+
+            tracking-[0.18em]
+
+            text-leaf
+
+          "
+
+        >
+
+          <span class="h-2 w-2 rounded-full bg-coral"></span>
+
+          Our way
+
+        </div>
+
+
+
+        <h2
+
+          class="
+
+            display-heading
+
+            max-w-[1000px]
+
+            text-[clamp(4rem,8vw,8rem)]
+
+            text-forest
+
+          "
+
+        >
+
+          From nature,
+
+          <br />
+
+
+
+          <span class="relative inline-block text-leaf">
+
+            with personality.
+
+
+
+            <svg
+
+              class="
+
+                absolute -bottom-4 left-0
+
+                h-5 w-full
+
+                text-coral
+
+              "
+
+              viewBox="0 0 420 24"
+
+              preserveAspectRatio="none"
+
+            >
+
+              <path
+
+                d="M5 16C91 4 176 21 257 10C318 2 366 8 415 5"
+
+                stroke="currentColor"
+
+                stroke-width="6"
+
+                stroke-linecap="round"
+
+                fill="none"
+
+              />
+
+            </svg>
+
+          </span>
+
+        </h2>
+
+      </div>
+
+
+
+      <div class="max-w-md lg:justify-self-end">
+
+        <p
+
+          class="
+
+            text-lg leading-relaxed
+
+            text-forest/80
+
+          "
+
+        >
+
+          Nature’s Treat brings familiar fruits,
+
+          roots and spices together in blends
+
+          that feel fresh, colourful and full
+
+          of character.
+
+        </p>
+
+
+
+        <p
+
+          class="
+
+            mt-5 text-sm leading-relaxed
+
+            text-forest/55
+
+          "
+
+        >
+
+          No cold clinical wellness language.
+
+          No boring “healthy drink” personality.
+
+          Just good ingredients, bold flavour,
+
+          and a brand that actually feels alive.
+
+        </p>
+
+
+
+        <a
+
+          href="#"
+
+          class="
+
+            mt-7 inline-flex items-center
+
+            gap-3 font-bold text-forest
+
+          "
+
+        >
+
+          Our story
+
+          <span
+
+            class="
+
+              grid h-9 w-9 place-items-center
+
+              rounded-full bg-forest
+
+              text-cream
+
+              transition-transform duration-300
+
+              hover:rotate-45
+
+            "
+
+          >
+
+            ↗
+
+          </span>
+
+        </a>
+
+      </div>
+
+    </div>
+
+
+
+
+
+    <!-- EDITORIAL COLLAGE -->
+
+    <div
+
+      class="
+
+        relative
+
+        min-h-[760px]
+
+        md:min-h-[900px]
+
+        lg:min-h-[820px]
+
+      "
+
+    >
+
+
+
+      <!-- LARGE LIFESTYLE IMAGE -->
+
+      <div
+
+        class="
+
+          story-image-main
+
+          absolute left-0 top-0
+
+          h-[62%] w-[78%]
+
+          overflow-hidden
+
+          rounded-[2.2rem]
+
+          md:w-[66%]
+
+          lg:h-[78%] lg:w-[58%]
+
+        "
+
+      >
+
+        <img
+
+          src="./assets/images/lifestyles/product.png"
+
+          alt="Nature's Treat lifestyle"
+
+          class="
+
+            h-full w-full
+
+            object-cover
+
+          " loading="lazy" decoding="async" />
+
+      </div>
+
+
+
+
+
+      <!-- SECOND IMAGE -->
+
+      <div
+
+        class="
+
+          story-image-secondary
+
+          absolute right-0 top-[38%]
+
+          h-[40%] w-[48%]
+
+          overflow-hidden
+
+          rounded-[2rem]
+
+          border-[8px] border-cream
+
+          md:w-[42%]
+
+          lg:top-[12%]
+
+          lg:h-[48%]
+
+          lg:w-[34%]
+
+        "
+
+      >
+
+        <img
+
+          src="./assets/images/lifestyles/product2.png"
+
+          alt="Fresh fruit ingredients"
+
+          class="
+
+            h-full w-full
+
+            object-cover
+
+          " loading="lazy" decoding="async" />
+
+      </div>
+
+
+
+
+
+      <!-- FLOATING TEXT CARD -->
+
+      <div
+
+        class="
+
+          absolute bottom-[8%] left-[8%]
+
+          z-20
+
+          max-w-[300px]
+
+          rounded-[1.7rem]
+
+          bg-coral
+
+          p-6
+
+          text-forest
+
+          shadow-[0_20px_50px_rgba(33,69,38,0.08)]
+
+          md:left-[13%]
+
+          lg:bottom-[2%]
+
+          lg:left-[43%]
+
+        "
+
+      >
+
+        <span
+
+          class="
+
+            mb-4 block
+
+            text-[0.65rem] font-bold uppercase
+
+            tracking-[0.16em]
+
+          "
+
+        >
+
+          Our philosophy
+
+        </span>
+
+
+
+        <p
+
+          class="
+
+            font-display
+
+            text-2xl font-bold
+
+            leading-[1.05]
+
+          "
+
+        >
+
+          Fresh.
+
+          Colourful.
+
+          Straightforward.
+
+          Never boring.
+
+        </p>
+
+      </div>
+
+
+
+
+
+      <!-- OVERSIZED BACKGROUND WORD -->
+
+      <div
+
+        class="
+
+          pointer-events-none
+
+          absolute bottom-[2%] right-[-2%]
+
+          z-0
+
+          hidden
+
+          font-display
+
+          text-[clamp(7rem,15vw,15rem)]
+
+          font-extrabold
+
+          leading-none
+
+          tracking-[-0.08em]
+
+          text-forest/[0.055]
+
+          lg:block
+
+        "
+
+      >
+
+        GOODNESS
+
+      </div>
+
+
+
+
+
+      <!-- LEAF ILLUSTRATION -->
+
+      <svg
+
+        class="
+
+          absolute right-[5%] top-[2%]
+
+          z-20
+
+          h-28 w-28
+
+          rotate-[14deg]
+
+          text-leaf
+
+          md:h-36 md:w-36
+
+        "
+
+        viewBox="0 0 140 140"
+
+        fill="none"
+
+      >
+
+        <path
+
+          d="M31 112C59 79 66 52 67 21"
+
+          stroke="currentColor"
+
+          stroke-width="5"
+
+          stroke-linecap="round"
+
+        />
+
+
+
+        <path
+
+          d="M66 49C39 45 28 28 27 11C48 13 64 28 66 49Z"
+
+          fill="currentColor"
+
+        />
+
+
+
+        <path
+
+          d="M64 72C91 58 111 63 124 80C100 89 80 86 64 72Z"
+
+          fill="currentColor"
+
+        />
+
+      </svg>
+
+
+
+
+
+      <!-- FRUIT DOODLE -->
+
+      <svg
+
+        class="
+
+          absolute bottom-[25%] right-[13%]
+
+          z-20
+
+          h-20 w-20
+
+          text-coral
+
+          md:h-24 md:w-24
+
+        "
+
+        viewBox="0 0 100 100"
+
+        fill="none"
+
+      >
+
+        <circle
+
+          cx="50"
+
+          cy="52"
+
+          r="30"
+
+          stroke="currentColor"
+
+          stroke-width="5"
+
+        />
+
+
+
+        <path
+
+          d="M48 22C51 12 60 8 70 10"
+
+          stroke="currentColor"
+
+          stroke-width="5"
+
+          stroke-linecap="round"
+
+        />
+
+
+
+        <path
+
+          d="M50 22C42 14 34 14 26 18"
+
+          stroke="currentColor"
+
+          stroke-width="5"
+
+          stroke-linecap="round"
+
+        />
+
+      </svg>
+
+
+
+    </div>
+
+
+
+  </div>
+
+</section>
+
+
+
+<!-- ======================================
+
+     SOCIAL PROOF
+
+\======================================= -->
+
+<section
+
+  id="social-proof"
+
+  class="
+
+    page-section relative overflow-hidden
+
+    bg-cream px-5 py-28
+
+    md:px-8 md:py-36
+
+    lg:px-12 lg:py-44
+
+  "
+
+>
+
+  <div class="mx-auto max-w-[1600px]">
+
+
+
+    <!-- INTRO -->
+
+    <div
+
+      class="
+
+        mb-16 flex flex-col gap-8
+
+        md:mb-20 md:flex-row
+
+        md:items-end md:justify-between
+
+      "
+
+    >
+
+      <div>
+
+        <div
+
+          class="
+
+            mb-5 flex items-center gap-3
+
+            text-xs font-bold uppercase
+
+            tracking-[0.18em]
+
+            text-leaf
+
+          "
+
+        >
+
+          <span class="h-2 w-2 rounded-full bg-coral"></span>
+
+          The good word
+
+        </div>
+
+
+
+        <h2
+
+          class="
+
+            display-heading
+
+            max-w-[950px]
+
+            text-[clamp(4rem,8vw,8rem)]
+
+            text-forest
+
+          "
+
+        >
+
+          People are
+
+          <span class="relative inline-block text-leaf">
+
+            drinking it up.
+
+
+
+            <svg
+
+              class="
+
+                absolute -bottom-3 left-0
+
+                h-5 w-full text-coral
+
+              "
+
+              viewBox="0 0 420 24"
+
+              preserveAspectRatio="none"
+
+            >
+
+              <path
+
+                d="M5 16C92 3 169 21 253 10C314 3 367 9 415 5"
+
+                stroke="currentColor"
+
+                stroke-width="6"
+
+                stroke-linecap="round"
+
+                fill="none"
+
+              />
+
+            </svg>
+
+          </span>
+
+        </h2>
+
+      </div>
+
+
+
+      <p
+
+        class="
+
+          max-w-sm text-sm
+
+          leading-relaxed text-forest/55
+
+          md:text-base
+
+        "
+
+      >
+
+        Real reactions, favourite flavours
+
+        and everyday moments from the
+
+        Nature’s Treat community.
+
+      </p>
+
+    </div>
+
+
+
+
+
+    <!-- FEATURED TESTIMONIAL -->
+
+    <div
+
+      class="
+
+        testimonial-stage
+
+        relative overflow-hidden
+
+        rounded-[2.5rem]
+
+        bg-forest
+
+        px-7 py-10
+
+        text-cream
+
+        md:px-12 md:py-14
+
+        lg:px-16 lg:py-16
+
+      "
+
+    >
+
+
+
+      <!-- QUOTE MARK -->
+
+      <div
+
+        class="
+
+          absolute -right-4 -top-14
+
+          font-display
+
+          text-[15rem] font-bold
+
+          leading-none text-white/[0.06]
+
+          md:text-[20rem]
+
+        "
+
+      >
+
+        “
+
+      </div>
+
+
+
+
+
+      <div
+
+        class="
+
+          relative z-10 grid gap-12
+
+          lg:grid-cols-[1.2fr_0.8fr]
+
+          lg:items-end
+
+      "
+
+      >
+
+
+
+        <!-- QUOTE AREA -->
+
+        <div>
+
+
+
+          <span
+
+            class="
+
+              mb-8 inline-flex
+
+              rounded-full
+
+              border border-white/20
+
+              px-4 py-2
+
+              text-[0.65rem] font-bold
+
+              uppercase tracking-[0.16em]
+
+              text-white/65
+
+            "
+
+          >
+
+            Customer stories
+
+          </span>
+
+
+
+          <blockquote
+
+            id="featured-quote"
+            aria-live="polite"
+
+            class="
+
+              max-w-[950px]
+
+              font-display
+
+              text-[clamp(2.5rem,5vw,5.6rem)]
+
+              font-semibold
+
+              leading-[0.98]
+
+              tracking-[-0.05em]
+
+            "
+
+          >
+
+            “Add your strongest verified
+
+            customer quote here.”
+
+          </blockquote>
+
+
+
+        </div>
+
+
+
+
+
+        <!-- PERSON / META -->
+
+        <div
+
+          class="
+
+            flex items-center gap-4
+
+            lg:justify-self-end
+
+          "
+
+        >
+
+          <div
+
+            id="testimonial-avatar"
+
+            class="
+
+              h-14 w-14 overflow-hidden
+
+              rounded-full bg-leaf
+
+            "
+
+          >
+
+            <!-- Add customer image if permission exists -->
+
+          </div>
+
+
+
+          <div>
+
+            <div
+
+              id="testimonial-name"
+
+              class="font-bold"
+
+            >
+
+              Customer name
+
+            </div>
+
+
+
+            <div
+
+              id="testimonial-meta"
+
+              class="
+
+                mt-1 text-xs
+
+                text-white/55
+
+              "
+
+            >
+
+              Favourite flavour
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+      </div>
+
+
+
+
+
+      <!-- TESTIMONIAL CONTROLS -->
+
+      <div
+
+        class="
+
+          relative z-10
+
+          mt-14 flex items-center
+
+          justify-between
+
+          border-t border-white/15
+
+          pt-6
+
+        "
+
+      >
+
+
+
+        <div
+
+          class="
+
+            text-[0.65rem] font-bold
+
+            uppercase tracking-[0.16em]
+
+            text-white/40
+
+          "
+
+        >
+
+          Community notes
+
+        </div>
+
+
+
+        <div class="flex gap-2">
+
+
+
+          <button
+
+            class="testimonial-arrow"
+
+            id="testimonial-prev"
+
+            aria-label="Previous testimonial"
+
+          ><span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 6L5 12L11 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+
+
+
+          <button
+
+            class="testimonial-arrow"
+
+            id="testimonial-next"
+
+            aria-label="Next testimonial"
+
+          ><span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 6L19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+
+
+
+        </div>
+
+
+
+      </div>
+
+
+
+    </div>
+
+
+
+
+
+    <!-- COMMUNITY IMAGE STRIP -->
+
+    <div
+
+      class="
+
+        community-strip
+
+        mt-8 flex gap-4
+
+        overflow-x-auto pb-4
+
+      "
+
+    >
+
+
+
+      <div class="community-card">
+
+        <img
+
+          src="./assets/images/lifestyles/man_holding.png"
+
+          alt="Nature's Treat community lifestyle" loading="lazy" decoding="async" />
+
+      </div>
+
+
+
+      <div class="community-card">
+
+        <img
+
+          src="./assets/images/lifestyles/lady_on_the_beach.png"
+
+          alt="Nature's Treat community lifestyle" loading="lazy" decoding="async" />
+
+      </div>
+
+
+
+      <div class="community-card">
+
+        <img
+
+          src="./assets/images/lifestyles/lady-holding.png"
+
+          alt="Nature's Treat community lifestyle" loading="lazy" decoding="async" />
+
+      </div>
+
+
+
+      <div class="community-card">
+
+        <img
+
+          src="./assets/images/lifestyles/ladies_holding_in_up.png"
+
+          alt="Nature's Treat community lifestyle" loading="lazy" decoding="async" />
+
+      </div>
+      <div class="community-card">
+
+        <img
+
+          src="./assets/images/lifestyles/lady_with_laptop.png"
+
+          alt="Nature's Treat community lifestyle" loading="lazy" decoding="async" />
+
+      </div>
+
+
+
+    </div>
+
+
+
+  </div>
+
+</section>
+
+<!-- ======================================
+
+     FINAL CTA
+
+\======================================= -->
+
+<section
+
+  id="final-cta"
+
+  class="
+
+    page-section
+
+    relative overflow-hidden
+
+    bg-forest
+
+    px-5 py-24
+
+    text-cream
+
+    md:px-8 md:py-32
+
+    lg:px-12 lg:py-36
+
+  "
+
+>
+
+  <!-- GIANT BACKGROUND TYPE -->
+
+  <div
+
+    class="
+
+      pointer-events-none
+
+      absolute left-1/2 top-1/2
+
+      -translate-x-1/2 -translate-y-1/2
+
+      whitespace-nowrap
+
+      font-display
+
+      text-[clamp(8rem,20vw,23rem)]
+
+      font-extrabold
+
+      leading-none
+
+      tracking-[-0.09em]
+
+      text-white/[0.035]
+
+    "
+
+  >
+
+    GOOD STUFF
+
+  </div>
+
+
+
+
+
+  <!-- CORAL ORGANIC SHAPE -->
+
+  <div
+
+    class="
+
+      absolute -right-[12%] -top-[20%]
+
+      h-[520px] w-[520px]
+
+      rounded-[44%_56%_57%_43%/49%_41%_59%_51%]
+
+      bg-coral
+
+      opacity-90
+
+      md:h-[720px] md:w-[720px]
+
+      lg:right-[-7%]
+
+    "
+
+  ></div>
+
+
+
+
+
+  <div
+
+    class="
+
+      relative z-10
+
+      mx-auto
+
+      grid max-w-[1600px]
+
+      gap-16
+
+      lg:grid-cols-[0.85fr_1.15fr]
+
+      lg:items-center
+
+    "
+
+  >
+
+
+
+    <!-- COPY -->
+
+    <div class="relative z-20">
+
+
+
+      <div
+
+        class="
+
+          mb-5 flex items-center gap-3
+
+          text-xs font-bold uppercase
+
+          tracking-[0.18em]
+
+          text-[#B6DDBA]
+
+        "
+
+      >
+
+        <span class="h-2 w-2 rounded-full bg-coral"></span>
+
+
+
+        Ready when you are
+
+      </div>
+
+
+
+
+
+      <h2
+
+        class="
+
+          display-heading
+
+          max-w-[750px]
+
+          text-[clamp(4.2rem,8vw,8.5rem)]
+
+          text-cream
+
+        "
+
+      >
+
+        Bring the
+
+        <span class="relative inline-block text-coral">
+
+          good stuff
+
+        </span>
+
+        home.
+
+      </h2>
+
+
+
+
+
+      <p
+
+        class="
+
+          mt-8 max-w-md
+
+          text-base leading-relaxed
+
+          text-white/70
+
+          md:text-lg
+
+        "
+
+      >
+
+        Four fruit-forward blends.
+
+        Plenty of reasons to keep one cold.
+
+      </p>
+
+
+
+
+
+      <div
+
+        class="
+
+          mt-10 flex flex-wrap
+
+          items-center gap-4
+
+        "
+
+      >
+
+        <a
+
+          href="#products"
+
+          class="
+
+            group inline-flex
+
+            items-center gap-4
+
+            rounded-full
+
+            bg-coral
+
+            px-7 py-4
+
+            font-bold
+
+            text-forest
+
+            transition-all duration-300
+
+            hover:-translate-y-1
+
+          "
+
+        >
+
+          Shop all flavours
+
+
+
+          <span
+
+            class="
+
+              grid h-8 w-8
+
+              place-items-center
+
+              rounded-full
+
+              bg-forest
+
+              text-cream
+
+              transition-transform duration-300
+
+              group-hover:translate-x-1
+
+            "
+
+          >
+
+            →
+
+          </span>
+
+        </a>
+
+
+
+
+
+        <span
+
+          class="
+
+            text-xs font-bold
+
+            uppercase tracking-[0.16em]
+
+            text-white/45
+
+          "
+
+        >
+
+          Best served chilled
+
+        </span>
+
+      </div>
+
+
+
+    </div>
+
+
+
+
+
+    <!-- PRODUCT CAMPAIGN COMPOSITION -->
+
+    <div
+
+      class="
+
+        final-product-scene
+
+        relative
+
+        min-h-[570px]
+
+        md:min-h-[680px]
+
+        lg:min-h-[720px]
+
+      "
+
+    >
+
+
+
+      <!-- CREAM BACKDROP -->
+
+      <div
+
+        class="
+
+          absolute
+
+          left-1/2 top-1/2
+
+          h-[78%] w-[82%]
+
+          -translate-x-1/2 -translate-y-1/2
+
+          rounded-[49%_51%_42%_58%/55%_44%_56%_45%]
+
+          bg-cream
+
+        "
+
+      ></div>
+
+
+
+
+
+      <!-- MELAPINE -->
+
+      <img
+
+        src="./assets/images/products/product-melapine.png"
+
+        alt="Nature's Treat Melapine"
+
+        class="
+
+          final-bottle final-bottle-1
+
+          absolute
+
+          bottom-[8%] left-[2%]
+
+          z-10
+
+          h-[66%]
+
+          w-auto
+
+          object-contain
+
+        " loading="lazy" decoding="async" />
+
+
+
+
+
+      <!-- APPLE GINGER -->
+
+      <img
+
+        src="./assets/images/products/product-apple-ginger.png"
+
+        alt="Nature's Treat Apple Ginger"
+
+        class="
+
+          final-bottle final-bottle-2
+
+          absolute
+
+          bottom-[5%] left-[24%]
+
+          z-20
+
+          h-[78%]
+
+          w-auto
+
+          object-contain
+
+        " loading="lazy" decoding="async" />
+
+
+
+
+
+      <!-- GLOWMIX -->
+
+      <img
+
+        src="./assets/images/products/product-glowmix.png"
+
+        alt="Nature's Treat GlowMix"
+
+        class="
+
+          final-bottle final-bottle-3
+
+          absolute
+
+          bottom-[4%] right-[20%]
+
+          z-30
+
+          h-[82%]
+
+          w-auto
+
+          object-contain
+
+        " loading="lazy" decoding="async" />
+
+
+
+
+
+      <!-- BEETFIRE -->
+
+      <img
+
+        src="./assets/images/products/product-beetfire.png"
+
+        alt="Nature's Treat Beetfire"
+
+        class="
+
+          final-bottle final-bottle-4
+
+          absolute
+
+          bottom-[8%] right-[1%]
+
+          z-10
+
+          h-[68%]
+
+          w-auto
+
+          object-contain
+
+        " loading="lazy" decoding="async" />
+
+
+
+
+
+      <!-- APPLE DOODLE -->
+
+      <svg
+
+        class="
+
+          absolute left-[3%] top-[7%]
+
+          z-20 h-20 w-20
+
+          rotate-[-12deg]
+
+          text-coral
+
+        "
+
+        viewBox="0 0 100 100"
+
+        fill="none"
+
+      >
+
+        <circle
+
+          cx="50"
+
+          cy="54"
+
+          r="29"
+
+          stroke="currentColor"
+
+          stroke-width="5"
+
+        />
+
+
+
+        <path
+
+          d="M49 25C51 15 59 10 70 10"
+
+          stroke="currentColor"
+
+          stroke-width="5"
+
+          stroke-linecap="round"
+
+        />
+
+
+
+        <path
+
+          d="M50 25C41 17 33 16 25 20"
+
+          stroke="currentColor"
+
+          stroke-width="5"
+
+          stroke-linecap="round"
+
+        />
+
+      </svg>
+
+
+
+
+
+      <!-- LEAF -->
+
+      <svg
+
+        class="
+
+          absolute right-[1%] top-[8%]
+
+          z-20 h-28 w-28
+
+          rotate-[18deg]
+
+          text-leaf
+
+        "
+
+        viewBox="0 0 120 120"
+
+        fill="none"
+
+      >
+
+        <path
+
+          d="M25 94C49 67 57 43 58 18"
+
+          stroke="currentColor"
+
+          stroke-width="5"
+
+          stroke-linecap="round"
+
+        />
+
+
+
+        <path
+
+          d="M58 41C37 38 27 24 26 10C44 12 57 23 58 41Z"
+
+          fill="currentColor"
+
+        />
+
+
+
+        <path
+
+          d="M56 62C78 51 94 56 104 70C85 78 69 75 56 62Z"
+
+          fill="currentColor"
+
+        />
+
+      </svg>
+
+
+
+
+
+      <!-- SPARKS -->
+
+      <div
+
+        class="
+
+          absolute left-[14%] top-[35%]
+
+          z-20 text-3xl text-coral
+
+        "
+
+      ><span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L13.8 8.2L20 10L13.8 11.8L12 18L10.2 11.8L4 10L10.2 8.2L12 2Z" fill="currentColor"/></svg></span></div>
+
+
+
+      <div
+
+        class="
+
+          absolute bottom-[14%] right-[5%]
+
+          z-20 text-2xl text-leaf
+
+        "
+
+      ><span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L13.8 8.2L20 10L13.8 11.8L12 18L10.2 11.8L4 10L10.2 8.2L12 2Z" fill="currentColor"/></svg></span></div>
+
+
+
+    </div>
+
+
+
+  </div>
+
+</section>
+
+    </main>
+
+
+<footer id="footer" class="relative overflow-hidden bg-forest text-cream">
+ 
+  <!-- PLAY ZONE: slice the fruit -->
+  <div id="play-zone" class="relative h-[80svh] min-h-[560px] overflow-hidden">
+    <canvas
+      id="slice-canvas"
+      class="absolute inset-0 h-full w-full"
+      style="touch-action: pan-y"
+      aria-hidden="true"
+    ></canvas>
+ 
+    <div
+      class="pointer-events-none relative z-10 mx-auto flex h-full max-w-[1600px] flex-col justify-between px-5 pb-8 pt-20 md:px-8 lg:px-12"
+    >
+      <div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+        <div>
+          <h2 class="display-heading max-w-[900px] text-[clamp(3rem,8vw,7.5rem)] text-cream">
+            Slice the
+            <span class="relative inline-block text-coral">
+              good stuff.
+              <svg
+                class="absolute -bottom-3 left-0 h-4 w-full text-cream"
+                viewBox="0 0 400 24"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M4 16C83 5 159 20 239 10C301 2 342 8 396 5"
+                  stroke="currentColor"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+              </svg>
+            </span>
+          </h2>
+          <p class="mt-6 max-w-sm text-sm leading-relaxed text-cream/60">
+            Sweep your cursor or swipe across the fruit. Every slice is a point.
+          </p>
+        </div>
+ 
+        <div class="flex items-center gap-3">
+          <div class="rounded-full border border-white/20 px-5 py-3 text-xs font-bold uppercase tracking-[0.16em]">
+            Score
+            <span id="slice-score" class="ml-2 inline-block font-display text-xl text-coral">0</span>
+          </div>
+          <button
+            id="slice-freeze"
+            type="button"
+            aria-pressed="false"
+            class="pointer-events-auto rounded-full bg-coral px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-forest"
+          >
+            Freeze
+          </button>
+        </div>
+      </div>
+ 
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <span class="text-xs font-bold uppercase tracking-[0.16em] text-cream/40">
+          Real fruit • Real colour • Real good
+        </span>
+        <a
+          href="#products"
+          class="pointer-events-auto group inline-flex items-center gap-4 rounded-full bg-coral px-7 py-4 font-bold text-forest"
+        >
+          Shop the flavours
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-forest text-cream">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- LINKS -->
+  <div class="mx-auto max-w-[1600px] px-5 md:px-8 lg:px-12">
+    <div
+      class="grid gap-14 border-t border-white/15 pt-12 md:grid-cols-2 lg:grid-cols-[1.2fr_0.7fr_0.7fr_0.8fr] lg:gap-10"
+    >
+      <div class="max-w-sm">
+        <a href="#hero" class="inline-block">
+          <div class="font-display text-3xl font-bold tracking-[-0.04em]">Nature’s Treat</div>
+          <div class="mt-2 text-[0.58rem] font-bold uppercase tracking-[0.24em] text-[#B6DDBA]">
+            Nature’s Wellness
+          </div>
+        </a>
+        <p class="mt-6 max-w-xs text-sm leading-relaxed text-cream/60">
+          Fruit-forward blends made for everyday refreshment, flavour and a little more personality.
+        </p>
+        <div class="mt-7 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#B6DDBA]">
+          <span class="h-2 w-2 rounded-full bg-coral"></span>
+          Nature, turned all the way up
+        </div>
+      </div>
+ 
+      <div>
+        <h3 class="footer-heading">Shop</h3>
+        <nav class="footer-links">
+          <a href="#products">All flavours</a>
+          <a href="#products">Apple Ginger</a>
+          <a href="#products">Melapine</a>
+          <a href="#products">Beetfire</a>
+          <a href="#products">GlowMix</a>
+        </nav>
+      </div>
+ 
+      <div>
+        <h3 class="footer-heading">Discover</h3>
+        <nav class="footer-links">
+          <a href="#story">Our story</a>
+          <a href="#benefits">Why Nature’s Treat</a>
+          <a href="#social-proof">Community</a>
+          <a href="#">FAQ</a>
+          <a href="#">Contact</a>
+        </nav>
+      </div>
+ 
+      <div>
+        <h3 class="footer-heading">Follow</h3>
+        <nav class="footer-links">
+          <a href="#">Instagram ↗</a>
+          <a href="#">TikTok ↗</a>
+          <a href="#">Facebook ↗</a>
+        </nav>
+      </div>
+    </div>
+ 
+    <div
+      class="mt-16 flex flex-col gap-5 border-t border-white/15 py-7 text-[0.7rem] font-medium text-cream/50 md:flex-row md:items-center md:justify-between"
+    >
+      <div>© <span data-current-year>2026</span> Nature’s Treat. All rights reserved.</div>
+      <div class="flex flex-wrap gap-x-5 gap-y-2">
+        <a href="#" class="hover:text-cream">Privacy</a>
+        <a href="#" class="hover:text-cream">Terms</a>
+        <a href="#" class="hover:text-cream">Shipping</a>
+        <a href="#" class="hover:text-cream">Returns</a>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- GIANT WORDMARK (main.js fits it to the exact container width) -->
+  <div class="footer-wordmark pointer-events-none relative overflow-hidden px-5 pt-6 text-center md:px-8 lg:px-12">
+    <div
+      id="footer-wordmark"
+      class="whitespace-nowrap font-display font-extrabold leading-[0.78] tracking-[-0.06em] text-cream"
+    >
+      NATURE’S TREAT
+    </div>
+  </div>
+</footer>
+    <!-- Motion libraries: required by ./js/main.js -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
+    <script src="../../../js/main.js" defer></script>
+
+  </body>
+
+</html>
