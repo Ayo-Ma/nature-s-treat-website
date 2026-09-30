@@ -1,6 +1,6 @@
 <!doctype html>
 
-<html lang="en">
+<html lang="en" class="is-loading">
 
   <head>
 
@@ -14,9 +14,41 @@
 
     <title>Nature's Treat — Fruit-forward wellness</title>
     <meta name="description" content="Nature's Treat fruit-forward wellness blends with bold flavour and a playful botanical point of view." />
-    <meta name="theme-color" content="#214526" />
+    <meta name="theme-color" content="#14331f" />
 
 
+
+    <!-- Critical Loader Styles (Instant FOUC Prevention) -->
+    <style>
+      html.is-loading, body.is-loading { overflow: hidden !important; }
+      #loader {
+        position: fixed; inset: 0; z-index: 99998;
+        display: grid; place-items: center;
+        background: #14331f; pointer-events: all;
+      }
+      .tree-stack {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+      }
+      svg#tree {
+        width: min(64vw, 270px); height: auto; overflow: visible;
+        transform-origin: 50% 95%;
+        animation: tree-sway 5s ease-in-out infinite alternate;
+      }
+      @keyframes tree-sway {
+        from { transform: rotate(-1.2deg); }
+        to { transform: rotate(1.2deg); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        svg#tree { animation: none; }
+        #loader, #flood { display: none !important; }
+        html.is-loading, body.is-loading { overflow: auto !important; }
+      }
+      #flood {
+        position: fixed; inset: 0; background: #c9d63e;
+        z-index: 99999; clip-path: circle(0px at 50% 45%);
+        pointer-events: none; will-change: clip-path, opacity;
+      }
+    </style>
 
     <!-- Fonts -->
 
@@ -33,8 +65,6 @@
       rel="stylesheet"
 
     />
-
-    <link rel="stylesheet" href="styles.css" />
 
 
 
@@ -100,7 +130,23 @@
 
 
 
-  <body class="bg-cream text-forest font-body antialiased overflow-x-hidden">
+  <body class="bg-cream text-forest font-body antialiased overflow-x-hidden is-loading">
+
+    <!-- ======================================
+         PAGE LOADER (Tree Blossoming & Circular Transition)
+    ======================================= -->
+    <div id="loader" aria-hidden="true">
+      <div class="tree-stack">
+        <svg id="tree" viewBox="0 0 200 240" aria-hidden="true">
+          <g id="ground"></g>
+          <g id="branches" fill="none" stroke="#eef3dc" stroke-linecap="round"></g>
+          <g id="leaves"></g>
+          <g id="fruit"></g>
+        </svg>
+      </div>
+    </div>
+    <div id="flood" aria-hidden="true"></div>
+    <script src="./js/loader.js"></script>
 
     <!-- ======================================
 
@@ -142,7 +188,7 @@
 
           id="mobile-menu-button"
 
-          class="header-mobile-button flex h-11 w-11 items-center justify-center rounded-full border border-white/40 text-white lg:hidden"
+          class="header-mobile-button flex h-10 items-center gap-2 rounded-full border border-white/40 px-3.5 text-white transition-colors duration-300 lg:hidden"
 
           aria-label="Open menu"
 
@@ -152,7 +198,12 @@
 
         >
 
-          <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8H20M4 16H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span class="mobile-button-icon flex h-4 w-4 items-center justify-center" aria-hidden="true">
+            <svg class="icon-menu h-4 w-4" viewBox="0 0 24 24" fill="none"><path d="M4 8H20M4 16H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg class="icon-close hidden h-4 w-4" viewBox="0 0 24 24" fill="none"><path d="M6 18L18 6M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+
+          <span class="mobile-button-text text-xs font-bold uppercase tracking-wider">Menu</span>
 
         </button>
 
@@ -198,7 +249,7 @@
 
             href="#products"
 
-            class="header-outline-action hidden rounded-full border border-white/50 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white hover:text-forest sm:inline-flex"
+            class="header-outline-action hidden rounded-full border border-white/50 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20 hover:border-white hover:text-white sm:inline-flex"
 
           >
 
@@ -226,19 +277,33 @@
 
       </div>
 
-      <!-- MOBILE NAV PANEL -->
-      <div id="mobile-nav" class="mobile-nav lg:hidden" aria-hidden="true">
-        <nav class="mobile-nav-inner" aria-label="Mobile navigation">
-          <a href="#products">Shop</a>
-          <a href="#products">Flavours</a>
-          <a href="#story">Our Story</a>
-          <a href="#benefits">Why Nature’s Treat</a>
-          <a href="#social-proof">Community</a>
-          <a href="#products" class="mobile-nav-cta">Shop the flavours <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 6L19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        </nav>
+    </header>
+
+    <!-- MOBILE NAV PANEL (Top-level viewport drawer) -->
+    <div id="mobile-nav" class="mobile-nav lg:hidden" aria-hidden="true">
+      <!-- Close bar inside mobile menu -->
+      <div class="mobile-nav-top flex items-center justify-between pb-4">
+        <span class="text-xs uppercase tracking-[0.22em] font-bold text-coral">Nature’s Treat</span>
+        <button
+          id="mobile-nav-close"
+          type="button"
+          class="mobile-nav-close-btn flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-cream transition hover:border-coral hover:text-coral"
+          aria-label="Close menu"
+        >
+          <span>Close</span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
 
-    </header>
+      <nav class="mobile-nav-inner" aria-label="Mobile navigation">
+        <a href="#products">Shop</a>
+        <a href="#products">Flavours</a>
+        <a href="#story">Our Story</a>
+        <a href="#benefits">Why Nature’s Treat</a>
+        <a href="#social-proof">Community</a>
+        <a href="#products" class="mobile-nav-cta">Shop the flavours <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 6L19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </nav>
+    </div>
 
 
 
@@ -658,342 +723,331 @@
 
           <!-- PRODUCTS -->
 
-          <div
+          <!-- PRODUCTS (Infinite marquee on mobile, 4-column static lineup on desktop) -->
+          <div class="product-marquee-wrapper relative overflow-hidden" aria-label="Pick your flavour lineup">
+            <div class="product-track product-marquee-track">
+              <!-- Set 1 (Desktop grid contents & mobile first set) -->
+              <div class="product-cards-group flex gap-5 shrink-0 lg:contents">
+                <!-- APPLE GINGER -->
+                <article class="product-card group">
+                  <div class="product-image-wrap">
+                    <img
+                      src="./assets/images/lifestyles/apple-ginger.png"
+                      alt="Nature's Treat Apple Ginger"
+                      class="product-image" loading="lazy" decoding="async" />
 
-            class="product-track flex gap-5 overflow-x-auto pb-6 lg:grid lg:grid-cols-4 lg:overflow-visible"
+                    <!-- decorative leaf -->
+                    <svg
+                      class="absolute right-5 top-5 h-14 w-14 rotate-12 text-leaf/50 transition-transform duration-500 group-hover:rotate-[-8deg]"
+                      viewBox="0 0 100 100"
+                      fill="none"
+                    >
+                      <path
+                        d="M25 77C46 56 53 36 54 16"
+                        stroke="currentColor"
+                        stroke-width="4"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M53 37C33 35 25 22 23 9C40 12 53 21 53 37Z"
+                        fill="currentColor"
+                      />
+                      <path
+                        d="M51 56C69 47 82 51 92 62C77 68 63 66 51 56Z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                  </div>
 
-          >
+                  <div class="product-info">
+                    <div>
+                      <span class="product-number">01</span>
+                      <h3 class="product-title">Apple Ginger</h3>
+                      <p class="product-copy">
+                        Crisp apple with a warm ginger kick and a bright lemon
+                        finish.
+                      </p>
+                    </div>
 
-            <!-- APPLE GINGER -->
+                    <a href="#" class="product-link">
+                      Explore
+                      <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </div>
+                </article>
 
-            <article class="product-card group">
+                <!-- MELAPINE -->
+                <article class="product-card group">
+                  <div class="product-image-wrap">
+                    <img
+                      src="./assets/images/lifestyles/melapine.png"
+                      alt="Nature's Treat Melapine"
+                      class="product-image" loading="lazy" decoding="async" />
 
-              <div class="product-image-wrap">
+                    <span
+                      class="absolute left-5 top-5 rounded-full bg-coral px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.13em] text-forest"
+                    >
+                      Tropical
+                    </span>
+                  </div>
 
-                <img
+                  <div class="product-info">
+                    <div>
+                      <span class="product-number">02</span>
+                      <h3 class="product-title">Melapine</h3>
+                      <p class="product-copy">
+                        Watermelon, pineapple and ginger made for bright, tropical
+                        refreshment.
+                      </p>
+                    </div>
 
-                  src="./assets/images/lifestyles/apple-ginger.png"
+                    <a href="#" class="product-link">
+                      Explore
+                      <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </div>
+                </article>
 
-                  alt="Nature's Treat Apple Ginger"
+                <!-- BEETFIRE -->
+                <article class="product-card group">
+                  <div class="product-image-wrap">
+                    <img
+                      src="./assets/images/lifestyles/beetfire.png"
+                      alt="Nature's Treat Beetfire"
+                      class="product-image" loading="lazy" decoding="async" />
 
-                  class="product-image" loading="lazy" decoding="async" />
+                    <!-- small botanical spark -->
+                    <div class="absolute bottom-5 right-5 text-coral"><span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L13.8 8.2L20 10L13.8 11.8L12 18L10.2 11.8L4 10L10.2 8.2L12 2Z" fill="currentColor"/></svg></span></div>
+                  </div>
 
+                  <div class="product-info">
+                    <div>
+                      <span class="product-number">03</span>
+                      <h3 class="product-title">Beetfire</h3>
+                      <p class="product-copy">
+                        Beetroot, apple, lemon, ginger and cucumber in one bold
+                        blend.
+                      </p>
+                    </div>
 
+                    <a href="#" class="product-link">
+                      Explore
+                      <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </div>
+                </article>
 
-                <!-- decorative leaf -->
+                <!-- GLOWMIX -->
+                <article class="product-card group">
+                  <div class="product-image-wrap">
+                    <img
+                      src="./assets/images/lifestyles/glowmix.png"
+                      alt="Nature's Treat GlowMix"
+                      class="product-image" loading="lazy" decoding="async" />
 
-                <svg
+                    <svg
+                      class="absolute left-5 top-5 h-12 w-12 text-coral"
+                      viewBox="0 0 60 60"
+                      fill="none"
+                    >
+                      <circle cx="30" cy="30" r="6" fill="currentColor" />
+                      <path
+                        d="
+                    M30 4V17
+                    M30 43V56
+                    M4 30H17
+                    M43 30H56
+                    M11 11L20 20
+                    M40 40L49 49
+                    M49 11L40 20
+                    M20 40L11 49
+                  "
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </div>
 
-                  class="absolute right-5 top-5 h-14 w-14 rotate-12 text-leaf/50 transition-transform duration-500 group-hover:rotate-[-8deg]"
+                  <div class="product-info">
+                    <div>
+                      <span class="product-number">04</span>
+                      <h3 class="product-title">GlowMix</h3>
+                      <p class="product-copy">
+                        Carrot, orange and turmeric, warmed with ginger and black
+                        pepper.
+                      </p>
+                    </div>
 
-                  viewBox="0 0 100 100"
-
-                  fill="none"
-
-                >
-
-                  <path
-
-                    d="M25 77C46 56 53 36 54 16"
-
-                    stroke="currentColor"
-
-                    stroke-width="4"
-
-                    stroke-linecap="round"
-
-                  />
-
-                  <path
-
-                    d="M53 37C33 35 25 22 23 9C40 12 53 21 53 37Z"
-
-                    fill="currentColor"
-
-                  />
-
-                  <path
-
-                    d="M51 56C69 47 82 51 92 62C77 68 63 66 51 56Z"
-
-                    fill="currentColor"
-
-                  />
-
-                </svg>
-
+                    <a href="#" class="product-link">
+                      Explore
+                      <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </div>
+                </article>
               </div>
 
+              <!-- Set 2 (Mobile duplicated set for seamless infinite scroll) -->
+              <div class="product-cards-group flex gap-5 shrink-0 lg:hidden" aria-hidden="true">
+                <!-- APPLE GINGER (Duplicate) -->
+                <article class="product-card group">
+                  <div class="product-image-wrap">
+                    <img
+                      src="./assets/images/lifestyles/apple-ginger.png"
+                      alt=""
+                      class="product-image" loading="lazy" decoding="async" />
 
+                    <!-- decorative leaf -->
+                    <svg
+                      class="absolute right-5 top-5 h-14 w-14 rotate-12 text-leaf/50 transition-transform duration-500 group-hover:rotate-[-8deg]"
+                      viewBox="0 0 100 100"
+                      fill="none"
+                    >
+                      <path
+                        d="M25 77C46 56 53 36 54 16"
+                        stroke="currentColor"
+                        stroke-width="4"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M53 37C33 35 25 22 23 9C40 12 53 21 53 37Z"
+                        fill="currentColor"
+                      />
+                      <path
+                        d="M51 56C69 47 82 51 92 62C77 68 63 66 51 56Z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                  </div>
 
-              <div class="product-info">
+                  <div class="product-info">
+                    <div>
+                      <span class="product-number">01</span>
+                      <h3 class="product-title">Apple Ginger</h3>
+                      <p class="product-copy">
+                        Crisp apple with a warm ginger kick and a bright lemon
+                        finish.
+                      </p>
+                    </div>
 
-                <div>
+                    <a href="#" class="product-link" tabindex="-1">
+                      Explore
+                      <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </div>
+                </article>
 
-                  <span class="product-number">01</span>
+                <!-- MELAPINE (Duplicate) -->
+                <article class="product-card group">
+                  <div class="product-image-wrap">
+                    <img
+                      src="./assets/images/lifestyles/melapine.png"
+                      alt=""
+                      class="product-image" loading="lazy" decoding="async" />
 
+                    <span
+                      class="absolute left-5 top-5 rounded-full bg-coral px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.13em] text-forest"
+                    >
+                      Tropical
+                    </span>
+                  </div>
 
+                  <div class="product-info">
+                    <div>
+                      <span class="product-number">02</span>
+                      <h3 class="product-title">Melapine</h3>
+                      <p class="product-copy">
+                        Watermelon, pineapple and ginger made for bright, tropical
+                        refreshment.
+                      </p>
+                    </div>
 
-                  <h3 class="product-title">Apple Ginger</h3>
+                    <a href="#" class="product-link" tabindex="-1">
+                      Explore
+                      <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </div>
+                </article>
 
+                <!-- BEETFIRE (Duplicate) -->
+                <article class="product-card group">
+                  <div class="product-image-wrap">
+                    <img
+                      src="./assets/images/lifestyles/beetfire.png"
+                      alt=""
+                      class="product-image" loading="lazy" decoding="async" />
 
+                    <!-- small botanical spark -->
+                    <div class="absolute bottom-5 right-5 text-coral"><span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L13.8 8.2L20 10L13.8 11.8L12 18L10.2 11.8L4 10L10.2 8.2L12 2Z" fill="currentColor"/></svg></span></div>
+                  </div>
 
-                  <p class="product-copy">
+                  <div class="product-info">
+                    <div>
+                      <span class="product-number">03</span>
+                      <h3 class="product-title">Beetfire</h3>
+                      <p class="product-copy">
+                        Beetroot, apple, lemon, ginger and cucumber in one bold
+                        blend.
+                      </p>
+                    </div>
 
-                    Crisp apple with a warm ginger kick and a bright lemon
+                    <a href="#" class="product-link" tabindex="-1">
+                      Explore
+                      <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </div>
+                </article>
 
-                    finish.
+                <!-- GLOWMIX (Duplicate) -->
+                <article class="product-card group">
+                  <div class="product-image-wrap">
+                    <img
+                      src="./assets/images/lifestyles/glowmix.png"
+                      alt=""
+                      class="product-image" loading="lazy" decoding="async" />
 
-                  </p>
+                    <svg
+                      class="absolute left-5 top-5 h-12 w-12 text-coral"
+                      viewBox="0 0 60 60"
+                      fill="none"
+                    >
+                      <circle cx="30" cy="30" r="6" fill="currentColor" />
+                      <path
+                        d="
+                    M30 4V17
+                    M30 43V56
+                    M4 30H17
+                    M43 30H56
+                    M11 11L20 20
+                    M40 40L49 49
+                    M49 11L40 20
+                    M20 40L11 49
+                  "
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </div>
 
-                </div>
+                  <div class="product-info">
+                    <div>
+                      <span class="product-number">04</span>
+                      <h3 class="product-title">GlowMix</h3>
+                      <p class="product-copy">
+                        Carrot, orange and turmeric, warmed with ginger and black
+                        pepper.
+                      </p>
+                    </div>
 
-
-
-                <a href="#" class="product-link">
-
-                  Explore
-
-                  <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-
-                </a>
-
+                    <a href="#" class="product-link" tabindex="-1">
+                      Explore
+                      <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </div>
+                </article>
               </div>
-
-            </article>
-
-
-
-            <!-- MELAPINE -->
-
-            <article class="product-card group">
-
-              <div class="product-image-wrap">
-
-                <img
-
-                  src="./assets/images/lifestyles/melapine.png"
-
-                  alt="Nature's Treat Melapine"
-
-                  class="product-image" loading="lazy" decoding="async" />
-
-
-
-                <span
-
-                  class="absolute left-5 top-5 rounded-full bg-coral px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.13em] text-forest"
-
-                >
-
-                  Tropical
-
-                </span>
-
-              </div>
-
-
-
-              <div class="product-info">
-
-                <div>
-
-                  <span class="product-number">02</span>
-
-
-
-                  <h3 class="product-title">Melapine</h3>
-
-
-
-                  <p class="product-copy">
-
-                    Watermelon, pineapple and ginger made for bright, tropical
-
-                    refreshment.
-
-                  </p>
-
-                </div>
-
-
-
-                <a href="#" class="product-link">
-
-                  Explore
-
-                  <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-
-                </a>
-
-              </div>
-
-            </article>
-
-
-
-            <!-- BEETFIRE -->
-
-            <article class="product-card group">
-
-              <div class="product-image-wrap">
-
-                <img
-
-                  src="./assets/images/lifestyles/beetfire.png"
-
-                  alt="Nature's Treat Beetfire"
-
-                  class="product-image" loading="lazy" decoding="async" />
-
-
-
-                <!-- small botanical spark -->
-
-                <div class="absolute bottom-5 right-5 text-coral"><span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L13.8 8.2L20 10L13.8 11.8L12 18L10.2 11.8L4 10L10.2 8.2L12 2Z" fill="currentColor"/></svg></span></div>
-
-              </div>
-
-
-
-              <div class="product-info">
-
-                <div>
-
-                  <span class="product-number">03</span>
-
-
-
-                  <h3 class="product-title">Beetfire</h3>
-
-
-
-                  <p class="product-copy">
-
-                    Beetroot, apple, lemon, ginger and cucumber in one bold
-
-                    blend.
-
-                  </p>
-
-                </div>
-
-
-
-                <a href="#" class="product-link">
-
-                  Explore
-
-                  <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-
-                </a>
-
-              </div>
-
-            </article>
-
-
-
-            <!-- GLOWMIX -->
-
-            <article class="product-card group">
-
-              <div class="product-image-wrap">
-
-                <img
-
-                  src="./assets/images/lifestyles/glowmix.png"
-
-                  alt="Nature's Treat GlowMix"
-
-                  class="product-image" loading="lazy" decoding="async" />
-
-
-
-                <svg
-
-                  class="absolute left-5 top-5 h-12 w-12 text-coral"
-
-                  viewBox="0 0 60 60"
-
-                  fill="none"
-
-                >
-
-                  <circle cx="30" cy="30" r="6" fill="currentColor" />
-
-                  <path
-
-                    d="
-
-                M30 4V17
-
-                M30 43V56
-
-                M4 30H17
-
-                M43 30H56
-
-                M11 11L20 20
-
-                M40 40L49 49
-
-                M49 11L40 20
-
-                M20 40L11 49
-
-              "
-
-                    stroke="currentColor"
-
-                    stroke-width="3"
-
-                    stroke-linecap="round"
-
-                  />
-
-                </svg>
-
-              </div>
-
-
-
-              <div class="product-info">
-
-                <div>
-
-                  <span class="product-number">04</span>
-
-
-
-                  <h3 class="product-title">GlowMix</h3>
-
-
-
-                  <p class="product-copy">
-
-                    Carrot, orange and turmeric, warmed with ginger and black
-
-                    pepper.
-
-                  </p>
-
-                </div>
-
-
-
-                <a href="#" class="product-link">
-
-                  Explore
-
-                  <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7H17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-
-                </a>
-
-              </div>
-
-            </article>
-
+            </div>
           </div>
 
 
@@ -3246,106 +3300,87 @@
 
 
           <button
-
             class="testimonial-arrow"
-
             id="testimonial-next"
-
             aria-label="Next testimonial"
-
-          ><span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 6L19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-
-
-
+          >
+            <span class="motion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 6L19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
         </div>
-
-
-
       </div>
-
-
-
     </div>
 
+    <!-- COMMUNITY IMAGE STRIP (Infinite Scrolling Marquee) -->
+    <div class="community-marquee-wrapper relative mt-12 overflow-hidden py-4" aria-label="Nature's Treat Community Gallery">
+      <div class="community-marquee-track flex gap-6 select-none">
+        <!-- Set 1 -->
+        <div class="community-card-group flex gap-6 shrink-0">
+          <div class="community-card">
+            <img src="./assets/images/lifestyles/man_holding.png" alt="Nature's Treat Apple Ginger moment" loading="lazy" decoding="async" />
+            <div class="community-card-overlay">
+              <span class="community-pill"><span class="pill-dot"></span>Apple Ginger • Pure energy</span>
+            </div>
+          </div>
+          <div class="community-card">
+            <img src="./assets/images/lifestyles/lady_on_the_beach.png" alt="Nature's Treat beach wellness" loading="lazy" decoding="async" />
+            <div class="community-card-overlay">
+              <span class="community-pill"><span class="pill-dot"></span>Beach vibe • 100% Raw</span>
+            </div>
+          </div>
+          <div class="community-card">
+            <img src="./assets/images/lifestyles/lady-holding.png" alt="Nature's Treat Melapine daily ritual" loading="lazy" decoding="async" />
+            <div class="community-card-overlay">
+              <span class="community-pill"><span class="pill-dot"></span>Melapine • Daily ritual</span>
+            </div>
+          </div>
+          <div class="community-card">
+            <img src="./assets/images/lifestyles/ladies_holding_in_up.png" alt="Friends enjoying Nature's Treat" loading="lazy" decoding="async" />
+            <div class="community-card-overlay">
+              <span class="community-pill"><span class="pill-dot"></span>Community • Good times</span>
+            </div>
+          </div>
+          <div class="community-card">
+            <img src="./assets/images/lifestyles/lady_with_laptop.png" alt="Nature's Treat GlowMix workday recharge" loading="lazy" decoding="async" />
+            <div class="community-card-overlay">
+              <span class="community-pill"><span class="pill-dot"></span>GlowMix • Workday recharge</span>
+            </div>
+          </div>
+        </div>
 
-
-
-
-    <!-- COMMUNITY IMAGE STRIP -->
-
-    <div
-
-      class="
-
-        community-strip
-
-        mt-8 flex gap-4
-
-        overflow-x-auto pb-4
-
-      "
-
-    >
-
-
-
-      <div class="community-card">
-
-        <img
-
-          src="./assets/images/lifestyles/man_holding.png"
-
-          alt="Nature's Treat community lifestyle" loading="lazy" decoding="async" />
-
+        <!-- Set 2 (Duplicate for seamless infinite marquee loop) -->
+        <div class="community-card-group flex gap-6 shrink-0" aria-hidden="true">
+          <div class="community-card">
+            <img src="./assets/images/lifestyles/man_holding.png" alt="" loading="lazy" decoding="async" />
+            <div class="community-card-overlay">
+              <span class="community-pill"><span class="pill-dot"></span>Apple Ginger • Pure energy</span>
+            </div>
+          </div>
+          <div class="community-card">
+            <img src="./assets/images/lifestyles/lady_on_the_beach.png" alt="" loading="lazy" decoding="async" />
+            <div class="community-card-overlay">
+              <span class="community-pill"><span class="pill-dot"></span>Beach vibe • 100% Raw</span>
+            </div>
+          </div>
+          <div class="community-card">
+            <img src="./assets/images/lifestyles/lady-holding.png" alt="" loading="lazy" decoding="async" />
+            <div class="community-card-overlay">
+              <span class="community-pill"><span class="pill-dot"></span>Melapine • Daily ritual</span>
+            </div>
+          </div>
+          <div class="community-card">
+            <img src="./assets/images/lifestyles/ladies_holding_in_up.png" alt="" loading="lazy" decoding="async" />
+            <div class="community-card-overlay">
+              <span class="community-pill"><span class="pill-dot"></span>Community • Good times</span>
+            </div>
+          </div>
+          <div class="community-card">
+            <img src="./assets/images/lifestyles/lady_with_laptop.png" alt="" loading="lazy" decoding="async" />
+            <div class="community-card-overlay">
+              <span class="community-pill"><span class="pill-dot"></span>GlowMix • Workday recharge</span>
+            </div>
+          </div>
+        </div>
       </div>
-
-
-
-      <div class="community-card">
-
-        <img
-
-          src="./assets/images/lifestyles/lady_on_the_beach.png"
-
-          alt="Nature's Treat community lifestyle" loading="lazy" decoding="async" />
-
-      </div>
-
-
-
-      <div class="community-card">
-
-        <img
-
-          src="./assets/images/lifestyles/lady-holding.png"
-
-          alt="Nature's Treat community lifestyle" loading="lazy" decoding="async" />
-
-      </div>
-
-
-
-      <div class="community-card">
-
-        <img
-
-          src="./assets/images/lifestyles/ladies_holding_in_up.png"
-
-          alt="Nature's Treat community lifestyle" loading="lazy" decoding="async" />
-
-      </div>
-      <div class="community-card">
-
-        <img
-
-          src="./assets/images/lifestyles/lady_with_laptop.png"
-
-          alt="Nature's Treat community lifestyle" loading="lazy" decoding="async" />
-
-      </div>
-
-
-
     </div>
 
 
@@ -4158,7 +4193,7 @@
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
-    <script src="../../../js/main.js" defer></script>
+    <script src="./js/main.js" defer></script>
 
   </body>
 

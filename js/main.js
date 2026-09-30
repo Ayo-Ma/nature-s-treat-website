@@ -29,6 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------- mobile nav ---------- */
   const mobileMenuButton = $("#mobile-menu-button");
   const mobileNav = $("#mobile-nav");
+  const mobileNavClose = $("#mobile-nav-close");
   $$("#mobile-nav a").forEach((a, i) => a.style.setProperty("--i", i));
 
   const setMobileMenu = (open) => {
@@ -38,17 +39,30 @@ document.addEventListener("DOMContentLoaded", () => {
       "aria-label",
       open ? "Close menu" : "Open menu",
     );
+    const btnText = mobileMenuButton.querySelector(".mobile-button-text");
+    if (btnText) btnText.textContent = open ? "Close" : "Menu";
+    const iconMenu = mobileMenuButton.querySelector(".icon-menu");
+    const iconClose = mobileMenuButton.querySelector(".icon-close");
+    if (iconMenu && iconClose) {
+      iconMenu.classList.toggle("hidden", open);
+      iconClose.classList.toggle("hidden", !open);
+    }
     mobileNav.setAttribute("aria-hidden", String(!open));
     mobileNav.classList.toggle("is-open", open);
     document.body.classList.toggle("menu-open", open);
     if (lenis) open ? lenis.stop() : lenis.start();
   };
+
   mobileMenuButton?.addEventListener("click", () =>
     setMobileMenu(mobileMenuButton.getAttribute("aria-expanded") !== "true"),
   );
+  mobileNavClose?.addEventListener("click", () => setMobileMenu(false));
   $$("#mobile-nav a").forEach((l) =>
     l.addEventListener("click", () => setMobileMenu(false)),
   );
+  mobileNav?.addEventListener("click", (e) => {
+    if (e.target === mobileNav) setMobileMenu(false);
+  });
   document.addEventListener(
     "keydown",
     (e) => e.key === "Escape" && setMobileMenu(false),
@@ -160,6 +174,9 @@ document.addEventListener("DOMContentLoaded", () => {
      ========================================================== */
   if (!canAnimate) {
     loader?.remove();
+    $("#flood")?.remove();
+    document.documentElement.classList.remove("is-loading");
+    document.body.classList.remove("is-loading");
     return;
   }
 
@@ -277,7 +294,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("pointerover", (e) => {
       dot.classList.toggle(
         "is-hover",
-        Boolean(e.target.closest("a, button, .product-card")),
+        Boolean(e.target.closest("a, button, .product-card, .community-card")),
       );
       dot.classList.toggle(
         "is-play",
@@ -439,49 +456,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ---------- intro: loader -> hero ---------- */
-  const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
+  /* ---------- intro: tree loader complete -> hero reveal ---------- */
+  const intro = gsap.timeline({ defaults: { ease: "expo.out" }, paused: true });
   const finishIntro = () => {
     document.documentElement.classList.remove("is-loading");
+    document.body.classList.remove("is-loading");
     lenis?.start();
     ScrollTrigger.refresh();
   };
 
-  if (loader) {
-    const countEl = $(".loader-count", loader);
-    const counter = { v: 0 };
-    intro
-      .from(".loader-word", { yPercent: 110, duration: 0.9 }, 0)
-      .to(
-        counter,
-        {
-          v: 100,
-          duration: 1.4,
-          ease: "power2.inOut",
-          onUpdate: () => {
-            if (countEl) countEl.textContent = String(Math.round(counter.v));
-          },
-        },
-        0,
-      )
-      .to(
-        ".loader-inner",
-        { yPercent: -60, opacity: 0, duration: 0.6, ease: "power3.in" },
-        ">-0.05",
-      )
-      .to(
-        ".loader-panel-front",
-        { yPercent: -100, duration: 1.05, ease: "expo.inOut" },
-        "<0.15",
-      )
-      .to(
-        ".loader-panel-back",
-        { yPercent: -100, duration: 1.05, ease: "expo.inOut" },
-        "<0.12",
-      )
-      .set(loader, { display: "none" });
-  }
-  intro.addLabel("hero", loader ? "-=0.75" : 0);
+  intro.addLabel("hero", 0);
 
   if (heroWrap) {
     intro.fromTo(
@@ -549,6 +533,19 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   if (heroTicker) intro.from(heroTicker, { x: 420, duration: 1.3 }, "hero+=1");
   intro.add(finishIntro, "hero+=1.2");
+
+  // Play intro once tree loader finishes and circular flood begins unveiling the site
+  if (window.__loaderDone) {
+    intro.play();
+  } else {
+    window.addEventListener(
+      "loaderComplete",
+      () => {
+        intro.play();
+      },
+      { once: true },
+    );
+  }
 
   // idle hero life
   heroDeco.forEach((el, i) => {
