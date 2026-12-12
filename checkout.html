@@ -59,11 +59,14 @@
     </dialog>
 
     <main id="main">
-      <section class="nt-banner nt-banner--plain nt-banner--slim" aria-labelledby="checkout-title" data-reveal>
-        
-        <div class="nt-wrap nt-banner-copy">
-          <h1 class="nt-banner-title" id="checkout-title"><span class="nt-scribble">Checkout<svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C83 5 159 20 239 10C301 2 342 8 396 5" pathLength="1" stroke="currentColor" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke"/></svg></span></h1>
-          <p class="nt-banner-lede">Check your bag, tell us where it’s going, and we confirm it with you on WhatsApp before anything is charged.</p>
+      <section class="nt-banner nt-banner--stage nt-banner--slim" style="--bg:var(--mist);--juice:var(--leaf)" aria-labelledby="checkout-title" data-reveal>
+        <span class="nt-banner-word" aria-hidden="true"><span>nearly</span></span>
+        <div class="nt-wrap nt-banner-grid">
+          
+          <div class="nt-banner-copy">
+            <h1 class="nt-banner-title" id="checkout-title"><span class="nt-scribble">Checkout<svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C83 5 159 20 239 10C301 2 342 8 396 5" pathLength="1" stroke="currentColor" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke"/></svg></span></h1>
+            <p class="nt-banner-lede">Check your bag, tell us where it’s going, and we confirm it with you on WhatsApp before anything is charged.</p>
+          </div>
         </div>
       </section>
       <div class="nt-wrap">
@@ -208,6 +211,6 @@
       </div>
     </footer>
 
-    <script type="module" src="./js/pages/checkout.js"></script>
+    <script defer src="./js/dist/checkout.js"></script>
   </body>
 </html>

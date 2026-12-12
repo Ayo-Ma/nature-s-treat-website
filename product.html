@@ -23,7 +23,7 @@
     <script defer src="./js/vendor/gsap/SplitText.min.js"></script>
     <script defer src="./js/vendor/gsap/Observer.min.js"></script>
   </head>
-  <body class="nt-page">
+  <body class="nt-page nt-page--over">
     <a class="nt-skip" href="#main">Skip to product</a>
 
     <header class="nt-header">
@@ -60,6 +60,8 @@
     </dialog>
 
     <main id="main">
+      <div class="nt-pdp-top" id="pdp-top">
+      <span class="nt-pdp-word" id="stage-word" aria-hidden="true"></span>
       <div class="nt-wrap">
         <nav class="nt-crumbs" aria-label="Breadcrumb">
           <a href="./shop.html">Shop</a><span aria-hidden="true">/</span><span id="crumb-name" aria-current="page"></span>
@@ -68,7 +70,6 @@
         <section class="nt-pdp">
           <div class="nt-stage-col">
             <div class="nt-pstage" id="stage" data-pstage>
-              <span class="nt-pstage-word" id="stage-word" aria-hidden="true"></span>
               <span class="nt-pop-halo" aria-hidden="true"></span>
               <img class="nt-pstage-bottle" id="stage-bottle" src="./assets/images/bottles/apple-ginger.webp" srcset="./assets/images/bottles/apple-ginger-520.webp 167w, ./assets/images/bottles/apple-ginger.webp 320w" sizes="(min-width: 1024px) 280px, 200px" alt="" width="320" height="1000" fetchpriority="high" draggable="false" />
               <span class="nt-pop-shadow" aria-hidden="true"></span>
@@ -125,6 +126,7 @@
             </ul>
           </div>
         </section>
+      </div>
       </div>
 
       <section class="nt-pdp-section nt-pdp-section--mist" aria-labelledby="inside-title">
@@ -207,6 +209,6 @@
       </div>
     </footer>
 
-    <script type="module" src="./js/pages/product.js"></script>
+    <script defer src="./js/dist/product.js"></script>
   </body>
 </html>

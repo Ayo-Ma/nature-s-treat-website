@@ -7,9 +7,9 @@ colors:
   mist-deep: "#c9e6cf"
   white: "#ffffff"
   ink: "#17301c"
-  ink-2: "#3d5a42"
-  ink-3: "#56705b"
-  hairline: "rgba(33, 69, 38, 0.15)"
+  ink-2: "#2b4631"
+  ink-3: "#43594a"
+  hairline: "rgba(33, 69, 38, 0.26)"
   field-stroke: "#c9d4cb"
   leaf: "#40974d"
   leaf-ink: "#2c6e37"
@@ -224,8 +224,8 @@ A cool, fresh green family carrying one hot coral accent; the flavour colours of
 - **Deep Mist** (mist-deep): Hover on mist controls, disabled buttons, empty meter segments.
 - **White** (white): Cards, tiles, the bag drawer, sheets, inputs.
 - **Forest Ink** (ink): Headlines and body, 13:1 on mint; also selected chips and toasts.
-- **Moss Ink** (ink-2): Secondary text and ledes, 7:1 on mint.
-- **Lichen Ink** (ink-3): Captions, placeholders, counts, 5:1 on mint.
+- **Moss Ink** (ink-2): Secondary text and ledes, 9:1 on mint.
+- **Lichen Ink** (ink-3): Captions, placeholders, counts, 7:1 on mint.
 - **Hairline** (hairline): Dividers in lists, FAQ rows, drawer and toolbar edges, chip borders.
 - **Field Stroke** (field-stroke): Input, pack and shipping option borders at rest.
 
@@ -330,13 +330,13 @@ Rounded, bold and tactile.
 The homepage opens on one real bottle at a time (the original packshots, cropped to `assets/images/bottles/`), standing on a plain field of its flavour's soft colour, with the flavour's word ("zingy", "juicy", "bold", "golden") in giant lowercase Bricolage 800 behind it in a softened juice colour. Copy sits left on desktop (kicker, flavour name, tagline, ingredient pills, coral oval "Add to bag · price", Explore link) and below the bottle on phones. Tap the bottle, swipe it (it follows the finger), use the arrows or pick a mini-bottle tab and the next one pops in: the old bottle flies out, the background colour tweens, the giant word's letters drop out and bounce back as the new word. Autoplays every 5.5s with a coral progress bar and a pause button; pauses on hover, focus, off-screen or hidden tab, and never autoplays under reduced motion. The header is see-through over it with dark ink text.
 
 ### Product Stage (signature)
-The product page shows the same real bottle on its flavour colour in a rounded panel, the flavour name huge behind it, ingredient pills floating around it, and prev/next arrows at the bottom corners. Swipe or the arrows switch flavour with the same pop; Add to bag flies a copy of the bottle into the bag.
+The top of the product page is the flavour's soft colour edge to edge (`.nt-pdp-top`, under the see-through header), with the flavour's word in giant lowercase behind the bottle column only, so the buy column stays on clean colour. The real bottle stands in the left column with ingredient pills floating around it and prev/next arrows at the bottom corners. Swipe or the arrows switch flavour: the whole top tweens to the next colour and the bottle pops. Add to bag flies a copy of the bottle into the bag.
 
 ### Page Banner (signature)
-Every inner page opens with the hero's energy: a `.nt-banner` that slides up under the see-through header. Photo banners (Story full-height, Delivery, FAQ, Contact; about 66svh) put a full-bleed photo under the hero shade with a slow settle-in zoom; plain banners (Shop, Checkout, Privacy, Terms) use a deep-forest radial wash. Copy is left-aligned: a giant hero-cream Bricolage 800 headline (clamp 3 to 7.5rem, 12ch max, `--slim` banners 2.75 to 5.5rem) with the coral scribble on its last word, a cream lede, then the page's action (Shop search and chips, FAQ coral oval). Orange and sprig stickers hang off the right (one on phones). A coral ticker strip of real claims can follow (Shop, Delivery, FAQ). Legal and checkout banners carry no stickers and no ticker.
+Every inner page opens with the homepage's plain colour stage (`page_head` in the generator): a flat flavour soft colour edge to edge under the see-through header, a giant lowercase word behind in the juice colour mixed 74% into the background, the real bottles, and dark forest type. No photos and no shade. Story is full-height (apple-ginger, "flavour", all four bottles fanned, the word above their caps); Delivery (melapine, "chilled"), FAQ (glowmix, "asked") and Contact (beetfire, "hello") are 90svh with one or two bottles. On desktop the copy sits left and the bottles right, with the word behind the bottles and clear of the copy; on phones the bottles stand above the copy and the word rides high behind their necks. Slim mint banners (Shop, Checkout "nearly", Privacy, Terms) keep the giant word in a band above the title on phones and to the right on desktop; the Shop one adds four small bottles peeking up from its bottom edge. The headline is Bricolage 800 (clamp 3 to 7rem, 12ch, slim 2.75 to 5.5rem) with the coral scribble on its last word. A coral ticker strip of real claims can follow (Delivery, FAQ). Motion: the word lands and the bottles pop up in turn; on scroll the word slides, the bottles rise and spread and the copy fades.
 
 ### Product Tile (signature)
-White card (0.6rem padding) holding a 4:5 lifestyle photo with the cut-out bottle standing on its bottom-right corner, tilted 6deg and overhanging the photo edge. Hover lifts the card, zooms the photo 4% and rocks the bottle back. On Add, the bottle lifts off the tile into the bag. Below: Bricolage name, a one-line tag, price and a forest quick-add pill (coral "Notify me" for coming-soon flavours).
+White card (0.6rem padding) holding a 4:5 well of the flavour's soft colour (mint for mixed boxes) with the flavour's word in giant lowercase near the top (30cqi, juice mixed 74%) and the real bottle standing in front of it; mixed boxes fan their four bottles. Hover lifts the card and rocks the bottle back. On Add, the bottle lifts off the tile into the bag. Below: Bricolage name, a one-line tag, price and a forest quick-add pill (coral "Notify me" for coming-soon flavours). Every product carries its `word` in `products.js`.
 
 ### Scribble Underline (signature)
 A hand-drawn coral SVG stroke under one word of a headline, wiped on left to right with a `clip-path` inset over 1.1s once the headline reveals (on load inside banners). Clip-path, not stroke-dash: the stroke uses `non-scaling-stroke`, which breaks dash lengths on wide words.
@@ -345,10 +345,10 @@ A hand-drawn coral SVG stroke under one word of a headline, wiped on left to rig
 Leaf-sprig and orange line-art stickers (5 to 6rem, 4rem on small phones) hung off the corners of photos and notes, slightly rotated, floating 10px on a 7s loop, decorative and non-interactive.
 
 ### Shop Bar
-Shop results sit straight under a slim forest banner and one sticky bar: search plus sort on the first row; "All / Flavours / Mixed boxes / Coming soon" (forest when on) and taste chips (coral when on) in one scrolling row. No filter panels or sheets. Cards glide to their new places with GSAP Flip when anything changes; tastes with nothing behind them are disabled.
+Shop results sit straight under the slim banner and one sticky bar: search plus a custom sort menu on the first row; "All / Flavours / Mixed boxes / Coming soon" (forest when on) and taste chips (coral when on) in one scrolling row, each chip showing how many products it would give. The sort is a button (forest-ink outline, "Sort · Featured") opening a white listbox with a tick on the current choice: arrows, Home/End, Enter/Space, Escape and outside click all work, and it opens with a small GSAP pop. No filter panels or sheets. Cards glide to their new places with GSAP Flip when anything changes; tastes with nothing behind them are disabled.
 
 ### Motion (GSAP)
-GSAP 3.15 is self-hosted in `js/vendor/gsap` (core, ScrollTrigger, SplitText on every page; Observer on home and product; Flip on shop) and driven from `js/pages/motion.js`: section headlines split into words that rise and un-tilt, `data-reveal` blocks arrive in staggered batches, shelf tiles rise and their bottles pop with a wobble, photos drift in their frames, banners part as you scroll away, stickers spin with the scroll, and the real-days strip leans with scroll speed. Under reduced motion, or if GSAP fails to load, the CSS reveals take over and nothing stays hidden.
+Page scripts are bundled by esbuild into classic scripts in `js/dist/` (`npm run build`), so the site also works opened straight from disk. GSAP 3.15 is self-hosted in `js/vendor/gsap` (core, ScrollTrigger, SplitText on every page; Observer on home and product; Flip on shop) and driven from `js/pages/motion.js`: section headlines split into words that rise and un-tilt, `data-reveal` blocks arrive in staggered batches, shelf tiles rise and their bottles pop with a wobble, photos drift in their frames, banner words slide and bottles rise as you scroll away, stickers spin with the scroll, and the real-days strip leans with scroll speed. Under reduced motion, or if GSAP fails to load, the CSS reveals take over and nothing stays hidden.
 
 ### Tickers and Photo Marquee (signature)
 Coral (forest-deep text) or leaf-ink (mint text) strips of Bricolage 700 phrases separated by small icons, scrolling 38s, one reversed. The "real days" marquee scrolls tilted white-framed lifestyle photos over 60s. Both pause on hover and tap and stop under reduced motion.

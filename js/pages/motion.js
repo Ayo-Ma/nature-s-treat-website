@@ -113,12 +113,28 @@ function parallax(gsap) {
 
 /* Inner-page banners: the photo sinks and the words lift away as you scroll on. */
 function banners(gsap) {
+  const fine = matchMedia("(pointer: fine)").matches;
   document.querySelectorAll(".nt-banner").forEach((banner) => {
-    const st = { trigger: banner, start: "top top", end: "bottom top", scrub: true };
-    const img = banner.querySelector(".nt-banner-media img");
-    if (img) gsap.to(img, { yPercent: 18, ease: "none", scrollTrigger: st });
+    const word = banner.querySelector(".nt-banner-word span");
+    const bottles = [...banner.querySelectorAll(".nt-banner-bottle")];
     const copy = banner.querySelector(".nt-banner-copy");
-    if (copy) gsap.to(copy, { yPercent: -18, autoAlpha: 0.2, ease: "none", scrollTrigger: st });
+
+    // arrival: the word lands, then the bottles pop up one after another
+    const intro = gsap.timeline({ delay: 0.05 });
+    if (word) intro.from(word, { yPercent: 35, scale: 0.92, autoAlpha: 0, duration: 1.1, ease: "expo.out" }, 0);
+    if (bottles.length) intro.from(bottles, { yPercent: 40, rotation: (i) => (i % 2 ? 14 : -14), scale: 0.8, autoAlpha: 0, duration: 1, ease: "back.out(1.5)", stagger: 0.09 }, 0.15);
+
+    // leaving: the word slides, the bottles rise and spread, the copy fades
+    const st = { trigger: banner, start: "top top", end: "bottom top", scrub: true };
+    if (word) gsap.to(word, { xPercent: -14, ease: "none", scrollTrigger: st });
+    bottles.forEach((b, i) => gsap.to(b, { y: -40 - i * 18, x: (Number(b.style.getPropertyValue("--o")) || 0) * 24, ease: "none", scrollTrigger: st }));
+    if (copy) gsap.to(copy, { yPercent: -14, autoAlpha: 0.25, ease: "none", scrollTrigger: st });
+
+    // the word drifts against the pointer
+    if (fine && word) {
+      const wx = gsap.quickTo(word, "x", { duration: 0.9, ease: "power3" });
+      banner.addEventListener("pointermove", (e) => wx(((e.clientX / innerWidth) - 0.5) * -40));
+    }
   });
 }
 

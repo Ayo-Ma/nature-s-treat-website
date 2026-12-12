@@ -17,9 +17,9 @@
 
   /* ink */
   --ink: #17301c;           /* headlines and body, 13:1 on mint */
-  --ink-2: #3d5a42;         /* secondary text, 7:1 on mint */
-  --ink-3: #56705b;         /* captions, 5:1 on mint */
-  --hairline: rgba(33, 69, 38, 0.15);
+  --ink-2: #2b4631;         /* secondary text, 9:1 on mint */
+  --ink-3: #43594a;         /* captions, 7:1 on mint */
+  --hairline: rgba(33, 69, 38, 0.26);
 
   /* brand */
   --leaf: #40974d;

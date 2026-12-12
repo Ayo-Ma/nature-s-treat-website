@@ -85,11 +85,11 @@ function writeUrl() {
 }
 
 /* ---------- filtering + sorting ---------- */
-function passes(item, { ignoreTaste = false } = {}) {
+function passes(item, { ignoreTaste = false, view = state.view } = {}) {
   if (!matches(item, state.q)) return false;
-  if (state.view === "flavour" && item.type !== "flavour") return false;
-  if (state.view === "bundle" && item.type !== "bundle") return false;
-  if (state.view === "soon" && item.status !== "soon") return false;
+  if (view === "flavour" && item.type !== "flavour") return false;
+  if (view === "bundle" && item.type !== "bundle") return false;
+  if (view === "soon" && item.status !== "soon") return false;
   if (!ignoreTaste && state.taste.length && !state.taste.some((t) => item.tastes.includes(t))) return false;
   return true;
 }
@@ -114,7 +114,10 @@ const emptyEl = $("shop-empty");
 const clearAllBtn = $("shop-clear");
 const qEl = $("shop-q");
 const qClear = $("shop-q-clear");
-const sortEl = $("shop-sort");
+const sortBtn = $("sort-btn");
+const sortList = $("sort-list");
+const sortLabel = $("sort-label");
+const sortOpts = [...sortList.querySelectorAll("[data-sort]")];
 const bar = $("shopbar");
 const results = $("results");
 const viewChips = [...document.querySelectorAll("[data-view]")];
@@ -157,16 +160,94 @@ function render({ animate = true } = {}) {
   emptyEl.hidden = list.length > 0;
   clearAllBtn.hidden = !(state.q || state.view !== "all" || state.taste.length);
   qClear.hidden = !state.q;
-  sortEl.value = state.sort;
-  viewChips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.view === state.view)));
+  paintSort();
+  viewChips.forEach((c) => {
+    c.setAttribute("aria-pressed", String(c.dataset.view === state.view));
+    setCount(c, ITEMS.filter((i) => passes(i, { view: c.dataset.view })).length);
+  });
   tasteChips.forEach((c) => {
     const on = state.taste.includes(c.dataset.taste);
+    const n = ITEMS.filter((i) => passes(i, { ignoreTaste: true }) && i.tastes.includes(c.dataset.taste)).length;
     c.setAttribute("aria-pressed", String(on));
+    setCount(c, n);
     // a taste with nothing behind it (in this view and search) can't be picked
-    c.disabled = !on && !ITEMS.some((i) => passes(i, { ignoreTaste: true }) && i.tastes.includes(c.dataset.taste));
+    c.disabled = !on && n === 0;
   });
   writeUrl();
 }
+
+/* Each chip says how many products it would show. */
+function setCount(chip, n) {
+  let el = chip.querySelector(".nt-chip-count");
+  if (!el) {
+    el = document.createElement("span");
+    el.className = "nt-chip-count";
+    chip.append(el);
+  }
+  el.textContent = n;
+}
+
+/* ---------- the sort menu: a listbox, keyboard and pointer ---------- */
+let activeSort = 0;
+function paintSort() {
+  sortOpts.forEach((o) => o.setAttribute("aria-selected", String(o.dataset.sort === state.sort)));
+  const on = sortOpts.find((o) => o.dataset.sort === state.sort) || sortOpts[0];
+  sortLabel.textContent = on.textContent.trim();
+}
+function setActive(i) {
+  activeSort = (i + sortOpts.length) % sortOpts.length;
+  sortOpts.forEach((o, j) => o.classList.toggle("is-active", j === activeSort));
+  sortList.setAttribute("aria-activedescendant", sortOpts[activeSort].id);
+}
+const sortOpen = () => !sortList.hidden;
+function openSort() {
+  if (sortOpen()) return;
+  sortList.hidden = false;
+  sortBtn.setAttribute("aria-expanded", "true");
+  setActive(Math.max(0, sortOpts.findIndex((o) => o.dataset.sort === state.sort)));
+  sortList.focus({ preventScroll: true });
+  if (motionOn()) {
+    window.gsap.fromTo(sortList, { autoAlpha: 0, scale: 0.92, y: -8 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(1.8)" });
+    window.gsap.fromTo(sortOpts, { autoAlpha: 0, x: 10 }, { autoAlpha: 1, x: 0, duration: 0.3, ease: "power2.out", stagger: 0.03, delay: 0.05 });
+  }
+}
+function closeSort(focusBtn = true) {
+  if (!sortOpen()) return;
+  sortList.hidden = true;
+  sortBtn.setAttribute("aria-expanded", "false");
+  sortList.removeAttribute("aria-activedescendant");
+  if (focusBtn) sortBtn.focus({ preventScroll: true });
+}
+function chooseSort(i) {
+  const v = sortOpts[i].dataset.sort;
+  closeSort();
+  if (v === state.sort) return;
+  state.sort = v;
+  render();
+  bringResultsIntoView();
+}
+sortBtn.addEventListener("click", () => (sortOpen() ? closeSort() : openSort()));
+sortBtn.addEventListener("keydown", (e) => {
+  if (["ArrowDown", "ArrowUp"].includes(e.key)) { e.preventDefault(); openSort(); }
+});
+sortList.addEventListener("keydown", (e) => {
+  const keys = {
+    ArrowDown: () => setActive(activeSort + 1),
+    ArrowUp: () => setActive(activeSort - 1),
+    Home: () => setActive(0),
+    End: () => setActive(sortOpts.length - 1),
+    Enter: () => chooseSort(activeSort),
+    " ": () => chooseSort(activeSort),
+    Escape: () => closeSort(),
+  };
+  if (keys[e.key]) { e.preventDefault(); keys[e.key](); }
+  else if (e.key === "Tab") closeSort(false);
+});
+sortOpts.forEach((o, i) => {
+  o.addEventListener("click", () => chooseSort(i));
+  o.addEventListener("pointermove", () => activeSort !== i && setActive(i));
+});
+document.addEventListener("pointerdown", (e) => { if (sortOpen() && !e.target.closest("#sort")) closeSort(false); });
 
 /* Keep the first results in sight under the sticky bar. */
 function bringResultsIntoView(force = false) {
@@ -202,7 +283,6 @@ qClear.addEventListener("click", () => {
   render();
   qEl.focus();
 });
-sortEl.addEventListener("change", () => { state.sort = sortEl.value; render(); });
 viewChips.forEach((c) => c.addEventListener("click", () => {
   state.view = VIEWS.includes(c.dataset.view) ? c.dataset.view : "all";
   render();

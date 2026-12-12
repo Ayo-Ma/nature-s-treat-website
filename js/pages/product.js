@@ -22,6 +22,7 @@ let packId = PACKS.some((p) => p.id === params.get("pack")) ? params.get("pack")
 let qty = 1;
 const g = gsapReady() && !reduced ? window.gsap : null;
 const stage = $("stage");
+const pdpTop = $("pdp-top");
 const stageBottle = $("stage-bottle");
 const stageWord = $("stage-word");
 const stageIngs = $("stage-ings");
@@ -113,11 +114,11 @@ function renderPrice() {
 /* ---------- the stage: real bottle, giant name, ingredient pills ---------- */
 const srcsetOf = (b) => `${b.replace(".webp", "-520.webp")} 167w, ${b} 320w`;
 function paintColours(p) {
-  stage.style.setProperty("--bg", p.colors.soft);
-  stage.style.setProperty("--juice", p.colors.liquid);
+  pdpTop.style.setProperty("--bg", p.colors.soft);
+  pdpTop.style.setProperty("--juice", p.colors.liquid);
 }
 function paintStage(p) {
-  stageWord.innerHTML = p.name.split(" ").map((w) => `<span>${esc(w)}</span>`).join("");
+  stageWord.innerHTML = `<span>${esc(p.word || p.name)}</span>`;
   stageIngs.innerHTML = p.ingredients.slice(0, 5).map((i) => `<li>${esc(i)}</li>`).join("");
   stageBottle.srcset = srcsetOf(p.bottle);
   stageBottle.src = p.bottle;
@@ -139,7 +140,7 @@ function swapStage(p, dir) {
   swapTl
     .to(stageBottle, { x: 0, xPercent: -80 * dir, rotation: -14 * dir, scale: 0.85, autoAlpha: 0, duration: 0.4, ease: "power3.in" }, 0)
     .to([stageWord, stageIngs], { autoAlpha: 0, y: -20, duration: 0.3, ease: "power2.in" }, 0)
-    .to(stage, { "--bg": p.colors.soft, "--juice": p.colors.liquid, duration: 0.7, ease: "power2.inOut" }, 0)
+    .to(pdpTop, { "--bg": p.colors.soft, "--juice": p.colors.liquid, duration: 0.7, ease: "power2.inOut" }, 0)
     .call(() => paintStage(p), null, 0.4)
     .fromTo(stageBottle, { y: 0, xPercent: 80 * dir, rotation: 16 * dir, scale: 0.75, autoAlpha: 0 },
       { xPercent: 0, rotation: 0, scale: 1, autoAlpha: 1, duration: 0.9, ease: "back.out(1.5)" }, 0.42)

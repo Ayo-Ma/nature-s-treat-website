@@ -303,18 +303,26 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; }
   box-shadow: 0 1px 0 rgba(33, 69, 38, 0.08), 0 14px 30px -22px rgba(20, 51, 31, 0.45);
   transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out);
 }
-.nt-tile-media { position: relative; aspect-ratio: 4 / 5; border-radius: calc(var(--r-card) - 0.5rem); background: var(--tint); }
-.nt-page .nt-tile-photo { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; transition: transform 900ms var(--ease-out); }
-.nt-tile-media:has(.nt-tile-photo) { overflow: clip; overflow-clip-margin: 3rem; }
+.nt-tile-media {
+  --bg: var(--tint); position: relative; isolation: isolate; overflow: hidden; container-type: inline-size;
+  aspect-ratio: 4 / 5; border-radius: calc(var(--r-card) - 0.5rem); background: var(--bg);
+}
+.nt-tile-word {
+  position: absolute; inset: 9% 0 auto; z-index: -1; text-align: center; pointer-events: none; user-select: none;
+  font: 800 30cqi/0.8 var(--font-display); letter-spacing: -0.06em; text-transform: lowercase; white-space: nowrap;
+  color: color-mix(in oklab, var(--juice) 74%, var(--bg));
+}
 .nt-page .nt-tile-bottle {
-  position: absolute; right: 0.6rem; bottom: -1.75rem; height: 46%; width: auto; max-width: none; z-index: 2;
-  filter: drop-shadow(0 10px 10px rgba(20, 51, 31, 0.3)); transform: rotate(6deg); transform-origin: 50% 100%;
+  position: absolute; left: 0; right: 0; margin-inline: auto; bottom: 5%; height: 84%; width: auto; max-width: none;
+  filter: drop-shadow(0 18px 16px rgba(20, 40, 20, 0.24)); transform-origin: 50% 100%;
   transition: transform 600ms var(--ease-out);
 }
-.nt-tile-media:not(:has(.nt-tile-photo)) .nt-tile-bottle { right: 0; left: 0; margin-inline: auto; bottom: 6%; height: 86%; transform: none; }
-.nt-tile-bundle { position: absolute; inset: 8% 4% 6%; display: flex; justify-content: center; align-items: flex-end; }
-.nt-page .nt-tile-bundle img { width: 27%; height: auto; max-height: 100%; object-fit: contain; margin-inline: -1.5%; filter: drop-shadow(0 12px 12px rgba(20, 51, 31, 0.22)); }
-.nt-page .nt-tile-bundle img:nth-child(odd) { width: 25%; }
+.nt-tile-bundle { position: absolute; inset: 14% 2% 5%; display: flex; justify-content: center; align-items: flex-end; }
+.nt-page .nt-tile-bundle img { height: 92%; width: auto; max-width: none; margin-inline: -4.5%; filter: drop-shadow(0 14px 12px rgba(20, 40, 20, 0.22)); transform-origin: 50% 100%; }
+.nt-page .nt-tile-bundle img:nth-child(1) { rotate: -8deg; height: 84%; }
+.nt-page .nt-tile-bundle img:nth-child(2) { rotate: -2deg; z-index: 1; }
+.nt-page .nt-tile-bundle img:nth-child(3) { rotate: 3deg; z-index: 1; }
+.nt-page .nt-tile-bundle img:nth-child(4) { rotate: 9deg; height: 84%; }
 .nt-tile-tags { position: absolute; left: 0.75rem; top: 0.75rem; z-index: 3; display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .nt-badge { display: inline-flex; align-items: center; min-height: 1.6rem; padding: 0 0.7rem; border-radius: var(--r-pill); background: var(--white); color: var(--ink); font: 700 0.75rem/1 var(--font); }
 .nt-badge--soon { background: var(--coral); color: var(--forest-deep); }
@@ -343,8 +351,7 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; }
 .nt-quick--soft:hover { background: var(--coral-hover); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .nt-tile:hover { transform: translateY(-4px); box-shadow: 0 1px 0 rgba(33, 69, 38, 0.08), 0 24px 40px -24px rgba(20, 51, 31, 0.5); }
-  .nt-tile:hover .nt-tile-photo { transform: scale(1.04); }
-  .nt-tile:hover .nt-tile-bottle { transform: rotate(-4deg) translateY(-6%); }
+  .nt-tile:hover .nt-tile-bottle { transform: rotate(-5deg) translateY(-4%); }
 }
 .nt-tile--lg .nt-tile-name { font-size: var(--t-h3); }
 
@@ -392,12 +399,7 @@ html.js .nt-sticker { animation: nt-float 7s ease-in-out infinite; animation-del
 /* ==========================================================
    SEE-THROUGH HEADER over dark banners, and the coral oval button.
    ========================================================== */
-.nt-page--over .nt-header:not(.is-scrolled) { background: transparent; }
-.nt-page--over .nt-header:not(.is-scrolled) :is(.nt-logo-word, .nt-nav a, .nt-bag-btn, .nt-menu-btn) { color: #fff7ee; }
-.nt-page--over .nt-header:not(.is-scrolled) .nt-nav a:hover { color: var(--coral); }
-.nt-page--over .nt-header:not(.is-scrolled) .nt-currency { background: rgba(20, 30, 15, 0.35); border-color: rgba(255, 247, 238, 0.35); }
-.nt-page--over .nt-header:not(.is-scrolled) .nt-currency button:not([aria-pressed="true"]) { color: #fff7ee; }
-.nt-page--over .nt-header:not(.is-scrolled) :is(.nt-bag-btn, .nt-menu-btn):hover { background: rgba(255, 247, 238, 0.15); }
+.nt-page--over .nt-header:not(.is-scrolled) { background: transparent; border-color: transparent; }
 .nt-header { transition: border-color 200ms ease, background-color 300ms ease; }
 
 .nt-mascot { width: clamp(5rem, 3rem + 6vw, 9rem); height: auto; margin-bottom: -0.5rem; transform-origin: 50% 90%; }
@@ -823,62 +825,81 @@ html.js .nt-chapter-step.is-active > div { opacity: 1; transform: none; }
 }
 
 /* ==========================================================
-   INNER PAGE BANNERS: the hero's energy on every page.
-   Full-bleed photo (or deep forest), see-through header,
-   giant cream headline with the coral scribble.
+   INNER PAGE BANNERS: the homepage's plain colour stage on
+   every page. Flat flavour colour edge to edge, a giant word
+   behind, the real bottles, dark type. No photos, no shade.
    ========================================================== */
 .nt-banner {
+  --bg: var(--mist); --juice: var(--leaf);
   position: relative; isolation: isolate; overflow: hidden;
-  display: grid; align-items: end;
-  margin-top: -4rem; padding-top: 4rem;
-  min-height: clamp(28rem, 66svh, 46rem);
-  background: var(--forest-deep); color: #fff7ee;
+  display: grid; margin-top: -4rem; padding-top: 4rem;
+  background: var(--bg); color: var(--forest-deep);
 }
 html.js .nt-banner[data-reveal] { opacity: 1; transform: none; }
-.nt-banner--plain { min-height: clamp(22rem, 50svh, 34rem); background-color: var(--forest-deep); background-image: radial-gradient(110% 90% at 88% 0%, var(--forest) 0%, var(--forest-deep) 62%); }
-.nt-banner--slim { min-height: 0; }
-.nt-banner--full { min-height: max(34rem, 100svh); }
-.nt-banner-media { position: absolute; inset: 0; z-index: -2; }
-.nt-page .nt-banner-media img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
-html.js .nt-banner-media img { transform: scale(1.08); transition: transform 2600ms var(--ease-out); }
-html.js .nt-banner.is-in .nt-banner-media img { transform: scale(1); }
-.nt-banner-shade {
-  position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(12, 26, 15, 0.55) 0%, rgba(12, 26, 15, 0) 24%, rgba(12, 26, 15, 0.05) 45%, rgba(12, 26, 15, 0.78) 100%),
-    linear-gradient(90deg, rgba(12, 26, 15, 0.5) 0%, rgba(12, 26, 15, 0) 70%);
+.nt-banner--full { min-height: max(38rem, 100svh); }
+.nt-banner--tall { min-height: max(34rem, 90svh); }
+.nt-banner-word { position: absolute; inset: 4rem 0 0; z-index: -1; display: grid; place-items: center; pointer-events: none; user-select: none; }
+.nt-banner-word span {
+  display: block; white-space: nowrap; text-transform: lowercase;
+  font: 800 clamp(7rem, 1rem + 24vw, 25rem)/0.8 var(--font-display); letter-spacing: -0.055em;
+  color: color-mix(in oklab, var(--juice) 74%, var(--bg));
 }
-.nt-banner-copy { position: relative; z-index: 1; padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2.75rem, 5vw, 4.25rem); }
+.nt-banner-grid { position: relative; display: grid; grid-template-areas: "bottles" "copy"; align-content: end; }
+/* the word rides high, behind the bottle necks, so it still reads */
+.nt-banner.has-bottles:not(.nt-banner--slim) .nt-banner-word { place-items: start center; padding-top: clamp(3rem, 8svh, 5rem); }
+.nt-banner-bottles { grid-area: bottles; position: relative; height: clamp(15rem, 40svh, 24rem); pointer-events: none; }
+.nt-page .nt-banner-bottle {
+  position: absolute; left: 50%; bottom: 4%; height: calc(96% - var(--n) * 5%); width: auto; max-width: none;
+  translate: calc(-50% + var(--o) * 92%) 0; rotate: calc(var(--o) * 6deg); transform-origin: 50% 100%;
+  filter: drop-shadow(0 26px 24px rgba(20, 40, 20, 0.24));
+}
+.nt-banner-bottles .nt-pop-shadow { bottom: 2%; width: calc(6rem + var(--n) * 3rem); }
+.nt-banner-copy { grid-area: copy; position: relative; z-index: 1; padding-block: 0.5rem clamp(2.75rem, 6vw, 4.5rem); }
 .nt-banner-title {
-  font-family: var(--font-display); font-weight: 800; color: #fff7ee;
-  font-size: clamp(3rem, 1rem + 7vw, 7.5rem); line-height: 0.92; letter-spacing: -0.035em;
-  max-width: 12ch; text-wrap: balance; text-shadow: 0 2px 30px rgba(12, 26, 15, 0.35);
+  font-family: var(--font-display); font-weight: 800; color: var(--forest-deep);
+  font-size: clamp(3rem, 1rem + 6.5vw, 7rem); line-height: 0.92; letter-spacing: -0.035em;
+  max-width: 12ch; text-wrap: balance;
 }
-.nt-banner--slim .nt-banner-title { font-size: clamp(2.75rem, 1.2rem + 5vw, 5.5rem); }
 .nt-banner-title .nt-scribble svg { bottom: -0.1em; height: 0.2em; }
-.nt-banner-lede { margin-top: 1.25rem; max-width: 36rem; font: 500 var(--t-lead)/1.45 var(--font); color: rgba(255, 247, 238, 0.92); text-shadow: 0 1px 16px rgba(12, 26, 15, 0.4); }
+.nt-banner-lede { margin-top: 1.25rem; max-width: 34rem; font: 500 var(--t-lead)/1.45 var(--font); color: var(--ink); }
 .nt-banner .nt-btns { margin-top: 1.75rem; }
-.nt-banner .nt-updated { margin-top: 0.9rem; font-size: var(--t-small); color: rgba(255, 247, 238, 0.72); }
-.nt-banner .nt-cue { color: rgba(255, 247, 238, 0.85); }
-.nt-banner .nt-cue i { background: rgba(255, 247, 238, 0.7); }
-.nt-banner--full .nt-banner-copy { padding-bottom: 7rem; }
-
-/* shop: the search lives in the banner */
-.nt-banner .nt-search { margin: 1.75rem 0 0; border-color: transparent; box-shadow: 0 10px 30px rgba(12, 26, 15, 0.25); }
-.nt-banner .nt-suggest { justify-content: flex-start; color: rgba(255, 247, 238, 0.85); }
-.nt-banner .nt-chip { background: rgba(255, 247, 238, 0.08); color: #fff7ee; border-color: rgba(255, 247, 238, 0.35); }
-.nt-banner .nt-chip:hover { border-color: #fff7ee; background: rgba(255, 247, 238, 0.16); }
+.nt-banner .nt-updated { margin-top: 0.9rem; font-size: var(--t-small); font-weight: 600; color: var(--ink-2); }
+.nt-banner .nt-cue { color: var(--forest-deep); }
+.nt-banner .nt-cue i { background: var(--forest-deep); }
+.nt-banner--full .nt-banner-copy { padding-bottom: 6.5rem; }
+@media (min-width: 900px) {
+  .nt-banner-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); grid-template-areas: "copy bottles"; align-items: center; align-content: center; }
+  .nt-banner-bottles { height: min(66svh, 40rem); }
+  .nt-banner-copy, .nt-banner--full .nt-banner-copy { padding-block: 3rem; }
+  /* the word sits behind the bottles, clear of the copy */
+  .nt-banner.has-bottles:not(.nt-banner--slim) .nt-banner-word { left: 48%; place-items: center; padding: 0 0 22svh; }
+  .nt-banner.has-bottles:not(.nt-banner--slim) .nt-banner-word span { font-size: clamp(8rem, 1rem + 12.5vw, 19rem); }
+}
+/* slim: the legal pages, checkout and the shop's compact head.
+   On phones the word gets its own band above the title. */
+.nt-banner--slim .nt-banner-word { inset: 3.75rem 0 auto; place-items: start end; }
+.nt-banner--slim .nt-banner-word span { font-size: clamp(5.5rem, 2rem + 13vw, 15rem); translate: 6% 0; }
+@media (max-width: 899px) {
+  .nt-banner--slim .nt-banner-copy { padding-top: clamp(4.5rem, 16vw, 6rem); }
+}
+@media (min-width: 900px) {
+  .nt-banner--slim .nt-banner-word { inset: 4rem 0 0 54%; place-items: center; }
+  .nt-banner--slim .nt-banner-word span { translate: 0 0; }
+}
+.nt-banner--slim .nt-banner-title { font-size: clamp(2.75rem, 1.2rem + 5vw, 5.5rem); max-width: 14ch; }
+.nt-banner--slim .nt-banner-copy { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(2.25rem, 4vw, 3.25rem); }
+.nt-banner--slim .nt-banner-bottles { display: none; }
+@media (min-width: 900px) {
+  .nt-banner--slim .nt-banner-grid { align-items: end; }
+  .nt-banner--slim .nt-banner-bottles { display: block; height: 15rem; margin-bottom: -2.5rem; }
+  .nt-banner--slim .nt-banner-bottles .nt-pop-halo, .nt-banner--slim .nt-banner-bottles .nt-pop-shadow { display: none; }
+  .nt-banner--slim .nt-banner-bottle { height: 100%; bottom: 0; }
+}
 
 /* story: words rise in */
 html.js .nt-banner-title .w { display: inline-block; opacity: 0; transform: translateY(0.4em); animation: nt-word 900ms var(--ease-out) forwards; animation-delay: calc(var(--i) * 70ms + 120ms); }
 html.js .nt-banner--full .nt-banner-lede { animation: nt-rise 900ms var(--ease-out) 700ms both; }
-
-@media (max-width: 759px) {
-  .nt-banner .nt-sticker { top: 5rem !important; right: 1rem !important; bottom: auto !important; left: auto !important; --s: 3.25rem !important; }
-  .nt-banner .nt-sticker + .nt-sticker { display: none; }
-}
 @media (prefers-reduced-motion: reduce) {
-  html.js .nt-banner-media img { transform: none; transition: none; }
   html.js .nt-banner-title .w, html.js .nt-banner--full .nt-banner-lede { animation: none; opacity: 1; transform: none; }
 }
 /* breathing room between a banner (or its ticker) and the page body */
@@ -979,16 +1000,29 @@ button.nt-oval { cursor: pointer; }
 /* ==========================================================
    PRODUCT: the real bottle on its own colour, swipeable
    ========================================================== */
-.nt-pstage {
+.nt-pdp-top {
   --bg: var(--mist); --juice: var(--leaf);
-  position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-tile);
-  height: clamp(24rem, 64svh, 38rem); background: var(--bg);
+  position: relative; isolation: isolate; overflow: hidden;
+  margin-top: -4rem; padding-top: 4rem; background: var(--bg);
+}
+.nt-pdp-top .nt-crumbs, .nt-pdp-top .nt-crumbs a { color: var(--forest-deep); }
+.nt-pdp-word { position: absolute; left: 0; right: 0; top: 6rem; height: clamp(24rem, 64svh, 38rem); z-index: -1; display: grid; place-items: center; pointer-events: none; user-select: none; }
+.nt-pdp-word span {
+  display: block; white-space: nowrap; text-transform: lowercase;
+  font: 800 clamp(7rem, 2rem + 22vw, 13rem)/0.8 var(--font-display); letter-spacing: -0.055em;
+  color: color-mix(in oklab, var(--juice) 74%, var(--bg));
+}
+@media (min-width: 1024px) {
+  .nt-pdp-word { top: 4rem; right: auto; width: 57%; height: calc(100svh - 4rem); max-height: 54rem; }
+  .nt-pdp-word span { font-size: clamp(9rem, 1rem + 15vw, 19rem); }
+}
+.nt-pstage {
+  position: relative; isolation: isolate; overflow: visible;
+  height: clamp(24rem, 64svh, 38rem); background: transparent;
   touch-action: pan-y; user-select: none; cursor: grab; -webkit-tap-highlight-color: transparent;
 }
 .nt-pstage:active { cursor: grabbing; }
-@media (min-width: 1024px) { .nt-pstage { height: calc(100svh - 7rem); min-height: 32rem; max-height: 50rem; } }
-.nt-pstage-word { position: absolute; inset: 0; z-index: -1; display: grid; place-content: center; text-align: center; pointer-events: none; }
-.nt-pstage-word span { display: block; font: 800 clamp(4.5rem, 2rem + 9vw, 10.5rem)/0.82 var(--font-display); letter-spacing: -0.055em; text-transform: lowercase; color: color-mix(in oklab, var(--juice) 55%, var(--bg)); white-space: nowrap; }
+@media (min-width: 1024px) { .nt-pstage { height: calc(100svh - 9.5rem); min-height: 32rem; max-height: 50rem; } }
 .nt-pstage .nt-pop-shadow { bottom: 5.5%; }
 .nt-page .nt-pstage-bottle { height: 78%; bottom: 8%; }
 .nt-pstage-ings { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; pointer-events: none; }
@@ -1009,15 +1043,11 @@ button.nt-oval { cursor: pointer; }
 /* ==========================================================
    SHOP: one sticky bar, results straight underneath
    ========================================================== */
-.nt-banner--shop .nt-banner-copy { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem); }
-.nt-banner--shop .nt-banner-title { font-size: clamp(2.5rem, 1.2rem + 4.5vw, 5rem); max-width: none; }
-.nt-banner--shop .nt-banner-lede { margin-top: 0.75rem; }
 .nt-shopbar { position: sticky; top: 4rem; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--hairline); }
 .nt-shopbar-row { display: flex; gap: 0.5rem; align-items: center; padding-block: 0.75rem 0.5rem; }
 .nt-shopbar .nt-search { margin: 0; flex: 1 1 0; min-width: 0; width: auto; max-width: 40rem; }
 .nt-shopbar .nt-search input { height: 2.9rem; font-size: 1rem; }
 .nt-shopbar .nt-sort { margin-left: auto; flex: none; }
-.nt-shopbar .nt-select { min-height: 2.9rem; width: auto; max-width: 11rem; border-radius: var(--r-pill); font-size: 0.875rem; font-weight: 600; }
 .nt-shopbar-chips { display: flex; align-items: center; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; padding-block: 0.15rem 0.75rem; }
 .nt-shopbar-chips::-webkit-scrollbar { display: none; }
 .nt-seg, .nt-tastes { display: flex; gap: 0.4rem; flex: none; }
@@ -1030,7 +1060,51 @@ button.nt-oval { cursor: pointer; }
 .nt-result-count { font-weight: 600; font-variant-numeric: tabular-nums; }
 .nt-grid { position: relative; }
 @media (max-width: 639px) {
-  .nt-shopbar .nt-select { max-width: 7.5rem; padding-left: 0.8rem; }
   .nt-shopbar .nt-search input::placeholder { font-size: 0.9375rem; }
 }
-@media (max-width: 759px) { .nt-banner--slim .nt-sticker { display: none; } }
+
+/* ==========================================================
+   SHOP SORT: a small custom listbox instead of the native select
+   ========================================================== */
+.nt-sort { position: relative; }
+.nt-sort-btn {
+  display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.9rem; padding: 0 0.95rem 0 1.1rem;
+  border: 1.5px solid var(--ink); border-radius: var(--r-pill); background: var(--white); color: var(--ink);
+  font: 600 0.9375rem/1 var(--font); cursor: pointer; white-space: nowrap; transition: background-color 160ms ease, color 160ms ease;
+}
+.nt-sort-btn:hover, .nt-sort-btn[aria-expanded="true"] { background: var(--forest-deep); border-color: var(--forest-deep); color: #fff7ee; }
+.nt-sort-k { font-weight: 500; opacity: 0.8; }
+.nt-sort-btn svg { width: 1rem; height: 1rem; transition: rotate 240ms var(--ease-out); }
+.nt-sort-btn[aria-expanded="true"] svg { rotate: 180deg; }
+.nt-sort-list {
+  position: absolute; right: 0; top: calc(100% + 0.5rem); z-index: 30; min-width: 15rem; margin: 0; padding: 0.4rem; list-style: none;
+  background: var(--white); border: 1px solid var(--hairline); border-radius: 1.1rem;
+  box-shadow: 0 24px 48px -18px rgba(12, 26, 15, 0.35); transform-origin: 90% 0;
+}
+.nt-sort-list:focus { outline: none; }
+.nt-sort-list li {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding: 0 0.9rem;
+  border-radius: 0.75rem; color: var(--ink); font: 500 0.9375rem/1.2 var(--font); cursor: pointer;
+}
+.nt-sort-list li svg { width: 1.1rem; height: 1.1rem; opacity: 0; color: var(--leaf-ink); }
+.nt-sort-list li[aria-selected="true"] { font-weight: 700; }
+.nt-sort-list li[aria-selected="true"] svg { opacity: 1; }
+.nt-sort-list li:hover, .nt-sort-list li.is-active { background: var(--mist); }
+.nt-sort-list:focus-visible li.is-active { outline: 2px solid var(--forest-deep); outline-offset: -2px; }
+@media (max-width: 639px) {
+  .nt-sort-k { display: none; }
+  .nt-sort-btn { padding-inline: 0.9rem 0.75rem; }
+}
+
+/* ==========================================================
+   CONTRAST: firmer edges, full-strength small type
+   ========================================================== */
+.nt-chip { border-color: color-mix(in oklab, var(--ink) 38%, transparent); font-weight: 600; }
+.nt-chip:hover:not([disabled]) { border-color: var(--ink); }
+.nt-pop-kicker { opacity: 1; }
+.nt-pop-word span { color: color-mix(in oklab, var(--juice) 74%, var(--bg)); }
+.nt-nav a { font-weight: 600; }
+@media (min-width: 900px) {
+  /* four bottles fill the stage, so the story's word floats above their caps */
+  .nt-banner.nt-banner--full.has-bottles:not(.nt-banner--slim) .nt-banner-word { place-items: start center; padding: max(6rem, 11svh) 0 0; }
+}

@@ -60,11 +60,15 @@
     </dialog>
 
     <main id="main">
-      <section class="nt-banner nt-banner--plain nt-banner--slim nt-banner--shop" data-reveal>
-        <svg class="nt-sticker" style="--s:clamp(3rem,2rem + 3vw,5rem);--c:var(--coral);right:7%;top:30%;--r:12deg" viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="54" r="29" stroke="currentColor" stroke-width="5"/><path d="M49 25C51 15 59 10 70 10" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M50 25C41 17 33 16 25 20" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
-        <div class="nt-wrap nt-banner-copy">
-          <h1 class="nt-banner-title">Shop the <span class="nt-scribble">flavours.<svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C83 5 159 20 239 10C301 2 342 8 396 5" pathLength="1" stroke="currentColor" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke"/></svg></span></h1>
-          <p class="nt-banner-lede">Four flavours now, four on the way, and two mixed boxes. In pounds or naira.</p>
+
+      <section class="nt-banner nt-banner--stage nt-banner--slim nt-banner--shop has-bottles" style="--bg:var(--mist);--juice:var(--leaf)" data-reveal>
+        <span class="nt-banner-word" aria-hidden="true"><span>flavours</span></span>
+        <div class="nt-wrap nt-banner-grid">
+          <div class="nt-banner-bottles" aria-hidden="true" style="--n:4"><span class="nt-pop-halo"></span><img class="nt-banner-bottle" src="./assets/images/bottles/apple-ginger.webp" srcset="./assets/images/bottles/apple-ginger-520.webp 167w, ./assets/images/bottles/apple-ginger.webp 320w" sizes="(min-width: 960px) 220px, 120px" alt="" width="320" height="1000" decoding="async" draggable="false" fetchpriority="high" style="--i:0;--o:-1.5"><img class="nt-banner-bottle" src="./assets/images/bottles/melapine.webp" srcset="./assets/images/bottles/melapine-520.webp 167w, ./assets/images/bottles/melapine.webp 320w" sizes="(min-width: 960px) 220px, 120px" alt="" width="320" height="1000" decoding="async" draggable="false" style="--i:1;--o:-0.5"><img class="nt-banner-bottle" src="./assets/images/bottles/beetfire.webp" srcset="./assets/images/bottles/beetfire-520.webp 167w, ./assets/images/bottles/beetfire.webp 320w" sizes="(min-width: 960px) 220px, 120px" alt="" width="320" height="1000" decoding="async" draggable="false" style="--i:2;--o:0.5"><img class="nt-banner-bottle" src="./assets/images/bottles/glowmix.webp" srcset="./assets/images/bottles/glowmix-520.webp 167w, ./assets/images/bottles/glowmix.webp 320w" sizes="(min-width: 960px) 220px, 120px" alt="" width="320" height="1000" decoding="async" draggable="false" style="--i:3;--o:1.5"><span class="nt-pop-shadow"></span></div>
+          <div class="nt-banner-copy">
+            <h1 class="nt-banner-title">Shop the <span class="nt-scribble">flavours.<svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C83 5 159 20 239 10C301 2 342 8 396 5" pathLength="1" stroke="currentColor" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke"/></svg></span></h1>
+            <p class="nt-banner-lede">Four flavours now, four on the way, and two mixed boxes. In pounds or naira.</p>
+          </div>
         </div>
       </section>
 
@@ -76,15 +80,18 @@
             <input id="shop-q" name="q" type="search" autocomplete="off" placeholder="Search “ginger”, “tropical”, “beetroot”" />
             <button type="button" class="nt-icon-btn nt-search-clear" id="shop-q-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
           </form>
-          <div class="nt-sort">
-            <label class="nt-visually-hidden" for="shop-sort">Sort by</label>
-            <select class="nt-select" id="shop-sort">
-                <option value="featured">Featured</option>
-                <option value="price-asc">Price: low to high</option>
-                <option value="price-desc">Price: high to low</option>
-                <option value="name">Name: A to Z</option>
-                <option value="newest">Newest first</option>
-              </select>
+          <div class="nt-sort" id="sort">
+            <button type="button" class="nt-sort-btn" id="sort-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="sort-list">
+              <span class="nt-sort-k">Sort</span><span class="nt-sort-v" id="sort-label">Featured</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="nt-sort-list" id="sort-list" role="listbox" aria-label="Sort products" tabindex="-1" hidden>
+              <li role="option" id="sort-featured" data-sort="featured" aria-selected="true">Featured<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+              <li role="option" id="sort-price-asc" data-sort="price-asc" aria-selected="false">Price: low to high<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+              <li role="option" id="sort-price-desc" data-sort="price-desc" aria-selected="false">Price: high to low<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+              <li role="option" id="sort-name" data-sort="name" aria-selected="false">Name: A to Z<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+              <li role="option" id="sort-newest" data-sort="newest" aria-selected="false">Newest first<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+            </ul>
           </div>
         </div>
         <div class="nt-wrap nt-shopbar-chips">
@@ -158,6 +165,6 @@
       </div>
     </footer>
 
-    <script type="module" src="./js/pages/shop.js"></script>
+    <script defer src="./js/dist/shop.js"></script>
   </body>
 </html>

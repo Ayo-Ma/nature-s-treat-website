@@ -46,6 +46,7 @@ export const PRODUCTS = [
     image: "./assets/images/products/product-apple-ginger.webp",
     crate: "./assets/images/crates/apple-ginger.webp",
     bottle: "./assets/images/bottles/apple-ginger.webp",
+    word: "zingy",
     lifestyle: "./assets/images/lifestyles/apple-ginger-640.webp",
   },
   {
@@ -66,6 +67,7 @@ export const PRODUCTS = [
     image: "./assets/images/products/product-melapine.webp",
     crate: "./assets/images/crates/melapine.webp",
     bottle: "./assets/images/bottles/melapine.webp",
+    word: "juicy",
     lifestyle: "./assets/images/lifestyles/melapine-640.webp",
   },
   {
@@ -85,6 +87,7 @@ export const PRODUCTS = [
     image: "./assets/images/products/product-beetfire.webp",
     crate: "./assets/images/crates/beetfire.webp",
     bottle: "./assets/images/bottles/beetfire.webp",
+    word: "bold",
     lifestyle: "./assets/images/lifestyles/beetfire-640.webp",
   },
   {
@@ -104,6 +107,7 @@ export const PRODUCTS = [
     image: "./assets/images/products/product-glowmix.webp",
     crate: "./assets/images/crates/glowmix.webp",
     bottle: "./assets/images/bottles/glowmix.webp",
+    word: "golden",
     lifestyle: "./assets/images/lifestyles/glowmix-640.webp",
   },
 
@@ -125,6 +129,7 @@ export const PRODUCTS = [
     image: "./assets/images/generated/bottles/product-greenrush.webp",
     crate: "./assets/images/crates/greenrush.webp",
     bottle: "./assets/images/bottles/greenrush.webp",
+    word: "fresh",
     lifestyle: "./assets/images/generated/lifestyle/greenrush-life-640.webp",
   },
   {
@@ -144,6 +149,7 @@ export const PRODUCTS = [
     image: "./assets/images/generated/bottles/product-zobo-bloom.webp",
     crate: "./assets/images/crates/zobo-bloom.webp",
     bottle: "./assets/images/bottles/zobo-bloom.webp",
+    word: "floral",
     lifestyle: "./assets/images/generated/lifestyle/zobo-bloom-life-640.webp",
   },
   {
@@ -163,6 +169,7 @@ export const PRODUCTS = [
     image: "./assets/images/generated/bottles/product-sunzest.webp",
     crate: "./assets/images/crates/sunzest.webp",
     bottle: "./assets/images/bottles/sunzest.webp",
+    word: "sunny",
     lifestyle: "./assets/images/generated/lifestyle/sunzest-life-640.webp",
   },
   {
@@ -182,6 +189,7 @@ export const PRODUCTS = [
     image: "./assets/images/generated/bottles/product-cocolime.webp",
     crate: "./assets/images/crates/cocolime.webp",
     bottle: "./assets/images/bottles/cocolime.webp",
+    word: "cool",
     lifestyle: "./assets/images/generated/lifestyle/cocolime-life-640.webp",
   },
 ];
@@ -195,6 +203,7 @@ export const BUNDLES = [
     order: 9,
     added: "2026-06-01",
     kind: "bundle",
+    word: "four",
     tagline: "One of each flavour. The best way to find your favourite.",
     contents: [
       ["apple-ginger", 1],
@@ -211,6 +220,7 @@ export const BUNDLES = [
     order: 10,
     added: "2026-06-01",
     kind: "bundle",
+    word: "twelve",
     tagline: "Three of every flavour for the fridge door. Twelve bottles.",
     contents: [
       ["apple-ginger", 3],

@@ -32,7 +32,7 @@
           "shop.html"
         ],
         "createdAt": "2026-12-12T08:46:40.714Z",
-        "reason": "False positives: 3D stage fills its tint box by design; stepper buttons and the band/section are inset by inner padding or clamp() padding the detector reads as zero; toolbar has 0.75rem padding"
+        "reason": "False positives: the product stage fills the full-bleed colour top by design; stepper buttons and the band/section are inset by inner padding or clamp() padding the detector reads as zero; the shop bar has 0.75rem padding"
       },
       {
         "rule": "cramped-padding",
@@ -42,15 +42,6 @@
         ],
         "createdAt": "2026-12-12T09:30:52.214Z",
         "reason": "Flagged wrapper is the full-bleed .nt-banner; its copy is inset by .nt-wrap gutters."
-      },
-      {
-        "rule": "low-contrast",
-        "value": "*",
-        "files": [
-          "{shop,checkout,story,delivery,faq,contact,privacy,terms}.html"
-        ],
-        "createdAt": "2026-12-12T09:31:11.283Z",
-        "reason": "False positive: the see-through header's cream logo and links sit over the dark .nt-banner (pulled up under it with margin-top:-4rem); the static check resolves to the mint page behind. Verified in 1440 and 390 screenshots. Remove this ignore if those pages lose their banner."
       }
     ]
   }

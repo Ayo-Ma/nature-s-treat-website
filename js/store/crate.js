@@ -1,7 +1,6 @@
 /* ==========================================================
-   The product card: the flavour's lifestyle photo with a cut-out
-   bottle standing on its corner, then name, line, price and
-   actions. Shared by the homepage, shop, story and pairings.
+   The product card: the real bottle on its own flavour colour,
+   a giant word behind it, then name, line, price and actions. Shared by the homepage, shop, story and pairings.
    ========================================================== */
 import { PACKS, flavourById, productUrl } from "./products.js";
 import { getCurrency, formatMoney } from "./state.js";
@@ -28,14 +27,13 @@ export function crateHtml(item, { tag = "h3", blurb = "tagline", eager = false, 
   const url = bundle ? `./shop.html?type=bundle` : productUrl(item.id);
   const load = eager ? `fetchpriority="high"` : `loading="lazy"`;
 
-  const photo = item.lifestyle
-    ? `<img class="nt-tile-photo" src="${item.lifestyle}" alt="" width="640" height="800" loading="lazy" decoding="async">`
-    : "";
+  const small = (src) => src.replace(".webp", "-520.webp");
+  const word = item.word ? `<span class="nt-tile-word" aria-hidden="true">${esc(item.word)}</span>` : "";
   const media = bundle
-    ? `<span class="nt-tile-bundle" aria-hidden="true">${item.contents
-        .map(([id]) => `<img src="${flavourById(id).crate}" alt="" width="260" height="640" loading="lazy">`)
+    ? `${word}<span class="nt-tile-bundle" aria-hidden="true">${item.contents
+        .map(([id]) => `<img src="${small(flavourById(id).bottle)}" alt="" width="167" height="520" loading="lazy" decoding="async" draggable="false">`)
         .join("")}</span>`
-    : `${photo}<img class="nt-tile-bottle" src="${item.crate || item.image}" alt="${esc(item.name)} bottle" width="260" height="640" ${load}>`;
+    : `${word}<img class="nt-tile-bottle" src="${small(item.bottle)}" srcset="${small(item.bottle)} 167w, ${item.bottle} 320w" sizes="(min-width: 1100px) 150px, 130px" alt="${esc(item.name)} bottle" width="167" height="520" decoding="async" draggable="false" ${load}>`;
 
   const tags = [];
   if (soon) tags.push(`<span class="nt-badge nt-badge--soon">Coming soon</span>`);
@@ -61,7 +59,7 @@ export function crateHtml(item, { tag = "h3", blurb = "tagline", eager = false, 
     : `<a class="nt-more" href="${url}" data-flavour-link="${item.id}" aria-label="Explore ${esc(item.name)}">Explore${CHEVRON}</a>`;
 
   return `
-  <article class="nt-tile nt-card${size ? ` nt-tile--${size}` : ""}${soon ? " is-soon" : ""}${bundle ? " is-bundle" : ""}" data-item="${bundle ? "bundle" : "flavour"}:${item.id}" style="--juice:${juiceOf(item)}">
+  <article class="nt-tile nt-card${size ? ` nt-tile--${size}` : ""}${soon ? " is-soon" : ""}${bundle ? " is-bundle" : ""}" data-item="${bundle ? "bundle" : "flavour"}:${item.id}" style="--juice:${juiceOf(item)};--bg:${bundle ? "var(--mist)" : item.colors.soft}">
     <div class="nt-tile-media">
       ${tags.length ? `<span class="nt-tile-tags">${tags.join("")}</span>` : ""}
       ${media}
