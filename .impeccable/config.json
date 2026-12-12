@@ -1,0 +1,58 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-radius",
+        "value": "1rem",
+        "createdAt": "2026-12-11T19:03:54.396Z",
+        "reason": "Claude: text inputs share the 1rem radius with the multi-line textarea, which cannot take a pill shape"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "0.45rem",
+        "createdAt": "2026-12-11T19:03:55.391Z",
+        "reason": "Claude: checkbox corner; a pill-shaped checkbox would read as a radio button"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "*.html"
+        ],
+        "createdAt": "2026-12-12T08:46:31.481Z",
+        "reason": "Ticker strips and the lifestyle photo strip are a brand device the owner asked for (Vibe-inspired); they pause on hover and on tap, and stop under reduced motion"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "product.html",
+          "shop.html"
+        ],
+        "createdAt": "2026-12-12T08:46:40.714Z",
+        "reason": "False positives: the product stage fills the full-bleed colour top by design; stepper buttons and the band/section are inset by inner padding or clamp() padding the detector reads as zero; the shop bar has 0.75rem padding"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "checkout.html"
+        ],
+        "createdAt": "2026-12-12T09:30:52.214Z",
+        "reason": "Flagged wrapper is the full-bleed .nt-banner; its copy is inset by .nt-wrap gutters."
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "checkout.html",
+          "shop.html"
+        ],
+        "createdAt": "2026-12-12T10:21:29.485Z",
+        "reason": "Claude: verified the only low-contrast hit on these pages is the aria-hidden giant decorative word (#69ae73 on #ddf0e1) in the plain-colour banner the user asked for on every page; all real text passes. Remove if other text is added over that banner."
+      }
+    ]
+  }
+}

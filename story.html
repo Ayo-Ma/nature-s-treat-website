@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our story · Nature’s Treat</title>
+    <meta name="description" content="Why Nature’s Treat puts flavour first: cold-pressed juice from familiar fruit, roots and spices, made in the UK and in Lagos." />
+    <meta name="theme-color" content="#effaf1" />
+    <meta property="og:title" content="Our story · Nature’s Treat" />
+    <meta property="og:description" content="Why Nature’s Treat puts flavour first: cold-pressed juice from familiar fruit, roots and spices, made in the UK and in Lagos." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="preload" href="./assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/store.css" />
+    <script defer src="./js/vendor/gsap/gsap.min.js"></script>
+    <script defer src="./js/vendor/gsap/ScrollTrigger.min.js"></script>
+    <script defer src="./js/vendor/gsap/SplitText.min.js"></script>
+  </head>
+  <body class="nt-page nt-page--over">
+    <a class="nt-skip" href="#main">Skip to content</a>
+
+    <header class="nt-header">
+      <div class="nt-wrap nt-header-inner">
+        <a class="nt-logo" href="./index.html" aria-label="Nature’s Treat home">
+          <svg class="nt-logo-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M27.5 52C13 43 12.5 22 31 7c10 14 9.5 33-3.5 45Z" fill="#40974d"/><path d="M27.8 49.5 30.4 12" stroke="#effaf1" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M30 52c4.5-13 14-20 27.5-18.5C53 46 43 52.5 30 52Z" fill="#2c6e37"/><path d="M31.5 50.5 54 36" stroke="#effaf1" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+          <span class="nt-logo-text"><span class="nt-logo-word">Nature’s Treat</span><span class="nt-logo-tag">Nature’s wellness</span></span>
+        </a>
+        <nav class="nt-nav" aria-label="Main"><a href="./shop.html">Shop</a><a href="./shop.html?type=bundle">Mixed boxes</a><a href="./story.html" aria-current="page">Our story</a><a href="./delivery.html">Delivery</a><a href="./faq.html">FAQ</a></nav>
+        <div class="nt-header-actions">
+          <div data-currency-switch></div>
+          <button type="button" class="nt-bag-btn" data-cart-open aria-label="Open bag">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nt-bag-label">Bag</span>
+            <span class="nt-bag-count" data-cart-count hidden>0</span>
+          </button>
+          <button type="button" class="nt-menu-btn" data-menu-open aria-haspopup="dialog" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <dialog class="nt-menu" id="store-menu" aria-label="Menu">
+      <div class="nt-menu-inner">
+        <div class="nt-menu-top">
+          <a class="nt-logo" href="./index.html"><svg class="nt-logo-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M27.5 52C13 43 12.5 22 31 7c10 14 9.5 33-3.5 45Z" fill="#40974d"/><path d="M27.8 49.5 30.4 12" stroke="#effaf1" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M30 52c4.5-13 14-20 27.5-18.5C53 46 43 52.5 30 52Z" fill="#2c6e37"/><path d="M31.5 50.5 54 36" stroke="#effaf1" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span class="nt-logo-text"><span class="nt-logo-word">Nature’s Treat</span></span></a>
+          <button type="button" class="nt-icon-btn" data-menu-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </div>
+        <nav aria-label="Mobile"><a href="./shop.html">Shop<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="./shop.html?type=bundle">Mixed boxes<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="./story.html">Our story<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="./delivery.html">Delivery<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="./faq.html">FAQ<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="./contact.html">Contact<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+        <div class="nt-menu-foot">
+          <p>Prices in pounds or naira.</p>
+          <div data-currency-switch></div>
+          <a class="nt-wa-link" href="https://wa.me/2347033566520" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 19.5 5.6 16A7.5 7.5 0 1 1 8.4 18.6l-3.9.9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 9.3c.3 1.9 2 3.8 4.4 4.6l1-1.1 1.6.8c-.1 1-1 1.7-2 1.6-3-.3-5.9-3.1-6.2-6.1-.1-1 .6-1.9 1.6-2l.8 1.6-1.2.6Z" fill="currentColor"/></svg>WhatsApp us on +234 703 356 6520</a>
+        </div>
+      </div>
+    </dialog>
+
+    <main id="main">
+
+      <section class="nt-banner nt-banner--stage nt-banner--full has-bottles" style="--bg:#f4efc9;--juice:#e3b62f" aria-labelledby="story-h1" data-reveal>
+        <span class="nt-banner-word" aria-hidden="true"><span>flavour</span></span>
+        <div class="nt-wrap nt-banner-grid">
+          <div class="nt-banner-bottles" aria-hidden="true" style="--n:4"><span class="nt-pop-halo"></span><img class="nt-banner-bottle" src="./assets/images/bottles/apple-ginger.webp" srcset="./assets/images/bottles/apple-ginger-520.webp 167w, ./assets/images/bottles/apple-ginger.webp 320w" sizes="(min-width: 960px) 220px, 120px" alt="" width="320" height="1000" decoding="async" draggable="false" fetchpriority="high" style="--i:0;--o:-1.5"><img class="nt-banner-bottle" src="./assets/images/bottles/melapine.webp" srcset="./assets/images/bottles/melapine-520.webp 167w, ./assets/images/bottles/melapine.webp 320w" sizes="(min-width: 960px) 220px, 120px" alt="" width="320" height="1000" decoding="async" draggable="false" style="--i:1;--o:-0.5"><img class="nt-banner-bottle" src="./assets/images/bottles/beetfire.webp" srcset="./assets/images/bottles/beetfire-520.webp 167w, ./assets/images/bottles/beetfire.webp 320w" sizes="(min-width: 960px) 220px, 120px" alt="" width="320" height="1000" decoding="async" draggable="false" style="--i:2;--o:0.5"><img class="nt-banner-bottle" src="./assets/images/bottles/glowmix.webp" srcset="./assets/images/bottles/glowmix-520.webp 167w, ./assets/images/bottles/glowmix.webp 320w" sizes="(min-width: 960px) 220px, 120px" alt="" width="320" height="1000" decoding="async" draggable="false" style="--i:3;--o:1.5"><span class="nt-pop-shadow"></span></div>
+          <div class="nt-banner-copy">
+            <h1 class="nt-banner-title" id="story-h1"><span class="w" style="--i:0">Healthy</span> <span class="w" style="--i:1">shouldn’t</span> <span class="w" style="--i:2">taste</span> <span class="w" style="--i:3">like</span> <span class="w" style="--i:4">a</span> <span class="w" style="--i:5"><span class="nt-scribble">compromise.<svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C83 5 159 20 239 10C301 2 342 8 396 5" pathLength="1" stroke="currentColor" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke"/></svg></span></span></h1>
+            <p class="nt-banner-lede">So we start with flavour. Familiar fruit, roots and spices, pressed cold into bottles as bright as they taste.</p>
+          </div>
+        </div><div class="nt-cue" aria-hidden="true">Scroll<i></i></div>
+      </section>
+
+      <section class="nt-scrolly" data-scrolly style="--tint:color-mix(in oklab, #e3b62f 18%, white)" aria-label="The four flavours">
+        <div class="nt-wrap nt-scrolly-grid">
+          <div class="nt-scrolly-stage">
+            <div class="nt-sstage" id="story-stage">
+              <span class="nt-pop-halo" aria-hidden="true"></span>
+              <img class="nt-sstage-bottle is-on" src="./assets/images/bottles/apple-ginger.webp" srcset="./assets/images/bottles/apple-ginger-520.webp 167w, ./assets/images/bottles/apple-ginger.webp 320w" sizes="(min-width: 960px) 260px, 150px" alt="Apple Ginger bottle" width="320" height="1000" decoding="async" draggable="false" data-bottle="apple-ginger"><img class="nt-sstage-bottle" src="./assets/images/bottles/melapine.webp" srcset="./assets/images/bottles/melapine-520.webp 167w, ./assets/images/bottles/melapine.webp 320w" sizes="(min-width: 960px) 260px, 150px" alt="Melapine bottle" width="320" height="1000" decoding="async" draggable="false" data-bottle="melapine" aria-hidden="true"><img class="nt-sstage-bottle" src="./assets/images/bottles/beetfire.webp" srcset="./assets/images/bottles/beetfire-520.webp 167w, ./assets/images/bottles/beetfire.webp 320w" sizes="(min-width: 960px) 260px, 150px" alt="Beetfire bottle" width="320" height="1000" decoding="async" draggable="false" data-bottle="beetfire" aria-hidden="true"><img class="nt-sstage-bottle" src="./assets/images/bottles/glowmix.webp" srcset="./assets/images/bottles/glowmix-520.webp 167w, ./assets/images/bottles/glowmix.webp 320w" sizes="(min-width: 960px) 260px, 150px" alt="GlowMix bottle" width="320" height="1000" decoding="async" draggable="false" data-bottle="glowmix" aria-hidden="true">
+              <span class="nt-pop-shadow" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="nt-scrolly-chapters">
+            <article class="nt-chapter-step" data-flavour="apple-ginger" data-juice="#e3b62f" aria-labelledby="ch-start">
+              <div>
+                <h2 class="nt-display" id="ch-start">Flavour comes first.</h2>
+                <p>Each blend is built around a fruit or root you already know, then given something to push against it. We’d rather you reached for a bottle because it tastes good than because you think you should.</p>
+              </div>
+            </article>
+            <article class="nt-chapter-step" data-flavour="apple-ginger" data-juice="#e3b62f" aria-labelledby="ch-apple-ginger">
+              <div>
+                <h2 class="nt-display" id="ch-apple-ginger">Apple Ginger.</h2>
+                <p>Our first blend and still the one people reach for first. Pressed green apple carries the sweetness, fresh ginger brings the warmth and a squeeze of lemon keeps it bright.</p>
+                <div class="nt-ingr" aria-label="Ingredients"><span>Apple</span><span>Ginger</span><span>Lemon</span></div>
+                <a class="nt-more" href="./product.html?flavour=apple-ginger">Shop Apple Ginger<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </article>
+            <article class="nt-chapter-step" data-flavour="melapine" data-juice="#ee5a55" aria-labelledby="ch-melapine">
+              <div>
+                <h2 class="nt-display" id="ch-melapine">Melapine.</h2>
+                <p>Summer in a bottle. Juicy watermelon and ripe pineapple make it light and sweet, with a quiet line of ginger underneath so it never tastes flat.</p>
+                <div class="nt-ingr" aria-label="Ingredients"><span>Watermelon</span><span>Pineapple</span><span>Ginger</span></div>
+                <a class="nt-more" href="./product.html?flavour=melapine">Shop Melapine<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </article>
+            <article class="nt-chapter-step" data-flavour="beetfire" data-juice="#8e1838" aria-labelledby="ch-beetfire">
+              <div>
+                <h2 class="nt-display" id="ch-beetfire">Beetfire.</h2>
+                <p>Deep, earthy and properly bold. Beetroot gives it that colour and body, apple and cucumber round it out, and ginger with lemon light the fire.</p>
+                <div class="nt-ingr" aria-label="Ingredients"><span>Beetroot</span><span>Apple</span><span>Lemon</span><span>Ginger</span><span>Cucumber</span></div>
+                <a class="nt-more" href="./product.html?flavour=beetfire">Shop Beetfire<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </article>
+            <article class="nt-chapter-step" data-flavour="glowmix" data-juice="#ef8320" aria-labelledby="ch-glowmix">
+              <div>
+                <h2 class="nt-display" id="ch-glowmix">GlowMix.</h2>
+                <p>Golden and gently spiced. Sweet carrot and orange up front, then turmeric, ginger and a pinch of black pepper for a warm, rounded finish.</p>
+                <div class="nt-ingr" aria-label="Ingredients"><span>Carrot</span><span>Orange</span><span>Turmeric</span><span>Black pepper</span><span>Ginger</span><span>Lemon</span></div>
+                <a class="nt-more" href="./product.html?flavour=glowmix">Shop GlowMix<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="nt-section" aria-labelledby="cold-title">
+        <div class="nt-wrap nt-head nt-head--center" data-reveal>
+          <h2 class="nt-display" id="cold-title">Pressed cold, kept <span class="nt-scribble">cold.<svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C83 5 159 20 239 10C301 2 342 8 396 5" pathLength="1" stroke="currentColor" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke"/></svg></span></h2>
+          <p class="nt-lede">The produce is crushed and then pressed to squeeze out the juice, rather than spun at speed or heated. It’s slower, and it’s how every bottle we sell is made.</p>
+        </div>
+        <div class="nt-expand" data-expand><figure><img src="./assets/images/generated/lifestyle/fridge-door.webp" srcset="./assets/images/generated/lifestyle/fridge-door-640.webp 640w, ./assets/images/generated/lifestyle/fridge-door.webp 1600w" sizes="100vw" alt="An open fridge door lined with chilled Nature’s Treat bottles" width="1600" height="1200" loading="lazy" decoding="async"></figure></div>
+        <div class="nt-wrap">
+          <div class="nt-features"><div class="nt-feature" data-reveal style="--d:0ms"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5s6 6.4 6 10.6a6 6 0 0 1-12 0C6 9.9 12 3.5 12 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><h3>No heat</h3><p>Crushed and pressed, never heated, from first fruit to sealed bottle.</p></div><div class="nt-feature" data-reveal style="--d:80ms"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 3h4v3.2c0 .7.4 1.3 1 1.7 1.3.8 2 2 2 3.5V19a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-7.6c0-1.5.7-2.7 2-3.5.6-.4 1-1 1-1.7V3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7 13h10" stroke="currentColor" stroke-width="1.7"/></svg><h3>300ml, every time</h3><p>One bottle size for every flavour, single or in packs of 6 and 12.</p></div><div class="nt-feature" data-reveal style="--d:160ms"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Chilled to your door</h3><p>Fresh juice is perishable, so it travels cold and belongs in your fridge.</p></div></div>
+        </div>
+      </section>
+
+      <section class="nt-section nt-section--forest" aria-labelledby="label-title">
+        <div class="nt-wrap">
+          <h2 class="nt-visually-hidden" id="label-title">What’s on the label</h2>
+          <p class="nt-statement nt-statement--center" data-statement>No clinical wellness language. No promises a juice can’t keep. <span class="hl">Just the ingredients, in big type, on the front.</span></p>
+        </div>
+      </section>
+
+      <section class="nt-section" aria-labelledby="places-title">
+        <div class="nt-wrap">
+          <div class="nt-head nt-head--center" data-reveal>
+            <h2 class="nt-display" id="places-title">Made in the UK and in <span class="nt-scribble">Lagos.<svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C83 5 159 20 239 10C301 2 342 8 396 5" pathLength="1" stroke="currentColor" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke"/></svg></span></h2>
+            <p class="nt-lede">We make the juice in both places and deliver from each, so every order travels a short, cold distance.</p>
+          </div>
+          <div class="nt-places">
+            <article class="nt-place" data-reveal>
+              <img src="./assets/images/lifestyles/lady_with_laptop.webp" srcset="./assets/images/lifestyles/lady_with_laptop-640.webp 640w, ./assets/images/lifestyles/lady_with_laptop.webp 1086w" sizes="(min-width: 860px) 50vw, 100vw" alt="A woman laughing at her laptop with a bottle of juice in her hands" width="1086" height="1448" loading="lazy" decoding="async">
+              <div><h3>United Kingdom</h3><p>Made in the UK for UK orders. Chilled delivery in 2–3 working days, or next day if you order by 2pm, Monday to Thursday. Prices in pounds.</p></div>
+            </article>
+            <article class="nt-place" data-reveal style="--d:120ms">
+              <img src="./assets/images/lifestyles/lady_on_the_beach.webp" srcset="./assets/images/lifestyles/lady_on_the_beach-640.webp 640w, ./assets/images/lifestyles/lady_on_the_beach.webp 1086w" sizes="(min-width: 860px) 50vw, 100vw" alt="A woman relaxing on a beach with a bottle of juice" width="1086" height="1448" loading="lazy" decoding="async">
+              <div><h3>Lagos, Nigeria</h3><p>Made in Lagos for orders across Nigeria. Same or next day in Lagos, and 2–4 working days nationwide by chilled courier. Prices in naira.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="nt-section nt-section--mist" aria-labelledby="next-title">
+        <div class="nt-wrap nt-head nt-head--center" data-reveal>
+          <h2 class="nt-display" id="next-title">Four more in development.</h2>
+          <p class="nt-lede">Greenrush, Zobo Bloom, Sunzest and Cocolime aren’t on sale yet. Zobo Bloom is our nod to Lagos zobo. Tap Notify me and we’ll message you when one launches.</p>
+        </div>
+        <div class="nt-rail" data-shelf="soon" data-blurb="tagline" aria-label="Flavours in development">
+          <article class="nt-tile nt-card is-soon" data-item="flavour:greenrush" style="--juice:#7fb23f;--bg:#e3f1d3">
+            <div class="nt-tile-media">
+              <span class="nt-tile-tags"><span class="nt-badge nt-badge--soon">Coming soon</span></span>
+              <span class="nt-tile-word" aria-hidden="true">fresh</span><img class="nt-tile-bottle" src="./assets/images/bottles/greenrush-520.webp" srcset="./assets/images/bottles/greenrush-520.webp 167w, ./assets/images/bottles/greenrush.webp 320w" sizes="(min-width: 1100px) 150px, 130px" alt="Greenrush bottle" width="167" height="520" decoding="async" draggable="false" loading="lazy">
+            </div>
+            <div class="nt-tile-text">
+              <h3 class="nt-tile-name"><a class="nt-card-title" href="./product.html?flavour=greenrush">Greenrush</a></h3>
+              <p class="nt-card-tag">Cucumber, apple, spinach, lime and mint. Clean, green and cooling.</p>
+              <div class="nt-tile-foot">
+                <p class="nt-price"><strong>£3.95</strong> <small>expected price</small></p>
+                <div class="nt-tile-actions"><a class="nt-more" href="./product.html?flavour=greenrush" data-flavour-link="greenrush" aria-label="Explore Greenrush">Explore<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="nt-quick nt-quick--soft" href="https://wa.me/2347033566520?text=Hi%20Nature%27s%20Treat%21%20Please%20let%20me%20know%20when%20Greenrush%20launches." target="_blank" rel="noopener" aria-label="Get told on WhatsApp when Greenrush launches">Notify me</a></div>
+              </div>
+            </div>
+          </article>
+          <article class="nt-tile nt-card is-soon" data-item="flavour:zobo-bloom" style="--juice:#7b1230;--bg:#f5d7e2">
+            <div class="nt-tile-media">
+              <span class="nt-tile-tags"><span class="nt-badge nt-badge--soon">Coming soon</span></span>
+              <span class="nt-tile-word" aria-hidden="true">floral</span><img class="nt-tile-bottle" src="./assets/images/bottles/zobo-bloom-520.webp" srcset="./assets/images/bottles/zobo-bloom-520.webp 167w, ./assets/images/bottles/zobo-bloom.webp 320w" sizes="(min-width: 1100px) 150px, 130px" alt="Zobo Bloom bottle" width="167" height="520" decoding="async" draggable="false" loading="lazy">
+            </div>
+            <div class="nt-tile-text">
+              <h3 class="nt-tile-name"><a class="nt-card-title" href="./product.html?flavour=zobo-bloom">Zobo Bloom</a></h3>
+              <p class="nt-card-tag">Hibiscus, pineapple, ginger and clove. Our nod to Lagos zobo.</p>
+              <div class="nt-tile-foot">
+                <p class="nt-price"><strong>£3.95</strong> <small>expected price</small></p>
+                <div class="nt-tile-actions"><a class="nt-more" href="./product.html?flavour=zobo-bloom" data-flavour-link="zobo-bloom" aria-label="Explore Zobo Bloom">Explore<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="nt-quick nt-quick--soft" href="https://wa.me/2347033566520?text=Hi%20Nature%27s%20Treat%21%20Please%20let%20me%20know%20when%20Zobo%20Bloom%20launches." target="_blank" rel="noopener" aria-label="Get told on WhatsApp when Zobo Bloom launches">Notify me</a></div>
+              </div>
+            </div>
+          </article>
+          <article class="nt-tile nt-card is-soon" data-item="flavour:sunzest" style="--juice:#f6a529;--bg:#feebc8">
+            <div class="nt-tile-media">
+              <span class="nt-tile-tags"><span class="nt-badge nt-badge--soon">Coming soon</span></span>
+              <span class="nt-tile-word" aria-hidden="true">sunny</span><img class="nt-tile-bottle" src="./assets/images/bottles/sunzest-520.webp" srcset="./assets/images/bottles/sunzest-520.webp 167w, ./assets/images/bottles/sunzest.webp 320w" sizes="(min-width: 1100px) 150px, 130px" alt="Sunzest bottle" width="167" height="520" decoding="async" draggable="false" loading="lazy">
+            </div>
+            <div class="nt-tile-text">
+              <h3 class="nt-tile-name"><a class="nt-card-title" href="./product.html?flavour=sunzest">Sunzest</a></h3>
+              <p class="nt-card-tag">Orange, pink grapefruit, lemon and mint. Pure citrus sunshine.</p>
+              <div class="nt-tile-foot">
+                <p class="nt-price"><strong>£3.95</strong> <small>expected price</small></p>
+                <div class="nt-tile-actions"><a class="nt-more" href="./product.html?flavour=sunzest" data-flavour-link="sunzest" aria-label="Explore Sunzest">Explore<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="nt-quick nt-quick--soft" href="https://wa.me/2347033566520?text=Hi%20Nature%27s%20Treat%21%20Please%20let%20me%20know%20when%20Sunzest%20launches." target="_blank" rel="noopener" aria-label="Get told on WhatsApp when Sunzest launches">Notify me</a></div>
+              </div>
+            </div>
+          </article>
+          <article class="nt-tile nt-card is-soon" data-item="flavour:cocolime" style="--juice:#e9e4c6;--bg:#f1f4dc">
+            <div class="nt-tile-media">
+              <span class="nt-tile-tags"><span class="nt-badge nt-badge--soon">Coming soon</span></span>
+              <span class="nt-tile-word" aria-hidden="true">cool</span><img class="nt-tile-bottle" src="./assets/images/bottles/cocolime-520.webp" srcset="./assets/images/bottles/cocolime-520.webp 167w, ./assets/images/bottles/cocolime.webp 320w" sizes="(min-width: 1100px) 150px, 130px" alt="Cocolime bottle" width="167" height="520" decoding="async" draggable="false" loading="lazy">
+            </div>
+            <div class="nt-tile-text">
+              <h3 class="nt-tile-name"><a class="nt-card-title" href="./product.html?flavour=cocolime">Cocolime</a></h3>
+              <p class="nt-card-tag">Coconut water, pineapple and lime. Light, tropical and easy.</p>
+              <div class="nt-tile-foot">
+                <p class="nt-price"><strong>£3.95</strong> <small>expected price</small></p>
+                <div class="nt-tile-actions"><a class="nt-more" href="./product.html?flavour=cocolime" data-flavour-link="cocolime" aria-label="Explore Cocolime">Explore<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="nt-quick nt-quick--soft" href="https://wa.me/2347033566520?text=Hi%20Nature%27s%20Treat%21%20Please%20let%20me%20know%20when%20Cocolime%20launches." target="_blank" rel="noopener" aria-label="Get told on WhatsApp when Cocolime launches">Notify me</a></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="nt-section" aria-labelledby="rules-title">
+        <div class="nt-wrap">
+          <div class="nt-head nt-head--center" data-reveal>
+            <h2 class="nt-display" id="rules-title">The rules we <span class="nt-scribble">keep.<svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C83 5 159 20 239 10C301 2 342 8 396 5" pathLength="1" stroke="currentColor" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke"/></svg></span></h2>
+          </div>
+          <ul class="nt-rules">
+            <li data-reveal><strong>Taste decides.</strong><span>A recipe makes it into a bottle when it tastes good, not when it sounds virtuous.</span></li>
+            <li data-reveal><strong>Everything on the label.</strong><span>Every ingredient is printed on the front of the bottle, in type you can read.</span></li>
+            <li data-reveal><strong>No artificial sweeteners.</strong><span>Not in any flavour on sale, and not in the ones in development.</span></li>
+            <li data-reveal><strong>Straight answers.</strong><span>We won’t promise what a juice can’t do. Ask us anything on WhatsApp.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="nt-section nt-cta" aria-labelledby="cta-title">
+        <div class="nt-wrap" data-reveal>
+          <h2 class="nt-display" id="cta-title">Find your <span class="nt-scribble">flavour.<svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C83 5 159 20 239 10C301 2 342 8 396 5" pathLength="1" stroke="currentColor" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke"/></svg></span></h2>
+          <p class="nt-lede">Start with one bottle, or take the Discovery Four and try them all.</p>
+          <div class="nt-btns">
+            <a class="nt-btn nt-btn-primary nt-btn-lg" href="./shop.html">Shop the flavours</a>
+            <a class="nt-more" href="./shop.html?type=bundle">See mixed boxes<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+        <div class="nt-lineup" aria-label="The four flavours"><a href="./product.html?flavour=apple-ginger" style="--i:0"><img src="./assets/images/crates/apple-ginger.webp" alt="Apple Ginger" width="260" height="640" loading="lazy"></a><a href="./product.html?flavour=melapine" style="--i:1"><img src="./assets/images/crates/melapine.webp" alt="Melapine" width="260" height="640" loading="lazy"></a><a href="./product.html?flavour=beetfire" style="--i:2"><img src="./assets/images/crates/beetfire.webp" alt="Beetfire" width="260" height="640" loading="lazy"></a><a href="./product.html?flavour=glowmix" style="--i:3"><img src="./assets/images/crates/glowmix.webp" alt="GlowMix" width="260" height="640" loading="lazy"></a></div>
+      </section>
+    </main>
+
+    <footer class="nt-footer">
+      <div class="nt-wrap nt-footer-main">
+        <div class="nt-footer-grid">
+          <div class="nt-footer-brand">
+            <a class="nt-logo" href="./index.html"><svg class="nt-logo-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M27.5 52C13 43 12.5 22 31 7c10 14 9.5 33-3.5 45Z" fill="#40974d"/><path d="M27.8 49.5 30.4 12" stroke="#effaf1" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M30 52c4.5-13 14-20 27.5-18.5C53 46 43 52.5 30 52Z" fill="#2c6e37"/><path d="M31.5 50.5 54 36" stroke="#effaf1" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span class="nt-logo-text"><span class="nt-logo-word">Nature’s Treat</span><span class="nt-logo-tag">Nature’s wellness</span></span></a>
+            <p>Cold-pressed fruit, roots and spices in 300ml bottles. Made in the UK and in Lagos, delivered chilled.</p>
+          </div>
+          <div>
+            <h2>Shop</h2>
+            <ul>
+              <li><a href="./shop.html">All flavours</a></li>
+              <li><a href="./shop.html?type=bundle">Mixed boxes</a></li>
+              <li><a href="./shop.html?avail=soon">Coming soon</a></li>
+              <li><a href="./checkout.html">Checkout</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Help</h2>
+            <ul>
+              <li><a href="./delivery.html">Delivery and returns</a></li>
+              <li><a href="./faq.html">FAQ</a></li>
+              <li><a href="./contact.html">Contact</a></li>
+              <li><a href="https://wa.me/2347033566520" target="_blank" rel="noopener">WhatsApp us</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>About</h2>
+            <ul>
+              <li><a href="./story.html">Our story</a></li>
+              <li><a href="./privacy.html">Privacy</a></li>
+              <li><a href="./terms.html">Terms of sale</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Currency</h2>
+            <div data-currency-switch></div>
+          </div>
+        </div>
+        <div class="nt-footer-legal">
+          <span>© <span data-year>2026</span> Nature’s Treat. All rights reserved.</span>
+          <span>Chilled delivery in the UK and Nigeria. International orders by request.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script defer src="./js/dist/story.js"></script>
+  </body>
+</html>

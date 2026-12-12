@@ -1,0 +1,88 @@
+/* ==========================================================
+   NATURE'S TREAT: design tokens and base (every page)
+   World: the brand's own. Mint pages, deep forest chapters,
+   coral for action and hand-drawn underlines, leaf and orange
+   stickers, real lifestyle photography. Bricolage Grotesque for
+   headlines (set at a readable weight and spacing), Manrope
+   for everything you read.
+   ========================================================== */
+@import url("./fonts.css");
+
+:root {
+  /* surfaces */
+  --white: #ffffff;         /* cards */
+  --paper: #effaf1;         /* the mint page */
+  --mist: #ddf0e1;          /* alternate chapters */
+  --mist-deep: #c9e6cf;
+
+  /* ink */
+  --ink: #17301c;           /* headlines and body, 13:1 on mint */
+  --ink-2: #2b4631;         /* secondary text, 9:1 on mint */
+  --ink-3: #43594a;         /* captions, 7:1 on mint */
+  --hairline: rgba(33, 69, 38, 0.26);
+
+  /* brand */
+  --leaf: #40974d;
+  --leaf-ink: #2c6e37;      /* links, 5.6:1 on mint */
+  --leaf-hover: #235a2d;
+  --forest: #214526;
+  --forest-deep: #14331f;
+  --coral: #ff8355;         /* buttons (with forest-deep text, 6.9:1) and underlines */
+  --coral-hover: #ff6d38;
+  --coral-ink: #b4441a;
+  --cream: #effaf1;
+
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font: "Manrope", "Segoe UI", system-ui, sans-serif;
+
+  /* type scale */
+  --t-cap: 0.8125rem;
+  --t-small: 0.9375rem;
+  --t-body: 1.0625rem;
+  --t-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --t-h3: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
+  --t-h2: clamp(2.25rem, 1.4rem + 3vw, 4rem);
+  --t-h1: clamp(2.75rem, 1.5rem + 5vw, 6rem);
+
+  --r-tile: 1.75rem;
+  --r-card: 1.5rem;
+  --r-field: 0.75rem;
+  --r-pill: 980px;
+
+  --shadow-float: 0 18px 40px -18px rgba(21, 36, 26, 0.28);
+  --shadow-sheet: 0 24px 60px -20px rgba(21, 36, 26, 0.35);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --container: 1200px;
+  --wide: 1440px;
+  --gutter: 1.25rem;
+  --section: clamp(4.5rem, 3rem + 6vw, 9rem);
+}
+@media (min-width: 768px) { :root { --gutter: 2rem; } }
+@media (min-width: 1280px) { :root { --gutter: 2.5rem; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: var(--ink-3) var(--paper);
+  accent-color: var(--leaf-ink);
+  caret-color: var(--leaf-ink);
+  scroll-padding-top: 4.5rem;
+  overflow-x: clip; /* stickers may hang past the edge; never scroll sideways */
+}
+body { margin: 0; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+::selection { background: #ffc9b3; color: var(--ink); }
+:focus-visible { outline: 2px solid var(--leaf-ink); outline-offset: 3px; }
+a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
