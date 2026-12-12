@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop all flavours · Nature’s Treat</title>
+    <meta name="description" content="Shop Nature’s Treat cold-pressed juice: Apple Ginger, Melapine, Beetfire, GlowMix and mixed boxes. Chilled delivery across the UK and Nigeria, international orders on request." />
+    <meta name="theme-color" content="#effaf1" />
+    <meta property="og:title" content="Shop all flavours · Nature’s Treat" />
+    <meta property="og:description" content="Shop Nature’s Treat cold-pressed juice: Apple Ginger, Melapine, Beetfire, GlowMix and mixed boxes. Chilled delivery across the UK and Nigeria, international orders on request." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="preload" href="./assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/store.css" />
+    <script defer src="./js/vendor/gsap/gsap.min.js"></script>
+    <script defer src="./js/vendor/gsap/ScrollTrigger.min.js"></script>
+    <script defer src="./js/vendor/gsap/SplitText.min.js"></script>
+    <script defer src="./js/vendor/gsap/Flip.min.js"></script>
+  </head>
+  <body class="nt-page nt-page--over">
+    <a class="nt-skip" href="#main">Skip to products</a>
+
+    <header class="nt-header">
+      <div class="nt-wrap nt-header-inner">
+        <a class="nt-logo" href="./index.html" aria-label="Nature’s Treat home">
+          <svg class="nt-logo-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M27.5 52C13 43 12.5 22 31 7c10 14 9.5 33-3.5 45Z" fill="#40974d"/><path d="M27.8 49.5 30.4 12" stroke="#effaf1" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M30 52c4.5-13 14-20 27.5-18.5C53 46 43 52.5 30 52Z" fill="#2c6e37"/><path d="M31.5 50.5 54 36" stroke="#effaf1" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+          <span class="nt-logo-text"><span class="nt-logo-word">Nature’s Treat</span><span class="nt-logo-tag">Nature’s wellness</span></span>
+        </a>
+        <nav class="nt-nav" aria-label="Main"><a href="./shop.html" aria-current="page">Shop</a><a href="./shop.html?type=bundle">Mixed boxes</a><a href="./story.html">Our story</a><a href="./delivery.html">Delivery</a><a href="./faq.html">FAQ</a></nav>
+        <div class="nt-header-actions">
+          <div data-currency-switch></div>
+          <button type="button" class="nt-bag-btn" data-cart-open aria-label="Open bag">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nt-bag-label">Bag</span>
+            <span class="nt-bag-count" data-cart-count hidden>0</span>
+          </button>
+          <button type="button" class="nt-menu-btn" data-menu-open aria-haspopup="dialog" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <dialog class="nt-menu" id="store-menu" aria-label="Menu">
+      <div class="nt-menu-inner">
+        <div class="nt-menu-top">
+          <a class="nt-logo" href="./index.html"><svg class="nt-logo-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M27.5 52C13 43 12.5 22 31 7c10 14 9.5 33-3.5 45Z" fill="#40974d"/><path d="M27.8 49.5 30.4 12" stroke="#effaf1" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M30 52c4.5-13 14-20 27.5-18.5C53 46 43 52.5 30 52Z" fill="#2c6e37"/><path d="M31.5 50.5 54 36" stroke="#effaf1" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span class="nt-logo-text"><span class="nt-logo-word">Nature’s Treat</span></span></a>
+          <button type="button" class="nt-icon-btn" data-menu-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </div>
+        <nav aria-label="Mobile"><a href="./shop.html">Shop<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="./shop.html?type=bundle">Mixed boxes<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="./story.html">Our story<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="./delivery.html">Delivery<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="./faq.html">FAQ<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="./contact.html">Contact<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+        <div class="nt-menu-foot">
+          <p>Prices in pounds or naira.</p>
+          <div data-currency-switch></div>
+          <a class="nt-wa-link" href="https://wa.me/2347033566520" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 19.5 5.6 16A7.5 7.5 0 1 1 8.4 18.6l-3.9.9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 9.3c.3 1.9 2 3.8 4.4 4.6l1-1.1 1.6.8c-.1 1-1 1.7-2 1.6-3-.3-5.9-3.1-6.2-6.1-.1-1 .6-1.9 1.6-2l.8 1.6-1.2.6Z" fill="currentColor"/></svg>WhatsApp us on +234 703 356 6520</a>
+        </div>
+      </div>
+    </dialog>
+
+    <main id="main">
+      <section class="nt-banner nt-banner--plain nt-banner--slim nt-banner--shop" data-reveal>
+        <svg class="nt-sticker" style="--s:clamp(3rem,2rem + 3vw,5rem);--c:var(--coral);right:7%;top:30%;--r:12deg" viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="54" r="29" stroke="currentColor" stroke-width="5"/><path d="M49 25C51 15 59 10 70 10" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M50 25C41 17 33 16 25 20" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+        <div class="nt-wrap nt-banner-copy">
+          <h1 class="nt-banner-title">Shop the <span class="nt-scribble">flavours.<svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C83 5 159 20 239 10C301 2 342 8 396 5" pathLength="1" stroke="currentColor" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke"/></svg></span></h1>
+          <p class="nt-banner-lede">Four flavours now, four on the way, and two mixed boxes. In pounds or naira.</p>
+        </div>
+      </section>
+
+      <div class="nt-shopbar" id="shopbar">
+        <div class="nt-wrap nt-shopbar-row">
+          <form class="nt-search" role="search" id="shop-search-form">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <label class="nt-visually-hidden" for="shop-q">Search flavours and ingredients</label>
+            <input id="shop-q" name="q" type="search" autocomplete="off" placeholder="Search “ginger”, “tropical”, “beetroot”" />
+            <button type="button" class="nt-icon-btn nt-search-clear" id="shop-q-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          </form>
+          <div class="nt-sort">
+            <label class="nt-visually-hidden" for="shop-sort">Sort by</label>
+            <select class="nt-select" id="shop-sort">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="name">Name: A to Z</option>
+                <option value="newest">Newest first</option>
+              </select>
+          </div>
+        </div>
+        <div class="nt-wrap nt-shopbar-chips">
+          <div class="nt-seg" role="group" aria-label="Show">
+            <button type="button" class="nt-chip" data-view="all" aria-pressed="true">All</button>
+            <button type="button" class="nt-chip" data-view="flavour" aria-pressed="false">Flavours</button>
+            <button type="button" class="nt-chip" data-view="bundle" aria-pressed="false">Mixed boxes</button>
+            <button type="button" class="nt-chip" data-view="soon" aria-pressed="false">Coming soon</button>
+          </div>
+          <span class="nt-shopbar-sep" aria-hidden="true"></span>
+          <div class="nt-tastes" role="group" aria-label="Taste"><button type="button" class="nt-chip" data-taste="Zesty" aria-pressed="false">Zesty</button><button type="button" class="nt-chip" data-taste="Tropical" aria-pressed="false">Tropical</button><button type="button" class="nt-chip" data-taste="Earthy" aria-pressed="false">Earthy</button><button type="button" class="nt-chip" data-taste="Warming" aria-pressed="false">Warming</button><button type="button" class="nt-chip" data-taste="Fresh" aria-pressed="false">Fresh</button><button type="button" class="nt-chip" data-taste="Floral" aria-pressed="false">Floral</button><button type="button" class="nt-chip" data-taste="Citrus" aria-pressed="false">Citrus</button></div>
+        </div>
+      </div>
+
+      <section class="nt-wrap nt-shop-results" id="results" aria-label="Products">
+        <div class="nt-results-head">
+          <p class="nt-result-count" id="result-count" aria-live="polite"></p>
+          <button type="button" class="nt-link-btn" id="shop-clear" hidden>Clear all</button>
+        </div>
+        <div class="nt-grid" id="shop-grid"></div>
+        <div class="nt-no-results" id="shop-empty" hidden>
+          <h2 class="nt-display">Nothing matches that yet.</h2>
+          <p>Try another word, or search an ingredient like ginger, pineapple or citrus.</p>
+          <button type="button" class="nt-btn nt-btn-ghost" data-clear-all>Show everything</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="nt-footer">
+      <div class="nt-wrap nt-footer-main">
+        <div class="nt-footer-grid">
+          <div class="nt-footer-brand">
+            <a class="nt-logo" href="./index.html"><svg class="nt-logo-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M27.5 52C13 43 12.5 22 31 7c10 14 9.5 33-3.5 45Z" fill="#40974d"/><path d="M27.8 49.5 30.4 12" stroke="#effaf1" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M30 52c4.5-13 14-20 27.5-18.5C53 46 43 52.5 30 52Z" fill="#2c6e37"/><path d="M31.5 50.5 54 36" stroke="#effaf1" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span class="nt-logo-text"><span class="nt-logo-word">Nature’s Treat</span><span class="nt-logo-tag">Nature’s wellness</span></span></a>
+            <p>Cold-pressed fruit, roots and spices in 300ml bottles. Made in the UK and in Lagos, delivered chilled.</p>
+          </div>
+          <div>
+            <h2>Shop</h2>
+            <ul>
+              <li><a href="./shop.html">All flavours</a></li>
+              <li><a href="./shop.html?type=bundle">Mixed boxes</a></li>
+              <li><a href="./shop.html?avail=soon">Coming soon</a></li>
+              <li><a href="./checkout.html">Checkout</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Help</h2>
+            <ul>
+              <li><a href="./delivery.html">Delivery and returns</a></li>
+              <li><a href="./faq.html">FAQ</a></li>
+              <li><a href="./contact.html">Contact</a></li>
+              <li><a href="https://wa.me/2347033566520" target="_blank" rel="noopener">WhatsApp us</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>About</h2>
+            <ul>
+              <li><a href="./story.html">Our story</a></li>
+              <li><a href="./privacy.html">Privacy</a></li>
+              <li><a href="./terms.html">Terms of sale</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Currency</h2>
+            <div data-currency-switch></div>
+          </div>
+        </div>
+        <div class="nt-footer-legal">
+          <span>© <span data-year>2026</span> Nature’s Treat. All rights reserved.</span>
+          <span>Chilled delivery in the UK and Nigeria. International orders by request.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./js/pages/shop.js"></script>
+  </body>
+</html>

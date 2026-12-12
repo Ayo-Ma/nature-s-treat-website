@@ -1,0 +1,596 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T09:11:05.947Z",
+  "title": "Design System: Nature's Treat",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Mint Paper",
+        "canonical": "oklch(97.4% 0.017 151.1)",
+        "tonalRamp": [
+          "#090c09",
+          "#232824",
+          "#404741",
+          "#606962",
+          "#838c84",
+          "#a8b0aa",
+          "#ccd3cd",
+          "#eaf0eb"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "oklch(93.7% 0.028 151.9)",
+        "tonalRamp": [
+          "#070d08",
+          "#202922",
+          "#3c493f",
+          "#5b6b5f",
+          "#7e8e81",
+          "#a4b2a7",
+          "#c8d5cb",
+          "#e7f2e9"
+        ]
+      },
+      "mist-deep": {
+        "role": "neutral",
+        "displayName": "Deep Mist",
+        "canonical": "oklch(89.7% 0.044 151.5)",
+        "tonalRamp": [
+          "#050e07",
+          "#1c2b1f",
+          "#374b3c",
+          "#556d5b",
+          "#77917d",
+          "#9eb5a3",
+          "#c3d7c7",
+          "#e3f4e6"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Forest Ink",
+        "canonical": "oklch(28.2% 0.048 149.0)",
+        "tonalRamp": [
+          "#040e06",
+          "#1b2b1e",
+          "#374b3a",
+          "#556d58",
+          "#77917a",
+          "#9eb5a1",
+          "#c3d7c5",
+          "#e2f4e4"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Moss Ink",
+        "canonical": "oklch(43.7% 0.052 149.2)",
+        "tonalRamp": [
+          "#040e05",
+          "#1a2b1d",
+          "#354b39",
+          "#536e57",
+          "#759279",
+          "#9cb6a0",
+          "#c1d8c4",
+          "#e1f5e3"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Lichen Ink",
+        "canonical": "oklch(51.8% 0.045 150.4)",
+        "tonalRamp": [
+          "#050e06",
+          "#1c2b1f",
+          "#374b3b",
+          "#556d5a",
+          "#77917c",
+          "#9eb5a2",
+          "#c3d7c7",
+          "#e3f4e5"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(33, 69, 38, 0.15)",
+        "tonalRamp": [
+          "#020f04",
+          "#172c19",
+          "#314d34",
+          "#4e7051",
+          "#709473",
+          "#98b89a",
+          "#bedac0",
+          "#def6df"
+        ]
+      },
+      "field-stroke": {
+        "role": "neutral",
+        "displayName": "Field Stroke",
+        "canonical": "oklch(85.9% 0.017 151.1)",
+        "tonalRamp": [
+          "#090c09",
+          "#232824",
+          "#404741",
+          "#606961",
+          "#828c84",
+          "#a8b1a9",
+          "#ccd3cd",
+          "#eaf0eb"
+        ]
+      },
+      "leaf": {
+        "role": "secondary",
+        "displayName": "Leaf",
+        "canonical": "oklch(60.5% 0.138 146.6)",
+        "tonalRamp": [
+          "#001001",
+          "#00300a",
+          "#0d541d",
+          "#287936",
+          "#4d9e58",
+          "#7dc183",
+          "#a8e2ac",
+          "#ccfecf"
+        ]
+      },
+      "leaf-ink": {
+        "role": "secondary",
+        "displayName": "Leaf Ink",
+        "canonical": "oklch(48.1% 0.109 146.9)",
+        "tonalRamp": [
+          "#001001",
+          "#062f0f",
+          "#205128",
+          "#3a7543",
+          "#5d9a64",
+          "#88be8d",
+          "#b1dfb5",
+          "#d3fbd6"
+        ]
+      },
+      "leaf-hover": {
+        "role": "secondary",
+        "displayName": "Deep Leaf",
+        "canonical": "oklch(41.8% 0.093 147.4)",
+        "tonalRamp": [
+          "#001001",
+          "#0e2e14",
+          "#27502d",
+          "#427349",
+          "#64986a",
+          "#8ebc92",
+          "#b6ddb9",
+          "#d7f9da"
+        ]
+      },
+      "forest": {
+        "role": "tertiary",
+        "displayName": "Forest",
+        "canonical": "oklch(35.4% 0.068 147.0)",
+        "tonalRamp": [
+          "#020f04",
+          "#172c19",
+          "#314d34",
+          "#4e7051",
+          "#709473",
+          "#98b89a",
+          "#bedac0",
+          "#def6df"
+        ]
+      },
+      "forest-deep": {
+        "role": "tertiary",
+        "displayName": "Forest Floor",
+        "canonical": "oklch(29.1% 0.052 153.4)",
+        "tonalRamp": [
+          "#030e06",
+          "#192b1e",
+          "#344c3b",
+          "#516e59",
+          "#73927b",
+          "#9ab6a2",
+          "#c0d8c6",
+          "#e0f5e5"
+        ]
+      },
+      "coral": {
+        "role": "primary",
+        "displayName": "Ripe Coral",
+        "canonical": "oklch(74.2% 0.163 40.5)",
+        "tonalRamp": [
+          "#1d0100",
+          "#471200",
+          "#772700",
+          "#aa3f0f",
+          "#d46338",
+          "#f48f6b",
+          "#ffc0aa",
+          "#fee9e2"
+        ]
+      },
+      "coral-hover": {
+        "role": "primary",
+        "displayName": "Hot Coral",
+        "canonical": "oklch(70.7% 0.190 39.3)",
+        "tonalRamp": [
+          "#1e0100",
+          "#481100",
+          "#792400",
+          "#ae3902",
+          "#df5825",
+          "#ff8860",
+          "#ffc0ab",
+          "#fee9e2"
+        ]
+      },
+      "coral-ink": {
+        "role": "primary",
+        "displayName": "Burnt Coral Ink",
+        "canonical": "oklch(53.5% 0.155 39.0)",
+        "tonalRamp": [
+          "#1e0100",
+          "#481100",
+          "#782503",
+          "#a7411c",
+          "#d16540",
+          "#f19171",
+          "#fec0ac",
+          "#ffe9e2"
+        ]
+      },
+      "hero-cream": {
+        "role": "tertiary",
+        "displayName": "Hero Cream",
+        "canonical": "oklch(98.0% 0.015 70.9)",
+        "tonalRamp": [
+          "#0d0b08",
+          "#2a2621",
+          "#49443e",
+          "#6b655e",
+          "#8f8880",
+          "#b3ada6",
+          "#d5d0ca",
+          "#f2eee8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "hero-display": {
+        "displayName": "Hero Display",
+        "purpose": "Homepage hero title only, hero cream over the shaded photo; the one exception above 6rem."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles, shop head and closing CTAs."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section and chapter headlines; carries the one scribble underline."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "Word-by-word lit statements on scroll."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card, journey, FAQ group and summary titles."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Ledes under headlines."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading text; prose capped at 68ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, nav, chips and tabs; sentence case."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Fine print, line subtitles, crumbs."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tile-rest",
+        "value": "0 1px 0 rgba(33, 69, 38, 0.08), 0 14px 30px -22px rgba(20, 51, 31, 0.45)",
+        "purpose": "Product tiles at rest."
+      },
+      {
+        "name": "tile-hover",
+        "value": "0 1px 0 rgba(33, 69, 38, 0.08), 0 24px 40px -24px rgba(20, 51, 31, 0.5)",
+        "purpose": "Tiles on hover with a 4px lift."
+      },
+      {
+        "name": "float",
+        "value": "0 18px 40px -18px rgba(21, 36, 26, 0.28)",
+        "purpose": "Token --shadow-float for floating elements."
+      },
+      {
+        "name": "sheet",
+        "value": "0 24px 60px -20px rgba(21, 36, 26, 0.35)",
+        "purpose": "Token --shadow-sheet: bag drawer and toast."
+      },
+      {
+        "name": "photo",
+        "value": "0 30px 60px -40px rgba(20, 51, 31, 0.6)",
+        "purpose": "Chapter photos."
+      },
+      {
+        "name": "hairline-lip",
+        "value": "0 1px 0 rgba(33, 69, 38, 0.08)",
+        "purpose": "Feature and route cards."
+      },
+      {
+        "name": "bottle-drop",
+        "value": "drop-shadow(0 10px 10px rgba(20, 51, 31, 0.3))",
+        "purpose": "filter on cut-out bottles."
+      },
+      {
+        "name": "oval-drop",
+        "value": "0 6px 0 #14331f",
+        "purpose": "Hero oval only; presses to 0 2px 0 on :active."
+      },
+      {
+        "name": "hero-shade",
+        "value": "linear-gradient(180deg, rgba(12, 26, 15, 0.5) 0%, rgba(12, 26, 15, 0) 22%, rgba(12, 26, 15, 0) 38%, rgba(12, 26, 15, 0.72) 100%), linear-gradient(90deg, rgba(12, 26, 15, 0.45) 0%, rgba(12, 26, 15, 0) 65%)",
+        "purpose": "Legibility shade over every hero photo."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Reveals, lifts, slides, scribble draw."
+      },
+      {
+        "name": "ease-apple",
+        "value": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+        "purpose": "Colour transitions on buttons and scene tints."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity 900ms, translateY(32px) over 1100ms, ease-out, staggered by --d",
+        "purpose": "Section content entering on scroll."
+      },
+      {
+        "name": "scribble-draw",
+        "value": "stroke-dashoffset 1 to 0, 1100ms ease-out, 350ms delay",
+        "purpose": "Coral underline drawing on as its headline reveals."
+      },
+      {
+        "name": "hero-cycle",
+        "value": "6500ms per flavour; 1100ms crossfade; 8000ms slow zoom from 1.1",
+        "purpose": "Hero carousel; pauses on hover, focus, off-screen; off under reduced motion."
+      },
+      {
+        "name": "sticker-float",
+        "value": "translate 0 to -10px, 7s ease-in-out infinite",
+        "purpose": "Stickers drifting."
+      },
+      {
+        "name": "mascot",
+        "value": "wobble -6deg to 6deg 4.5s; blink every 5s",
+        "purpose": "Hero mascot."
+      },
+      {
+        "name": "ticker",
+        "value": "38s linear (photo marquee 60s)",
+        "purpose": "Ticker strips and the real-days photo marquee; pause on hover and tap."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animations and transitions to 0.01ms; tickers, stickers, mascot, autoplay off",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "footer-2col",
+        "value": "640px"
+      },
+      {
+        "name": "gutter-md",
+        "value": "768px"
+      },
+      {
+        "name": "split-head",
+        "value": "900px"
+      },
+      {
+        "name": "desktop-layout",
+        "value": "960px"
+      },
+      {
+        "name": "desktop-nav",
+        "value": "1000px"
+      },
+      {
+        "name": "desktop-wide",
+        "value": "1024px"
+      },
+      {
+        "name": "shelf-four",
+        "value": "1100px"
+      },
+      {
+        "name": "gutter-lg",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Coral pill with forest-deep text for the main action on any surface.",
+      "html": "<button class=\"ds-btn-primary\">Add to bag</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.875rem; padding: 0.6rem 1.4rem; border-radius: 980px; border: 1px solid transparent; background: var(--coral, #ff8355); color: var(--forest-deep, #14331f); font: 700 1rem/1.1 Manrope, 'Segoe UI', system-ui, sans-serif; cursor: pointer; transition: background-color 200ms cubic-bezier(0.25, 0.1, 0.25, 1), transform 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: var(--coral-hover, #ff6d38); } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: 2px solid var(--leaf-ink, #2c6e37); outline-offset: 3px; }"
+    },
+    {
+      "name": "Dark Button",
+      "kind": "button",
+      "refersTo": "button-dark",
+      "description": "Forest pill for secondary commits and quick-add.",
+      "html": "<button class=\"ds-btn-dark\">Add</button>",
+      "css": ".ds-btn-dark { display: inline-flex; align-items: center; justify-content: center; min-height: 2.875rem; padding: 0.6rem 1.4rem; border-radius: 980px; border: 1px solid transparent; background: var(--forest, #214526); color: var(--paper, #effaf1); font: 700 1rem/1.1 Manrope, 'Segoe UI', system-ui, sans-serif; cursor: pointer; transition: background-color 200ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-dark:hover { background: var(--leaf-ink, #2c6e37); } .ds-btn-dark:active { transform: scale(0.98); } .ds-btn-dark:focus-visible { outline: 2px solid var(--leaf-ink, #2c6e37); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Outlined forest pill that fills forest on hover.",
+      "html": "<button class=\"ds-btn-ghost\">Read our story</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; min-height: 2.875rem; padding: 0.6rem 1.4rem; border-radius: 980px; border: 1px solid var(--forest, #214526); background: transparent; color: var(--forest, #214526); font: 700 1rem/1.1 Manrope, 'Segoe UI', system-ui, sans-serif; cursor: pointer; transition: background-color 200ms ease, color 200ms ease; } .ds-btn-ghost:hover { background: var(--forest, #214526); color: var(--paper, #effaf1); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--leaf-ink, #2c6e37); outline-offset: 3px; }"
+    },
+    {
+      "name": "Hero Oval",
+      "kind": "custom",
+      "refersTo": "hero-oval",
+      "description": "The homepage hero's tilted coral oval with forest-deep outline and solid drop; hero only.",
+      "html": "<div class=\"ds-oval-stage\"><a class=\"ds-oval\" href=\"#\">Shop Apple Ginger <svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></div>",
+      "css": ".ds-oval-stage { padding: 1.5rem; background: #14331f; } .ds-oval { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 4rem; padding: 0 2.25rem; border-radius: 50%/50%; border: 2px solid #14331f; background: #ff8355; color: #14331f; font: 800 1.1875rem/1 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif; letter-spacing: -0.01em; text-decoration: none; rotate: -3deg; box-shadow: 0 6px 0 #14331f; transition: rotate 300ms cubic-bezier(0.16, 1, 0.3, 1), translate 200ms ease, box-shadow 200ms ease, background-color 200ms ease; } .ds-oval svg { width: 1.4rem; height: 1.4rem; transition: translate 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-oval:hover { rotate: 0deg; background: #ff6d38; } .ds-oval:hover svg { translate: 4px 0; } .ds-oval:active { translate: 0 4px; box-shadow: 0 2px 0 #14331f; } .ds-oval:focus-visible { outline: 2px solid #fff7ee; outline-offset: 4px; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "White hairline pill; selected inverts to ink.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">All</button><button class=\"ds-chip\" aria-pressed=\"false\">Single bottles</button><button class=\"ds-chip\" aria-pressed=\"false\">Boxes</button></div>",
+      "css": ".ds-chips { display: flex; gap: 0.4rem; flex-wrap: wrap; } .ds-chip { display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0 0.9rem; border: 1px solid rgba(33, 69, 38, 0.15); border-radius: 980px; background: #fff; color: #17301c; font: 500 0.875rem/1 Manrope, 'Segoe UI', system-ui, sans-serif; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; } .ds-chip:hover { border-color: #56705b; } .ds-chip[aria-pressed='true'] { background: #17301c; color: #fff; border-color: #17301c; } .ds-chip:focus-visible { outline: 2px solid #2c6e37; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White field with soft leaf focus ring.",
+      "html": "<label class=\"ds-field\"><span>Full name</span><input class=\"ds-input\" placeholder=\"Your name\"></label>",
+      "css": ".ds-field { display: grid; gap: 0.4rem; font: 600 0.9375rem/1.3 Manrope, 'Segoe UI', system-ui, sans-serif; color: #17301c; max-width: 22rem; } .ds-input { width: 100%; min-height: 3.25rem; padding: 0 1rem; border-radius: 0.75rem; border: 1px solid #c9d4cb; background: #fff; color: #17301c; font: 400 1.0625rem/1.4 Manrope, 'Segoe UI', system-ui, sans-serif; transition: border-color 160ms ease, box-shadow 160ms ease; } .ds-input::placeholder { color: #56705b; } .ds-input:hover { border-color: #56705b; } .ds-input:focus-visible { outline: none; border-color: #2c6e37; box-shadow: 0 0 0 3px rgba(44, 110, 55, 0.22); }"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Sticky mint header with Bricolage wordmark, Manrope nav and coral bag count.",
+      "html": "<header class=\"ds-header\"><span class=\"ds-logo\">Nature's Treat</span><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Shop</a><a href=\"#\">Our story</a><a href=\"#\">Delivery</a><a href=\"#\">FAQ</a></nav><button class=\"ds-bag\" aria-label=\"Bag, 2 items\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 8h14l-1 12H6L5 8Z M9 8a3 3 0 0 1 6 0\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/></svg><span>2</span></button></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: 0 1.25rem; background: #effaf1; border-bottom: 1px solid rgba(33, 69, 38, 0.15); } .ds-logo { font: 700 1.25rem/1 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif; letter-spacing: -0.02em; color: #214526; } .ds-nav { display: flex; gap: 0.25rem; } .ds-nav a { padding: 0.5rem 0.8rem; font: 600 0.9375rem/1 Manrope, 'Segoe UI', system-ui, sans-serif; color: #3d5a42; text-decoration: none; transition: color 160ms ease; } .ds-nav a:hover, .ds-nav a[aria-current='page'] { color: #17301c; } .ds-nav a:focus-visible, .ds-bag:focus-visible { outline: 2px solid #2c6e37; outline-offset: 3px; } .ds-bag { position: relative; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: transparent; color: #17301c; cursor: pointer; } .ds-bag:hover { background: #ddf0e1; } .ds-bag svg { width: 1.3rem; height: 1.3rem; } .ds-bag span { position: absolute; right: 0; bottom: 0.1rem; min-width: 1.15rem; height: 1.15rem; padding: 0 0.25rem; border-radius: 980px; background: #ff8355; color: #14331f; box-shadow: 0 0 0 2px #effaf1; font: 700 0.6875rem/1.15rem Manrope, sans-serif; text-align: center; }"
+    },
+    {
+      "name": "Product Tile",
+      "kind": "card",
+      "refersTo": "product-tile",
+      "description": "White card, 4:5 photo well, cut-out bottle standing on the bottom-right corner, name, line, price and quick-add.",
+      "html": "<article class=\"ds-tile\"><div class=\"ds-tile-media\"><div class=\"ds-tile-photo\"></div><div class=\"ds-tile-bottle\"></div></div><div class=\"ds-tile-text\"><h3>Apple Ginger</h3><p>Crisp apple, a warm ginger kick and a bright lemon finish.</p><div class=\"ds-tile-foot\"><strong>£3.95</strong><button class=\"ds-quick\">Add</button></div></div></article>",
+      "css": ".ds-tile { width: 17rem; display: flex; flex-direction: column; background: #fff; border-radius: 1.5rem; padding: 0.6rem; box-shadow: 0 1px 0 rgba(33, 69, 38, 0.08), 0 14px 30px -22px rgba(20, 51, 31, 0.45); transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 500ms cubic-bezier(0.16, 1, 0.3, 1); font-family: Manrope, 'Segoe UI', system-ui, sans-serif; color: #17301c; } .ds-tile:hover { transform: translateY(-4px); box-shadow: 0 1px 0 rgba(33, 69, 38, 0.08), 0 24px 40px -24px rgba(20, 51, 31, 0.5); } .ds-tile-media { position: relative; aspect-ratio: 4 / 5; border-radius: 1rem; background: color-mix(in oklab, #e3b62f 22%, #effaf1); } .ds-tile-photo { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(160deg, #f4efc9, #c9e6cf); } .ds-tile-bottle { position: absolute; right: 0.6rem; bottom: -1.75rem; width: 2.6rem; height: 46%; border-radius: 0.9rem 0.9rem 0.5rem 0.5rem; background: #e3b62f; transform: rotate(6deg); transform-origin: 50% 100%; filter: drop-shadow(0 10px 10px rgba(20, 51, 31, 0.3)); transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-tile:hover .ds-tile-bottle { transform: rotate(-4deg) translateY(-6%); } .ds-tile-text { display: grid; gap: 0.4rem; padding: 1.25rem 0.75rem 0.6rem; } .ds-tile-text h3 { margin: 0; font: 700 1.625rem/1.05 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif; letter-spacing: -0.02em; padding-right: 3.5rem; } .ds-tile-text p { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: #3d5a42; } .ds-tile-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 0.75rem; } .ds-tile-foot strong { font-weight: 800; font-size: 1.0625rem; } .ds-quick { min-height: 2.6rem; padding: 0 1.1rem; border: 0; border-radius: 980px; background: #214526; color: #effaf1; font: 700 0.9375rem/1 Manrope, sans-serif; cursor: pointer; transition: background-color 180ms ease; } .ds-quick:hover { background: #2c6e37; } .ds-quick:focus-visible { outline: 2px solid #2c6e37; outline-offset: 3px; }"
+    },
+    {
+      "name": "Scribble Headline",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "Bricolage headline with one coral hand-drawn underline that draws on.",
+      "html": "<h2 class=\"ds-head\">Pick your <span class=\"ds-scribble\">flavour.<svg viewBox=\"0 0 400 24\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M4 16C83 5 159 20 239 10C301 2 342 8 396 5\" pathLength=\"1\" stroke=\"currentColor\" stroke-linecap=\"round\" fill=\"none\" vector-effect=\"non-scaling-stroke\"/></svg></span></h2>",
+      "css": ".ds-head { margin: 0; font: 700 clamp(2.25rem, 1.4rem + 3vw, 4rem)/1.02 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif; letter-spacing: -0.025em; color: #17301c; } .ds-scribble { position: relative; display: inline-block; white-space: nowrap; } .ds-scribble svg { position: absolute; left: -2%; bottom: -0.16em; width: 104%; height: 0.24em; overflow: visible; color: #ff8355; } .ds-scribble path { stroke-width: max(3px, 0.075em); stroke-dasharray: 1; stroke-dashoffset: 1; animation: ds-draw 1100ms cubic-bezier(0.16, 1, 0.3, 1) 350ms forwards; } @keyframes ds-draw { to { stroke-dashoffset: 0; } } @media (prefers-reduced-motion: reduce) { .ds-scribble path { animation: none; stroke-dashoffset: 0; } }"
+    },
+    {
+      "name": "Ticker Strip",
+      "kind": "custom",
+      "refersTo": "ticker",
+      "description": "Coral marquee of Bricolage phrases; pauses on hover, stops under reduced motion.",
+      "html": "<div class=\"ds-ticker\"><div class=\"ds-ticker-track\"><span>Cold-pressed</span><span>No artificial sweetener</span><span>Made in the UK and Lagos</span><span>Best served chilled</span><span>Cold-pressed</span><span>No artificial sweetener</span><span>Made in the UK and Lagos</span><span>Best served chilled</span></div></div>",
+      "css": ".ds-ticker { overflow: hidden; background: #ff8355; color: #14331f; padding-block: 0.95rem; cursor: pointer; } .ds-ticker-track { display: flex; gap: 2rem; width: max-content; animation: ds-marquee 38s linear infinite; } .ds-ticker:hover .ds-ticker-track { animation-play-state: paused; } .ds-ticker span { white-space: nowrap; font: 700 1.25rem/1 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif; letter-spacing: -0.01em; } @keyframes ds-marquee { to { transform: translateX(-50%); } } @media (prefers-reduced-motion: reduce) { .ds-ticker-track { animation: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Fridge-Door Storybook",
+    "overview": "This is the brand's own world, restored from the owner's original site and made readable and grounded. Pages are cool mint, chapters drop into deep forest green, and every page is a short story that ends at the fridge: flavour first, what's inside, press to fridge, real days, plain answers. Coral does two jobs only, buying and underlining, and it does both loudly. Leaf-sprig and orange stickers drift on the corners of photos the way magnets sit on a fridge door. The energy and storytelling take their cue from playful drink brands (vibebevvy.com as inspiration, never copied): big confident type, ticker strips, a cheeky mascot, scroll moments that reward attention.\n\nDensity is generous. Sections breathe on a fluid section rhythm, headlines are large and tight, body copy is a comfortable 17px Manrope. Everything is soft-cornered (pills and 1.5 to 1.75rem cards); depth comes from mint-to-white layering and long, soft green-tinted shadows, never from borders boxing things in. Photography is always real: lifestyle shots of people with the bottles, and product cut-outs.\n\nRejected and not to be revived: \"The Sunlit Orchard\", \"The Market Stall\" crates, the clean white Apple-style restyle set in Inter, and the split colour-panel hero.",
+    "keyCharacteristics": [
+      "Mint page, mist alternate chapters, white cards, deep forest chapters and a forest-deep footer.",
+      "Coral for primary action and hand-drawn underlines; leaf greens for links and accents.",
+      "Bricolage Grotesque 700 headlines at a readable -0.02 to -0.035em; Manrope for everything you read.",
+      "One coral scribble underline per headline, drawn on as the headline reveals.",
+      "Real lifestyle photography; product cards with a cut-out bottle standing on the photo's corner.",
+      "Story devices: flavour carousel hero, tickers, word-lit statements, expanding image, numbered journey, photo marquee, pinned 3D bottle on the story page.",
+      "All motion pauses on hover, focus or tap and switches off under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Coral Has Two Jobs Rule",
+        "body": "Coral means \"buy this\" or \"this word matters\". It fills buttons, badges and discs and draws underlines; it never colours running text, and coral text never sits on coral.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dark Text On Coral Rule",
+        "body": "Anything on coral is forest-deep. White or cream on coral fails contrast and is not used.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flavour Tint Rule",
+        "body": "Juice colours enter only as soft tints (the tile media at 22% juice into mint, the story scene at 18% into white, the hero word's soft colour, the 1.1rem flavour dots). They never become UI colours for buttons or text on light surfaces.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readable Swagger Rule",
+        "body": "Headlines are Bricolage 700 (800 only for the hero title and numerals in discs) with letter-spacing between -0.02em and -0.035em. Never the old -0.06em, never a system face for display.",
+        "section": "typography"
+      },
+      {
+        "name": "The Six-Rem Ceiling Rule",
+        "body": "Section and page display type tops out at 6rem. The hero title is the one sanctioned exception, up to 10rem.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Kicker Rule",
+        "body": "No eyebrow or kicker labels above headlines, and no uppercase tracked labels. A headline starts the section on its own.",
+        "section": "typography"
+      },
+      {
+        "name": "The Set-Down Shadow Rule",
+        "body": "Shadows are soft, offset downward and tinted forest green. The hero oval's solid 6px drop is the one hard shadow on the site and belongs to that button alone.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put exactly one coral scribble underline on one key word per headline, and none in body copy.",
+      "Do keep coral buttons and badges on forest-deep text, and use coral-ink when coral must be text on a light surface.",
+      "Do alternate mint, mist and forest chapters so a long page reads as a story.",
+      "Do use real lifestyle and product photography only, with cut-out bottles standing on the photo's bottom-right corner in product tiles.",
+      "Do set hero copy over the dark shade at all times; if a photo changes, the shade stays.",
+      "Do hang stickers off photo and card corners where they never cover body text, headlines or controls.",
+      "Do give every moving device a pause (hover, focus, tap or a button) and switch it off under reduced motion.",
+      "Do keep headlines Bricolage 700 at -0.02 to -0.035em and body Manrope at 1.0625rem."
+    ],
+    "donts": [
+      "Don't revive \"The Sunlit Orchard\", the \"Market Stall\" crates, the clean white Apple-style restyle with Inter, or a split colour-panel hero.",
+      "Don't add eyebrow or kicker labels above headlines.",
+      "Don't put coral text on coral, or white text on coral.",
+      "Don't set any display type above 6rem except the hero title (10rem ceiling), or tighten tracking past -0.035em.",
+      "Don't fill a photo slot (hero, tile, chapter, journey, marquee) with an illustration or vector; the mascot and line-art stickers decorate photos, they never replace them.",
+      "Don't invent testimonials, reviews, ratings, press or health claims to fill a section.",
+      "Don't reuse the oval's hard drop shadow on other buttons or cards."
+    ]
+  }
+}
