@@ -928,7 +928,7 @@ html.gsap .nt-split .nt-split-w { display: inline-block; will-change: transform;
 }
 .nt-pop-bottle:not(.is-on), .nt-sstage-bottle:not(.is-on) { opacity: 0; visibility: hidden; }
 .nt-pop-shadow { position: absolute; left: 50%; bottom: 5%; width: clamp(6rem, 4rem + 6vw, 10rem); height: 1.5rem; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(20, 40, 20, 0.3), rgba(20, 40, 20, 0)); z-index: -1; pointer-events: none; }
-.nt-pop-hint { position: absolute; left: 50%; bottom: -0.25rem; translate: -50% 0; font-size: var(--t-cap); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--forest-deep); opacity: 0.55; pointer-events: none; white-space: nowrap; }
+.nt-pop-hint { position: absolute; left: 50%; bottom: -0.25rem; translate: -50% 0; font-size: var(--t-cap); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--forest-deep); opacity: 0.8; pointer-events: none; white-space: nowrap; }
 .nt-pop .nt-sticker { z-index: 1; }
 .nt-pop-copy { position: relative; display: grid; justify-items: center; text-align: center; gap: 0.6rem; padding-top: 1rem; }
 .nt-pop-kicker { font: 700 var(--t-cap)/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; color: var(--forest-deep); opacity: 0.75; font-variant-numeric: tabular-nums; }
